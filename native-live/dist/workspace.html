@@ -1,0 +1,1118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVA · R06.9 原生工作台</title><link rel="icon" href="data:,">
+<style>
+/* design-tokens.css */
+/* EVA independent desktop-style design tokens; proposed values, not measured DEVONthink values. */
+:root{color-scheme:light;--toolbar:#f3f3f5;--sidebar:#edeef1;--inspector:#f5f5f7;--surface:#fff;--canvas:#dfe1e5;--line:#d1d3d8;--line-soft:#e7e8eb;--text:#292d34;--muted:#686e78;--subtle:#858b94;--accent:#286fc9;--selection:#2e74cc;--inactive:#dce1e9;--brand:#246c68;--hover:#e3e6eb;--stripe:#f7f7f9;--token:#e1e9f3;--token-ink:#315b86;--focus:#1766c0;--row:25px;--bar:29px;--radius:4px;--side-width:220px;--ins-width:290px;--list-width:330px;--list-height:290px;--font: -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC',sans-serif}
+body.dark{color-scheme:dark;--toolbar:#2c2e32;--sidebar:#25272b;--inspector:#2b2d31;--surface:#202226;--canvas:#191b1e;--line:#41444a;--line-soft:#33363c;--text:#e3e6ea;--muted:#afb4be;--subtle:#979da7;--selection:#2866ae;--inactive:#404954;--brand:#8ac9be;--hover:#363940;--stripe:#27292d;--token:#354b66;--token-ink:#d4e3f5;--focus:#7eb6fa}
+
+:root{--row:24px;--bar:27px;--radius:4px;--side-width:216px;--ins-width:294px;--list-height:264px;--toolbar-icon:19px;--control:24px;--tree-row:24px;--property-row:24px;--folder:#6f98bd;--pdf:#b65c55;--file:#6d8197;--selection-text:#fff;--focus-ring:#1766c0;--panel-border:#c8cbd1}
+body.dark{--folder:#94b6d8;--pdf:#e6a39c;--file:#afc2d5;--panel-border:#464950;--focus-ring:#7eb6fa}
+
+/* components.css */
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font:12px/1.35 var(--font);background:var(--surface);color:var(--text);display:flex;flex-direction:column}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:1px solid transparent;border-radius:var(--radius);cursor:pointer;padding:3px 6px;min-width:0}button:hover{background:var(--hover)}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}button:disabled{opacity:.42;cursor:default}button[aria-pressed=true]{background:var(--inactive)}input,select{border:1px solid var(--line);background:var(--surface);border-radius:4px;min-width:0;padding:4px 7px}svg.ico{width:16px;height:16px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.spacer{flex:1;min-width:0}.muted{color:var(--muted)}.tiny{font-size:10px}.hidden,[hidden]{display:none!important}.toolbar{height:58px;flex:none;display:flex;gap:4px;align-items:center;background:var(--toolbar);border-bottom:1px solid var(--line);padding:5px 10px}.appmark{font-weight:700;letter-spacing:.7px;font-size:16px;color:var(--brand);padding:0 14px 0 3px}.tool{height:46px;min-width:46px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:10px;color:var(--muted);white-space:nowrap}.tool .ico{width:20px;height:20px}.vline{height:30px;border-left:1px solid var(--line);margin:0 3px}.searchbox{display:flex;align-items:center;gap:6px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 7px;width:244px;min-width:120px;height:28px}.searchbox input{border:none;background:transparent;width:100%;padding:2px 0}.workspace{display:flex;min-height:0;flex:1;overflow:hidden}.side{width:var(--side-width);flex:none;display:flex;flex-direction:column;background:var(--sidebar);min-width:0}.split{width:5px;flex:none;cursor:col-resize;background:linear-gradient(to right,transparent 2px,var(--line) 2px,var(--line) 3px,transparent 3px);touch-action:none}.split:hover,.split:focus{background:var(--focus)}.central{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}.inspector{width:var(--ins-width);flex:none;background:var(--inspector);display:flex;flex-direction:column;min-width:0}.bar{height:var(--bar);flex:none;display:flex;align-items:center;gap:4px;padding:0 7px;border-bottom:1px solid var(--line);background:var(--toolbar);white-space:nowrap;min-width:0}.bar button{display:inline-flex;align-items:center;gap:4px;height:24px}.bar .ico{width:15px;height:15px}.side-head{justify-content:space-between}.scroll{flex:1;min-height:0;overflow:auto}.tree{padding:8px 6px}.section-title{font-size:10px;font-weight:650;color:var(--muted);padding:13px 7px 5px;letter-spacing:.25px}.tree-row{display:flex;align-items:center;width:100%;gap:6px;height:25px;padding:2px 6px;text-align:left;border:none;white-space:nowrap}.tree-row .node-name{overflow:hidden;text-overflow:ellipsis;flex:1}.tree-row .count{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}.tree-row.active{background:var(--inactive);font-weight:600}.tree-row .ico{color:#6382a0}.tree-row.active .ico{color:var(--accent)}.tree-indent{padding-left:23px}.side-foot{border-top:1px solid var(--line);border-bottom:0}.pathbar{background:var(--surface);height:29px}.pathbar .path-item{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.infobar{height:26px;font-size:11px;color:var(--muted)}.infobar select{background:transparent;border:0;padding:2px}.list-preview{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}.list-pane{height:var(--list-height);flex:none;min-height:95px;display:flex;flex-direction:column;overflow:hidden;background:var(--surface)}.list-scroll{overflow:auto;flex:1;min-height:0}.table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12px}.table th{height:24px;background:var(--toolbar);border-bottom:1px solid var(--line);border-right:1px solid var(--line-soft);font-size:10.5px;font-weight:500;color:var(--muted);text-align:left;padding:0 8px;position:sticky;top:0;z-index:2;white-space:nowrap;overflow:hidden}.table td{height:var(--row);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line-soft)}.table tr:nth-child(even){background:var(--stripe)}.table tr[aria-selected=true]{background:var(--selection);color:white}.table tr[aria-selected=true] .file-icon{color:white}.table tr:hover:not([aria-selected=true]){background:var(--hover)}.table td.name{font-weight:450}.filename{display:flex;align-items:center;gap:6px;overflow:hidden}.filename span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-icon{color:#627e9b}.table .date,.table .size{font-variant-numeric:tabular-nums;font-size:11px}.table th button{font:inherit;padding:0;width:100%;text-align:left}.hsplit{height:5px;flex:none;cursor:row-resize;touch-action:none;background:linear-gradient(to bottom,transparent 2px,var(--line) 2px,var(--line) 3px,transparent 3px)}.hsplit:hover,.hsplit:focus{background:var(--focus)}.reader{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;background:var(--canvas);overflow:hidden}.readbar{height:30px}.readbar .doc-caption{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.reader-scroll{flex:1;min-height:0;overflow:auto;padding:16px 28px 28px}.paper{width:100%;max-width:740px;margin:0 auto;min-height:620px;padding:37px 48px;background:#fff;color:#30343b;border:1px solid #d0d2d6;box-shadow:0 2px 7px #00000012;font:14px/1.65 Georgia,'Noto Serif CJK SC',serif;transform-origin:top center}.paper .eyebrow{font:10px/1.5 var(--font);letter-spacing:1.6px;color:#727985;margin-bottom:16px}.paper h1{font:600 27px/1.25 var(--font);margin:0 0 9px;letter-spacing:-.45px}.paper .lead{font:12px/1.6 var(--font);color:#727985;border-bottom:1px solid #d8dade;padding-bottom:17px;margin-bottom:22px}.paper h2{font:600 16px/1.4 var(--font);margin:20px 0 8px}.paper p{margin:0 0 12px}.paper mark{background:#f5dfa0;color:inherit;padding:1px 0}.tagbar{height:31px;border-top:1px solid var(--line);border-bottom:0;gap:6px;background:var(--toolbar)}.tagbar .tags{display:flex;gap:4px;align-items:center;overflow:auto;min-width:0}.tag{display:inline-flex;align-items:center;gap:4px;background:var(--token);color:var(--token-ink);padding:2px 6px;border-radius:4px;font-size:11px;white-space:nowrap}.tag button{padding:0;height:15px;font-size:12px}.tagbar input{width:90px;height:22px;border:none;background:transparent;padding:2px 4px}.inspect-tabs{justify-content:space-around;height:34px}.inspect-tabs button{width:30px;justify-content:center}.inspect-tabs .ico{width:17px;height:17px}.inspect-segments{display:flex;margin:9px 8px 10px;padding:2px;background:var(--inactive);border-radius:5px;gap:1px}.inspect-segments button{flex:1;font-size:11px;height:22px;padding:2px 3px}.inspect-segments button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 2px #0002}.inspect-section{padding:9px 10px 6px;font-size:10px;font-weight:650;color:var(--muted);border-top:1px solid var(--line);letter-spacing:.2px}.property-grid{display:grid;grid-template-columns:63px minmax(0,1fr);padding:0 10px 10px;align-items:start;font-size:11px;gap:0 6px}.property-grid dt{color:var(--muted);margin:0;padding:5px 0;white-space:nowrap}.property-grid dd{margin:0;padding:5px 0;overflow-wrap:anywhere;min-width:0}.property-grid input{width:100%;padding:2px 4px;height:23px;font-size:11px}.rating{color:#ac812f;letter-spacing:2px}.note-list{padding:0 9px}.note{border-bottom:1px solid var(--line);padding:9px 4px 10px 9px;border-left:3px solid #d9b74e;font-size:11px;margin:3px 0 7px}.note.green{border-left-color:#66a887}.note p{margin:0 0 6px;line-height:1.45}.note small{color:var(--muted);font-size:10px}.statusbar{height:23px;display:flex;align-items:center;gap:12px;flex:none;background:var(--toolbar);border-top:1px solid var(--line);padding:0 10px;font-size:10px;color:var(--muted)}.status-dot{height:6px;width:6px;border-radius:50%;background:var(--brand)}.menu{position:fixed;z-index:15;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 15px #0002;border-radius:5px;padding:4px;min-width:170px}.menu button{display:block;width:100%;text-align:left;padding:5px 8px}.menu button span{float:right;margin-left:16px;color:var(--muted);font-size:10px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;padding:12px}.doc-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px;min-width:0}.doc-card .ico{width:40px;height:40px;color:#6a8ba8}.doc-card[aria-selected=true]{background:var(--inactive)}.doc-card span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}body.vertical .list-preview{flex-direction:row}body.vertical .list-pane{width:var(--list-width);height:auto;min-width:130px}body.vertical .hsplit{width:5px;height:auto;cursor:col-resize;background:linear-gradient(to right,transparent 2px,var(--line) 2px,var(--line) 3px,transparent 3px)}body.list-only .reader,body.list-only .hsplit{display:none}body.list-only .list-pane{height:auto;flex:1}body.read-only .side,body.read-only .inspector,body.read-only .split,body.read-only .list-pane,body.read-only .hsplit,body.read-only .infobar{display:none}body.hide-side .side,body.hide-side #sideSplit,body.hide-ins .inspector,body.hide-ins #insSplit{display:none}body.read-only .reader{width:100%}dialog{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);padding:18px;width:min(440px,95vw)}dialog::backdrop{background:#0005}dialog label{display:block;margin:9px 0}dialog label input,dialog label textarea{display:block;width:100%;margin-top:4px}dialog textarea{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:6px}.empty{padding:16px;color:var(--muted)}@media(max-width:1200px){.tool{min-width:41px}.searchbox{width:180px}.appmark{padding-right:6px}.vline{margin:0}.paper{padding:28px 32px}}@media(max-width:900px){:root{--side-width:165px;--ins-width:220px}.toolbar{gap:1px;padding:4px}.tool{min-width:34px}.tool .ico{width:18px;height:18px}.searchbox{width:130px}.paper{padding:22px}.reader-scroll{padding:10px}.appmark{font-size:13px}}
+
+/* R06.1: consistent desktop chrome, localized type icons and compact inspector. */
+.toolbar{height:54px;padding:3px 9px;gap:3px;flex-wrap:nowrap}
+.toolbar .tool{height:44px;min-width:46px;flex:0 0 46px;gap:2px;padding:2px 4px;border-radius:5px}
+.toolbar .tool .ico{width:var(--toolbar-icon);height:var(--toolbar-icon)}
+.toolbar .tool[aria-pressed=true]{background:var(--inactive);box-shadow:inset 0 0 0 1px var(--line)}
+.toolbar .appmark{padding:0 12px 0 3px;font-size:15px;letter-spacing:1px}
+.toolbar .searchbox{flex:0 1 244px;height:28px}
+.bar{height:var(--bar);padding:0 6px;gap:3px}
+.bar button{flex:none;min-width:24px;max-width:100%;height:24px;padding:2px 5px}
+.bar .vline{flex:none;margin:0 2px}
+.bar .spacer{flex:1;min-width:0}
+.side-head{font-weight:600;font-size:11px;color:var(--muted)}
+.side-head b{font-weight:600}
+.tree{padding:6px 6px 10px}
+.section-title{font-size:10px;padding:12px 7px 4px;font-weight:650;letter-spacing:.2px}
+.tree-row{height:var(--tree-row);gap:5px;padding:2px 6px;border-radius:4px}
+.tree-row .ico{width:15px;height:15px}
+.tree-row .node-name{font-size:12px;min-width:0}
+.tree-row .count{flex:none}
+.tree-row.tree-indent{padding-left:24px}
+.tree-row[data-group=all] .ico{color:var(--folder)}
+.tree-row[data-group=projects] .ico,.tree-row[data-group=references] .ico{color:var(--folder)}
+.tree-row[data-group=pdf] .ico{color:var(--pdf)}
+.tree-row.active{box-shadow:inset 0 0 0 1px var(--line);font-weight:550}
+.pathbar{height:28px}.pathbar .path-item{font-size:11px;max-width:300px}
+.infobar{height:25px}.infobar select{width:104px;flex:none}
+.table th{height:24px;font-size:11px;padding:0 8px}
+.table td{height:var(--row);border-bottom:0;padding:0 8px}
+.table tbody tr{box-shadow:inset 0 -1px var(--line-soft)}
+.table tr[aria-selected=true]{color:var(--selection-text);box-shadow:none}
+.table .file-icon .ico{width:15px;height:15px}
+.file-icon[data-kind=PDF]{color:var(--pdf)}
+.file-icon[data-kind=Markdown],.file-icon[data-kind=Text]{color:var(--file)}
+.table tr[aria-selected=true] .file-icon{color:var(--selection-text)}
+.reader-scroll{padding:14px 24px 24px}
+.paper{max-width:760px;padding:32px 44px;min-height:610px}
+.paper h1{font-size:25px}.paper .lead{padding-bottom:14px;margin-bottom:18px}
+.readbar{height:29px}.readbar .doc-caption{max-width:300px}
+.inspect-tabs{height:33px;gap:3px;padding:0 7px;justify-content:space-between}
+.inspect-tabs button{width:32px;min-width:32px;max-width:32px}
+.inspect-tabs button[aria-pressed=true]{color:var(--accent);background:var(--inactive)}
+body.dark .inspect-tabs button[aria-pressed=true]{color:var(--focus)}
+.inspect-segments{margin:8px 9px 9px;padding:2px}
+.inspect-segments button{height:23px;font-weight:500}
+.inspect-section{padding:8px 10px 5px;font-weight:650}
+.property-grid{grid-template-columns:69px minmax(0,1fr);gap:0 7px;padding:0 10px 8px}
+.property-grid dt,.property-grid dd{min-height:var(--property-row);padding:4px 0;font-size:11px;line-height:1.35}
+.property-grid dd{font-weight:450}
+.note-list{padding:0 10px}.note{padding:7px 5px 7px 8px;margin:4px 0 6px;border-bottom:1px solid var(--line-soft)}
+.tagbar{height:30px;gap:5px}
+.tagbar .tags{flex:0 1 auto}
+.tagbar .tag{flex:none;border:1px solid var(--line-soft);padding:1px 5px}
+.tagbar .tag button{height:16px;min-width:14px;width:14px;padding:0}
+.tagbar input{flex:none;width:100px}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled:hover{background:none;transform:none}
+body.dark .paper{background:#f9f8f5;color:#282b30}
+body.dark .paper .lead,body.dark .paper .eyebrow{color:#747981}
+@media(max-width:1200px){.toolbar .tool{flex-basis:40px;min-width:40px}.toolbar .searchbox{flex-basis:180px}.toolbar .appmark{padding-right:6px}}
+@media(max-width:900px){.toolbar .tool{flex-basis:33px;min-width:33px}.toolbar .searchbox{flex-basis:130px}.toolbar .tool span{font-size:9px}.toolbar .appmark{padding-right:2px}.property-grid{grid-template-columns:53px minmax(0,1fr)}}
+
+/* R06.2 reusable native controls */
+.tree-branch{display:flex;align-items:center;gap:0;min-width:0}
+.tree-branch .tree-row{flex:1;min-width:0;width:auto;padding-left:0}
+.disclosure{width:17px;height:24px;padding:3px 2px;flex:none;color:var(--muted)}
+.disclosure svg{width:12px;height:12px;display:block}
+.disclosure[aria-expanded=false] svg{transform:rotate(-90deg)}
+#libraryChildren .tree-indent{padding-left:23px}
+.file-glyph{width:18px;height:19px;vertical-align:middle;flex:none;display:inline-block}
+.doc-card .file-glyph{width:39px;height:43px}
+.table tr[aria-selected=true] .file-glyph{filter:drop-shadow(0 0 1px #0003)}
+.menu{min-width:190px;padding:4px;border-radius:6px;max-height:calc(100vh - 8px);overflow:auto}
+.menu [role=menuitem]{padding:5px 9px;min-height:25px;border-radius:3px;font-size:12px}
+.menu [role=menuitem]:focus{outline:none;background:var(--selection);color:var(--selection-text)}
+.tag button:hover{background:var(--inactive)}
+.tree-row:focus-visible,.doc-card:focus-visible,.table tr:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+
+/* R06.3: responsive pane constraints; requested dimensions managed by layout-engine.js */
+.central{min-width:0}.list-pane{min-height:0}.reader{min-height:0}.reader-scroll{min-height:0}
+body.vertical .list-pane{min-width:0}.workspace{min-width:0}
+body.list-only .list-pane{min-height:0}
+@media(max-width:700px){.toolbar .tool{flex-basis:30px;min-width:30px}.toolbar .tool span{display:none}.toolbar .searchbox{flex-basis:120px}.toolbar .vline{display:none}.toolbar .appmark{padding:0 2px}.readbar .doc-caption{max-width:140px}}
+
+/* R06.4 application commands */
+.commandbar{height:26px;flex:none;display:flex;align-items:center;gap:2px;background:var(--toolbar);border-bottom:1px solid var(--line);padding:0 8px;font-size:11px}
+.commandbar b{color:var(--brand);margin-right:12px;letter-spacing:.6px}
+.commandbar button{height:22px;padding:2px 8px}
+.command-caption{font-size:10px;color:var(--muted);padding-right:7px}
+.toolbar .appmark{display:none}
+.toolbar{height:52px}
+body[data-toolbar-mode=icons] .toolbar .tool span{display:none}
+body[data-toolbar-mode=icons] .toolbar .tool{height:34px;flex-basis:36px;min-width:36px}
+body[data-toolbar-mode=text] .toolbar .tool svg{display:none}
+body[data-toolbar-mode=text] .toolbar .tool span{display:block;font-size:12px}
+.menu .accelerator{float:right;margin-left:18px;font-size:10px;color:var(--muted)}
+.menu button:focus .accelerator{color:inherit}
+#toolbarDialog label{display:flex;align-items:center;gap:10px;margin:9px 0}
+#toolbarDialog label input{width:auto;margin:0}
+#toolbarDialog select{flex:1}
+
+/* R06.5 compact native sidebar */
+.sidebar-modes{display:flex;flex:none;margin:6px 7px 4px;padding:2px;background:var(--inactive);border-radius:5px;gap:2px;height:27px}
+.sidebar-modes button{flex:1;font-size:11px;padding:2px 4px}
+.sidebar-modes button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 2px #0002}
+.sidebar-filter{padding:1px 7px 5px;flex:none}
+.sidebar-filter input{width:100%;height:24px;font-size:11px;background:var(--surface)}
+.side .tree{padding:2px 5px 10px}
+.section-heading{display:flex;align-items:center;gap:2px;color:var(--muted);font-size:10px;font-weight:650;height:26px;padding-top:5px}
+.section-heading button,.side-disclosure{width:15px;min-width:15px;height:22px;padding:0;color:var(--muted);font-size:14px;line-height:18px;flex:none}
+.side-node{display:flex;align-items:center;padding-left:calc(var(--depth)*13px);min-width:0}
+.side-node .tree-row{flex:1;width:auto;min-width:0;padding-left:1px;gap:5px}
+.disclosure-space{width:15px;flex:none}
+.side-node .tree-row[data-group^="projects"] .ico{color:var(--folder)}
+.side-node .tree-row[data-group^="tag:"] .ico{color:var(--accent)}
+
+/* R06.6 professional grid */
+.table th{position:sticky;top:0;padding-right:9px}
+.table th button{width:100%;font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis}
+.column-resize{position:absolute;right:0;top:0;bottom:0;width:7px;cursor:col-resize;touch-action:none}
+.column-resize:hover,.column-resize:focus-visible{background:var(--focus)}
+.table.compact td{height:20px;font-size:11px}.table.compact .file-glyph{width:15px;height:16px}
+.row-favorite{font-size:10px;color:#b28a35;flex:none}
+.table tr[aria-selected=true] .row-favorite{color:inherit}
+.table tr[aria-selected=true]:not(.primary-row){background:#dce5f2;color:#29496b}
+body.dark .table tr[aria-selected=true]:not(.primary-row){background:#35485e;color:#e3e6ea}
+.table tr[aria-selected=true]:not(.primary-row) .file-icon{color:inherit}
+.sort-mark{float:right;font-size:10px;color:var(--muted)}
+#columnsDialog label{display:flex;gap:7px;align-items:center;margin:8px 0}
+#columnsDialog input{width:auto;margin:0}
+
+.table tr[aria-selected=true].primary-row{background:var(--selection);color:var(--selection-text)}
+.table:not(:focus-within) tr[aria-selected=true].primary-row{background:var(--inactive);color:var(--text)}
+.table:not(:focus-within) tr[aria-selected=true].primary-row .file-icon{color:inherit}
+
+/* R06.7 compact path and information bars */
+.breadcrumbs{display:flex;align-items:center;gap:2px;min-width:0;overflow:hidden}
+.pathbar .breadcrumbs .crumb{display:flex;align-items:center;gap:4px;min-width:0;max-width:245px;padding:2px 5px;font-size:11px;flex:0 1 auto}
+.crumb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb .ico{color:var(--folder);width:14px;height:14px;flex:none}
+.crumb.current{font-weight:550}.crumb-sep{color:var(--muted);flex:none}
+.pathbar #historyMenu,.pathbar #locationMenu,.pathbar #upPath{min-width:20px;width:22px;color:var(--muted)}
+.selection-size{font-size:10px;color:var(--muted);padding-left:7px;border-left:1px solid var(--line);white-space:nowrap}
+.infobar #itemsCount{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media(max-width:950px){.selection-size{display:none}}
+
+/* R06.8 native inspector editable fields */
+.editable-properties{margin:0;grid-template-columns:65px minmax(0,1fr);align-items:center}
+.editable-properties dt,.editable-properties dd{min-height:25px;padding:2px 0;align-self:center}
+.editable-properties input,.editable-properties select,.editable-properties textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:3px;padding:2px 5px;background:var(--surface);color:var(--text)}
+.editable-properties input,.editable-properties select{height:23px}
+.editable-properties textarea{resize:vertical}
+.rating-control{display:flex;gap:0}.rating-control button{padding:0 2px;font-size:17px;line-height:20px;color:#a67b31}
+.inspector-tokens{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px}
+.inspector-input{margin:0 10px;width:calc(100% - 20px)}
+.inspector-outline{display:block;text-align:left;width:calc(100% - 16px);margin:2px 8px}
+.related-item{display:flex;flex-wrap:wrap;align-items:center;text-align:left;gap:4px;width:calc(100% - 16px);margin:3px 8px}
+.related-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.related-item small{flex-basis:100%;padding-left:20px;color:var(--muted)}
+
+/* R06.9 integrated reader */
+.reader-body{display:flex;flex:1;min-height:0;overflow:hidden}
+.reader-body .reader-scroll{flex:1;min-width:0;min-height:0}
+.reader-pages{width:86px;flex:none;background:var(--sidebar);border-right:1px solid var(--line);overflow:auto;padding:7px 8px}
+.reader-page-label,.page-hint{font-size:10px;color:var(--muted);text-align:center;margin:3px 0 7px}
+.page-tile{display:flex;flex-direction:column;align-items:center;width:100%;gap:4px;padding:4px}
+.page-mini{width:53px;height:74px;background:#fff;border:1px solid #b7bec6;display:flex;flex-direction:column;padding:8px 5px;gap:5px;color:#65717b;font-size:6px;text-align:left}
+.page-mini i{height:2px;background:#aeb6bf;width:100%}.page-mini i:last-child{width:65%}
+.page-tile.active .page-mini{outline:2px solid var(--selection)}
+#nativePdf{width:100%;height:100%;border:0;background:var(--surface)}
+#inlineEditor{height:100%;min-height:150px;display:flex;flex-direction:column;gap:6px}
+#inlineBody{flex:1;resize:none;min-height:0;padding:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:13px/1.6 var(--font)}
+.inline-actions{display:flex;justify-content:flex-end;gap:6px}
+.inline-actions button{background:var(--toolbar);border:1px solid var(--line)}
+.paper.plain-text{font-family:monospace;white-space:pre-wrap}
+.readbar #openPdf,.readbar #readerMode{font-size:11px;padding:2px 5px}
+
+.reader-scroll.native-pdf-scroll{padding:0;overflow:hidden}
+
+/* live.css */
+/* native-live 新增样式：登录层、PDF 页面、分组对话框等。设计文件 components.css / design-tokens.css 保持与 mock 一致。 */
+
+/* ---------- 登录层 ---------- */
+body.logged-out>.commandbar,body.logged-out>.toolbar,body.logged-out>.workspace,body.logged-out>.statusbar{display:none}
+#loginView{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--canvas);z-index:50}
+#loginView[hidden]{display:none}
+.login-card{width:min(400px,92vw);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:30px 32px 24px;box-shadow:0 12px 40px rgba(20,30,50,.14);display:flex;flex-direction:column;gap:4px}
+.login-brand{display:flex;align-items:center;gap:10px;color:var(--brand);font-weight:700;letter-spacing:1.5px;font-size:14px}
+.login-brand::before{content:"EVA";background:var(--brand);color:#fff;border-radius:6px;padding:4px 8px;font-size:13px;letter-spacing:1px}
+body.dark .login-brand::before{color:#1b2a28}
+.login-card h1{font-size:21px;margin:10px 0 2px;color:var(--text)}
+.login-lead{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.6}
+.login-card label{font-size:12px;color:var(--muted);margin-top:8px}
+.login-card input{height:34px;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);padding:0 10px;font-size:13px}
+.login-card input:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
+.login-submit{margin-top:18px;height:36px;border-radius:var(--radius);border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:14px;cursor:pointer}
+body.dark .login-submit{color:#1b2a28}
+.login-submit:disabled{opacity:.6;cursor:default}
+#loginError{min-height:18px;margin:6px 0 0;font-size:12px;color:#a82e35}
+body.dark #loginError{color:#ff9b9e}
+.login-foot{margin:10px 0 0;font-size:11px;color:var(--subtle)}
+
+/* ---------- 通用询问对话框 ---------- */
+#askDialog{border:1px solid var(--line);border-radius:8px;padding:20px 22px;background:var(--surface);color:var(--text);width:min(380px,92vw)}
+#askDialog h2{font-size:15px;margin:0 0 12px;color:var(--text)}
+#askDialog [hidden]{display:none}
+#askDialog label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+#askDialog input,#askDialog select{width:100%;height:30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);padding:0 8px;font-size:13px}
+#askDialog .inline-actions{margin-top:16px}
+#askError{min-height:16px;margin:6px 0 0;font-size:12px;color:#a82e35}
+body.dark #askError{color:#ff9b9e}
+
+/* ---------- PDF 页面 ---------- */
+.pdf-pages{display:flex;flex-direction:column;gap:14px;align-items:center;padding:14px 24px 24px}
+.pdf-pages[hidden]{display:none}
+.pdf-sheet{position:relative;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);line-height:0;max-width:100%;min-width:200px;min-height:280px;flex:none}
+.pdf-sheet img{max-width:100%;height:auto;display:block;user-select:none}
+.pdf-sheet[data-ready=false]::after{content:"正在加载第 " attr(data-number) " 页…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#686e78;background:#f4f5f7;line-height:1.4}
+.pdf-annot{position:absolute;pointer-events:none;background:rgba(242,203,75,.35);border:1px solid #c99524}
+.pdf-annot.note{background:rgba(115,182,208,.3);border-color:#307f9f}
+.pdf-annot.draft{background:rgba(40,111,201,.2);border-color:var(--accent)}
+.pdf-hint{font-size:11px;color:var(--muted);align-self:center;margin-top:-4px}
+body.dark .pdf-hint{color:var(--muted)}
+.note .note-remove{float:right;margin-right:2px}
+
+/* ---------- 侧栏新键的图标颜色、空计数 ---------- */
+.tree-row[data-group^="grp:"] .ico,.tree-row[data-group^="lib:"] .ico{color:var(--folder)}
+.tree-row[data-group^="smart:"] .ico{color:var(--accent)}
+.tree-row .count:empty{display:none}
+.tree-row .count{min-width:0}
+
+/* ---------- 状态栏账户区 ---------- */
+.statusbar .whoami{color:var(--muted);font-size:11px}
+.statusbar .linklike{background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0 4px;font-size:11px}
+.statusbar .linklike:hover{color:var(--text)}
+.statusbar .spacer{flex:1}
+.related-score{font-size:10px;color:var(--muted);flex:none}
+.inspect-note{padding:6px 10px;font-size:11px;color:var(--muted);line-height:1.5}
+
+</style></head><body class="logged-out">
+<nav class="commandbar" aria-label="应用菜单"><b>EVA</b><button id="menuFile" aria-haspopup="menu">文件</button><button id="menuEdit" aria-haspopup="menu">编辑</button><button id="menuView" aria-haspopup="menu">显示</button><button id="menuGo" aria-haspopup="menu">前往</button><button id="menuWindow" aria-haspopup="menu">窗口</button><span class="spacer"></span><span class="command-caption">研究资料库</span></nav><header class="toolbar" aria-label="全局工具栏"><span class="appmark">EVA</span>
+<button id="toggleSide" class="tool" title="侧栏" aria-label="侧栏" aria-pressed="true"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span>侧栏</span></button><button id="layoutButton" class="tool" title="布局" aria-label="布局"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 11h18"/></svg><span>布局</span></button><span class="vline"></span><button id="newDoc" class="tool" title="新建" aria-label="新建"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新建</span></button><button id="importDoc" class="tool" title="导入" aria-label="导入"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>导入</span></button><button id="favorite" class="tool" title="收藏" aria-label="收藏" aria-pressed="true"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span>收藏</span></button><button id="tagFocus" class="tool" title="标签" aria-label="标签"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="8" r="1.4"/></svg><span>标签</span></button><button id="actions" class="tool" title="操作" aria-label="操作"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>操作</span></button><span class="spacer"></span><label class="searchbox"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="搜索当前资料库" aria-label="搜索资料库"></label><span class="vline"></span><button id="theme" aria-pressed="false" class="tool" title="主题" aria-label="主题"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/></svg><span>主题</span></button><button id="toggleIns" class="tool" title="检查器" aria-label="检查器" aria-pressed="true"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>检查器</span></button></header>
+<main class="workspace" aria-label="主工作台"><aside class="side" aria-label="侧边栏"><div class="bar side-head"><b>资料库</b><span class="spacer"></span><button id="sideMenu" class="" title="侧栏操作" aria-label="侧栏操作"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div><div class="sidebar-modes"><button id="sideLibrary" aria-pressed="true">资料库</button><button id="sideTags" aria-pressed="false">标签</button></div><div class="sidebar-filter"><input id="sideFilter" type="search" placeholder="筛选侧栏" aria-label="筛选侧栏节点"></div><div class="scroll tree" id="tree"><div class="section-heading"><button data-collapse="section:fav" aria-expanded="true" aria-label="折叠 收藏夹">⌄</button><span>收藏夹</span></div><div class="side-node" style="--depth:0"><span class="disclosure-space"></span><button class="tree-row " data-group="favorites"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span class="node-name">收藏文档</span><span class="count">1</span></button></div><div class="section-heading"><button data-collapse="section:global" aria-expanded="true" aria-label="折叠 全局">⌄</button><span>全局</span></div><div class="side-node" style="--depth:0"><span class="disclosure-space"></span><button class="tree-row " data-group="inbox"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l2 12v5H2v-5zM2 16h6l2 3h4l2-3h6"/></svg><span class="node-name">全局收件箱</span><span class="count">1</span></button></div><div class="side-node" style="--depth:0"><span class="disclosure-space"></span><button class="tree-row " data-group="tags"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="8" r="1.4"/></svg><span class="node-name">全部标签</span><span class="count">8</span></button></div><div class="side-node" style="--depth:0"><span class="disclosure-space"></span><button class="tree-row " data-group="trash"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 10v8m4-8v8"/></svg><span class="node-name">废纸篓</span><span class="count">0</span></button></div><div class="section-heading"><button data-collapse="section:libraries" aria-expanded="true" aria-label="折叠 打开的资料库">⌄</button><span>打开的资料库</span></div><div class="side-node" style="--depth:0"><button class="side-disclosure" data-collapse="all" aria-label="折叠 研究资料库" aria-expanded="true">⌄</button><button class="tree-row " data-group="all"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span class="node-name">研究资料库</span><span class="count">9</span></button></div><div class="side-node" style="--depth:1"><button class="side-disclosure" data-collapse="projects" aria-label="折叠 研究项目" aria-expanded="true">⌄</button><button class="tree-row active" data-group="projects"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg><span class="node-name">研究项目</span><span class="count">7</span></button></div><div class="side-node" style="--depth:2"><span class="disclosure-space"></span><button class="tree-row " data-group="projects:architecture"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg><span class="node-name">知识架构</span><span class="count">2</span></button></div><div class="side-node" style="--depth:2"><span class="disclosure-space"></span><button class="tree-row " data-group="projects:evidence"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg><span class="node-name">研究证据</span><span class="count">1</span></button></div><div class="side-node" style="--depth:1"><span class="disclosure-space"></span><button class="tree-row " data-group="references"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg><span class="node-name">参考资料</span><span class="count">1</span></button></div><div class="section-heading"><button data-collapse="section:smart" aria-expanded="true" aria-label="折叠 智能分组">⌄</button><span>智能分组</span></div><div class="side-node" style="--depth:0"><span class="disclosure-space"></span><button class="tree-row " data-group="recent"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span class="node-name">最近修改</span><span class="count">9</span></button></div><div class="side-node" style="--depth:0"><span class="disclosure-space"></span><button class="tree-row " data-group="pdf"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v6h5"/><path d="M9 16c5-9 4 2 0 0 0-3 8-2 6 1-2 1-7-3-6-1"/></svg><span class="node-name">PDF 文档</span><span class="count">3</span></button></div><div class="section-heading"><button data-collapse="section:topics" aria-expanded="true" aria-label="折叠 研究专题 · 示例">⌄</button><span>研究专题 · 示例</span></div><div class="side-node" style="--depth:0"><span class="disclosure-space"></span><button class="tree-row " data-group="topic:architecture"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="8" r="1.4"/></svg><span class="node-name">知识架构</span><span class="count">2</span></button></div><div class="side-node" style="--depth:0"><span class="disclosure-space"></span><button class="tree-row " data-group="topic:evidence"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="8" r="1.4"/></svg><span class="node-name">证据管理</span><span class="count">1</span></button></div></div><div class="bar side-foot"><button id="sideNew" class="" title="新建笔记" aria-label="新建笔记"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="sideSettings" class="" title="布局设置" aria-label="布局设置"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><span class="spacer"></span><span class="tiny muted">本地样板</span></div></aside><div class="split" id="sideSplit" tabindex="0" role="separator" aria-label="调整侧栏宽度" aria-orientation="vertical"></div>
+<section class="central" aria-label="中央文档工作区"><div class="bar pathbar"><button id="back" class="" title="后退" aria-label="后退"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="forward" class="" title="前进" aria-label="前进"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button id="historyMenu" title="导航历史" aria-label="导航历史" aria-haspopup="menu">⌄</button><span class="vline" style="height:15px"></span><div id="breadcrumbs" class="breadcrumbs" aria-label="当前位置"><button class="crumb"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span>研究资料库</span></button><span class="crumb-sep">›</span><button class="crumb current"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg><span>研究项目</span></button></div><button id="locationMenu" aria-haspopup="menu" title="位置菜单" aria-label="位置菜单">⌄</button><span class="spacer"></span><button id="upPath" title="上一级" aria-label="上一级">↑</button></div>
+<div class="bar infobar"><span id="itemsCount">7 个项目 · 1 个选中</span><span id="selectionSize" class="selection-size">2.4 MB</span><span class="spacer"></span><select id="sort" aria-label="排序方式"><option value="default">默认顺序</option><option value="name">按名称</option><option value="date">按修改时间</option><option value="kind">按类型</option><option value="size">按大小</option><option value="tags">按标签</option></select><button id="sortDir" class="" title="切换排序方向" aria-label="切换排序方向"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><button id="viewList" class="" title="列表视图" aria-label="列表视图" aria-pressed="true"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="viewGrid" class="" title="图标视图" aria-label="图标视图" aria-pressed="false"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button><button id="viewCompact" title="紧凑列表" aria-label="紧凑列表">≡</button><button id="columnMenu" title="配置列" aria-label="配置列">▥</button></div>
+<div class="list-preview"><section class="list-pane" aria-label="项目列表"><div class="list-scroll"><table id="table" class="table"><colgroup id="gridCols"><col style="width:49%"><col style="width:21%"><col style="width:18%"><col style="width:12%"></colgroup><thead><tr id="gridHead"><th>名称</th><th>修改日期</th><th>类型</th><th>大小</th></tr></thead><tbody id="rows"><tr data-id="d01" tabindex="-1" aria-selected="false"><td class="name"><div class="filename"><span class="file-icon" data-kind="Markdown"><svg viewBox="0 0 20 22" class="file-glyph" aria-hidden="true" data-kind="md"><path d="M4 1.5h8l4 4V20H4z" fill="#fafbfd" stroke="#9da9b6" stroke-width=".8"/><path d="M12 1.5v4h4" fill="#e4eaf0" stroke="#9da9b6" stroke-width=".8"/><path d="M5.5 15v-4l2.5 2.5 2.5-2.5v4m2-2 2.5 2.5 2.5-2.5m-2.5-3v5" stroke="#52799b" stroke-width="1.1" fill="none"/></svg></span><span>研究资料索引.md</span></div></td><td class="date">2026-12-14</td><td>Markdown</td><td class="size">4 KB</td></tr><tr data-id="d02" class="primary-row" tabindex="-1" aria-selected="true"><td class="name"><div class="filename"><span class="file-icon" data-kind="PDF"><svg viewBox="0 0 20 22" class="file-glyph" aria-hidden="true" data-kind="pdf"><path d="M4 1.5h8l4 4V20H4z" fill="#fafbfd" stroke="#9da9b6" stroke-width=".8"/><path d="M12 1.5v4h4" fill="#e4eaf0" stroke="#9da9b6" stroke-width=".8"/><rect x="3" y="10" width="14" height="7" rx="1.5" fill="#b95c55"/><text x="10" y="15.2" fill="white" font-size="5.4" text-anchor="middle" font-family="sans-serif" font-weight="700">PDF</text></svg></span><span>知识架构研究报告.pdf</span><span class="row-favorite" aria-label="收藏">★</span></div></td><td class="date">2026-12-12</td><td>PDF</td><td class="size">2.4 MB</td></tr><tr data-id="d03" tabindex="-1" aria-selected="false"><td class="name"><div class="filename"><span class="file-icon" data-kind="Markdown"><svg viewBox="0 0 20 22" class="file-glyph" aria-hidden="true" data-kind="md"><path d="M4 1.5h8l4 4V20H4z" fill="#fafbfd" stroke="#9da9b6" stroke-width=".8"/><path d="M12 1.5v4h4" fill="#e4eaf0" stroke="#9da9b6" stroke-width=".8"/><path d="M5.5 15v-4l2.5 2.5 2.5-2.5v4m2-2 2.5 2.5 2.5-2.5m-2.5-3v5" stroke="#52799b" stroke-width="1.1" fill="none"/></svg></span><span>项目开发规范.md</span></div></td><td class="date">2026-12-11</td><td>Markdown</td><td class="size">18 KB</td></tr><tr data-id="d04" tabindex="-1" aria-selected="false"><td class="name"><div class="filename"><span class="file-icon" data-kind="PDF"><svg viewBox="0 0 20 22" class="file-glyph" aria-hidden="true" data-kind="pdf"><path d="M4 1.5h8l4 4V20H4z" fill="#fafbfd" stroke="#9da9b6" stroke-width=".8"/><path d="M12 1.5v4h4" fill="#e4eaf0" stroke="#9da9b6" stroke-width=".8"/><rect x="3" y="10" width="14" height="7" rx="1.5" fill="#b95c55"/><text x="10" y="15.2" fill="white" font-size="5.4" text-anchor="middle" font-family="sans-serif" font-weight="700">PDF</text></svg></span><span>研究方法与证据.pdf</span></div></td><td class="date">2026-12-10</td><td>PDF</td><td class="size">1.8 MB</td></tr><tr data-id="d05" tabindex="-1" aria-selected="false"><td class="name"><div class="filename"><span class="file-icon" data-kind="Text"><svg viewBox="0 0 20 22" class="file-glyph" aria-hidden="true" data-kind="text"><path d="M4 1.5h8l4 4V20H4z" fill="#fafbfd" stroke="#9da9b6" stroke-width=".8"/><path d="M12 1.5v4h4" fill="#e4eaf0" stroke="#9da9b6" stroke-width=".8"/><path d="M6 11h8m-8 3h8m-8 3h6" stroke="#8192a4" stroke-width="1.1"/></svg></span><span>技术研究笔记.txt</span></div></td><td class="date">2026-12-09</td><td>Text</td><td class="size">4 KB</td></tr><tr data-id="d06" tabindex="-1" aria-selected="false"><td class="name"><div class="filename"><span class="file-icon" data-kind="Markdown"><svg viewBox="0 0 20 22" class="file-glyph" aria-hidden="true" data-kind="md"><path d="M4 1.5h8l4 4V20H4z" fill="#fafbfd" stroke="#9da9b6" stroke-width=".8"/><path d="M12 1.5v4h4" fill="#e4eaf0" stroke="#9da9b6" stroke-width=".8"/><path d="M5.5 15v-4l2.5 2.5 2.5-2.5v4m2-2 2.5 2.5 2.5-2.5m-2.5-3v5" stroke="#52799b" stroke-width="1.1" fill="none"/></svg></span><span>知识关系与来源.md</span></div></td><td class="date">2026-12-08</td><td>Markdown</td><td class="size">12 KB</td></tr><tr data-id="d07" tabindex="-1" aria-selected="false"><td class="name"><div class="filename"><span class="file-icon" data-kind="PDF"><svg viewBox="0 0 20 22" class="file-glyph" aria-hidden="true" data-kind="pdf"><path d="M4 1.5h8l4 4V20H4z" fill="#fafbfd" stroke="#9da9b6" stroke-width=".8"/><path d="M12 1.5v4h4" fill="#e4eaf0" stroke="#9da9b6" stroke-width=".8"/><rect x="3" y="10" width="14" height="7" rx="1.5" fill="#b95c55"/><text x="10" y="15.2" fill="white" font-size="5.4" text-anchor="middle" font-family="sans-serif" font-weight="700">PDF</text></svg></span><span>界面设计路线图.pdf</span></div></td><td class="date">2026-12-07</td><td>PDF</td><td class="size">620 KB</td></tr></tbody></table><div id="cards" class="cards" hidden></div><div id="emptyList" class="empty" hidden>没有符合条件的文档。</div></div></section>
+<div class="hsplit" id="centerSplit" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="调整列表和阅读区比例"></div><section class="reader" aria-label="阅读编辑区"><div class="bar readbar"><button id="prevDoc" class="" title="上一文档" aria-label="上一文档"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="nextDoc" class="" title="下一文档" aria-label="下一文档"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><span class="vline" style="height:16px"></span><button id="zoomOut" class="" title="缩小" aria-label="缩小"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button id="zoomReset" title="重置缩放">100%</button><button id="zoomIn" class="" title="放大" aria-label="放大"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span class="vline" style="height:16px"></span><button id="editDoc" class="" title="编辑样本文本" aria-label="编辑样本文本"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 10-10 4 4-10 10-5 1zM13 7l4 4"/></svg></button><button id="showOutline" class="" title="文档目录" aria-label="文档目录"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M8 12h11m-7 7h7M3 5h.01M5 12h.01M9 19h.01"/></svg></button><button id="showNotes" class="" title="标注检查器" aria-label="标注检查器"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 10-10 4 4-10 10zM3 21h14"/></svg></button><button id="openPdf" title="打开本地 PDF" aria-label="打开本地 PDF">PDF</button><button id="readerMode" title="原位编辑文本" aria-label="原位编辑文本">编辑</button><span class="spacer"></span><span class="doc-caption" id="docCaption">知识架构研究报告.pdf</span></div><div class="reader-body"><aside class="reader-pages" id="readerPages" aria-label="页面导航"><div class="reader-page-label">页面</div><button class="page-tile active" aria-label="示例页面 1"><span class="page-mini"><b>研究报告</b><i></i><i></i><i></i><i></i></span><small>1</small></button><div class="page-hint">示例预览</div></aside><div class="reader-scroll" id="readerScroll"><article class="paper" id="paper"><div class="eyebrow">EVA RESEARCH LIBRARY / 研究资料</div><h1>知识架构研究报告</h1><div class="lead">来源与证据管理 · 示例预览（非实际 PDF 页面）</div><p>研究资料的组织不仅依赖目录结构，还需要稳定的文档身份、明确的来源和可追溯的研究摘录。</p><h2>一、研究目标</h2><p>将原始文档、研究笔记、标签和知识关系纳入统一工作台。保持阅读流程与资料组织之间的连续性。</p><h2>二、设计原则</h2><p><mark>保留来源身份，避免把研究结论与原始证据分离。</mark> 每一条摘录应能够回到对应文档与页面。</p><p>界面应以阅读和组织为中心，让研究流程自然衔接。</p></article><iframe id="nativePdf" title="本地 PDF 阅读器" hidden></iframe><div id="inlineEditor" hidden><textarea id="inlineBody" aria-label="文档正文"></textarea><div class="inline-actions"><button id="inlineCancel">取消</button><button id="inlineSave">保存文本</button></div></div></div></div></section></div>
+<div class="bar tagbar" aria-label="标签栏"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="8" r="1.4"/></svg><span class="muted tiny">标签</span><div class="tags" id="tags"><span class="tag">研究<button aria-label="移除标签">×</button></span><span class="tag">知识架构<button aria-label="移除标签">×</button></span><span class="tag">EVA<button aria-label="移除标签">×</button></span></div><input id="addTag" placeholder="添加标签…" aria-label="添加标签"><span class="spacer"></span></div></section>
+<div class="split" id="insSplit" tabindex="0" role="separator" aria-label="调整检查器宽度" aria-orientation="vertical"></div><aside class="inspector" aria-label="检查器"><div class="bar inspect-tabs"><button id="inspect-info" class="" title="信息" aria-label="信息" aria-pressed="true"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg></button><button id="inspect-tag" class="" title="标签" aria-label="标签" aria-pressed="false"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="8" r="1.4"/></svg></button><button id="inspect-outline" class="" title="目录" aria-label="目录" aria-pressed="false"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M8 12h11m-7 7h7M3 5h.01M5 12h.01M9 19h.01"/></svg></button><button id="inspect-highlight" class="" title="标注" aria-label="标注" aria-pressed="false"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 10-10 4 4-10 10zM3 21h14"/></svg></button><button id="inspect-network" class="" title="关联" aria-label="关联" aria-pressed="false"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10 8-4 7m8-7 4 7M8 18h8"/></svg></button><button id="inspect-clock" class="" title="版本" aria-label="版本" aria-pressed="false"><svg class="ico" fill="none" stroke="#686e78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button></div><div class="scroll" id="insContent"><div class="inspect-segments"><button aria-pressed="true" data-segment="generic">通用</button><button aria-pressed="false" data-segment="data">数据</button><button aria-pressed="false" data-segment="properties">属性</button></div><div class="inspect-section">文档属性</div><dl class="property-grid editable-properties"><dt>名称</dt><dd><input aria-label="文档名称" value="知识架构研究报告.pdf"></dd><dt>别名</dt><dd><input aria-label="别名" placeholder="—"></dd><dt>URL</dt><dd><input aria-label="来源 URL" placeholder="—"></dd><dt>路径</dt><dd>研究资料库 / 研究项目</dd><dt>添加时间</dt><dd>—</dd><dt>修改时间</dt><dd>2026-12-12</dd><dt>文件类型</dt><dd>PDF · 示例</dd><dt>大小</dt><dd>2.4 MB · 示例</dd></dl><dl class="property-grid editable-properties"><dt>评分</dt><dd><div class="rating-control"><button>☆</button><button>☆</button><button>☆</button><button>☆</button><button>☆</button></div></dd><dt>标签</dt><dd>研究、知识架构、EVA</dd></dl><div class="inspect-section">自定义元数据</div><dl class="property-grid editable-properties"><dt>研究状态</dt><dd><select aria-label="研究状态"><option>未审核</option><option>审核中</option><option>已审核</option></select></dd><dt>优先级</dt><dd><select aria-label="优先级"><option>普通</option><option>重要</option><option>紧急</option></select></dd></dl><div class="inspect-section">研究标注 · 示例</div><div class="note-list"><div class="note"><p>保留来源身份，避免把研究结论与原始证据分离。</p><small>示例摘录 · 第 1 页</small></div><div class="note green"><p>稳定的文档身份与可追溯的研究记录。</p><small>示例摘录 · 第 1 页</small></div></div></div></aside></main>
+<footer class="statusbar"><span class="status-dot"></span><span>EVA R06.9 · 原生工作台样板</span><span class="spacer"></span><span id="status" role="status">示例资料 · 独立演示 · Core 未连接</span></footer>
+<dialog id="toolbarDialog"><form id="toolbarForm"><h2>自定义工具栏</h2><label>显示方式<select id="toolbarMode"><option value="both">图标与文字</option><option value="icons">仅图标</option><option value="text">仅文字</option></select></label><div id="toolbarOptions"></div><p class="muted">布局、操作、主题及面板开关始终保留。</p><button type="button" id="toolbarReset">恢复默认</button><button type="button" id="toolbarCancel">取消</button><button type="submit">完成</button></form></dialog><dialog id="columnsDialog"><form id="columnsForm"><h2>文档列表列设置</h2><div id="columnOptions"></div><button type="button" id="columnsReset">恢复默认</button><button type="button" id="columnsCancel">取消</button><button type="submit">完成</button></form></dialog><div class="menu" id="menu" role="menu" aria-label="操作菜单" hidden></div><input id="pdfInput" type="file" accept=".pdf,application/pdf" hidden><input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown" hidden><dialog id="editor"><form id="editorForm"><h2 id="editorTitle">新建笔记</h2><label>名称<input id="editName" required maxlength="160"></label><label>正文<textarea id="editBody" rows="8"></textarea></label><button type="button" id="cancelEdit">取消</button><button type="submit">保存</button></form></dialog>
+<script>
+/* desktop-components.js */
+(function(root){
+"use strict";
+function fileKind(kind){return kind==="PDF"?"pdf":kind==="Markdown"?"md":"text"}
+function menuIndex(index,key,count){if(count<=0)return -1;if(key==="Home")return 0;if(key==="End")return count-1;if(key==="ArrowDown")return (index+1+count)%count;if(key==="ArrowUp")return (index-1+count)%count;return index}
+function menuPosition(x,y,w,h,vw,vh){return {left:Math.max(4,Math.min(x,vw-w-4)),top:Math.max(4,Math.min(y,vh-h-4))}}
+function normalizeTag(value,tags){const t=String(value).trim();return t&&t.length<=80&&!tags.includes(t)?t:null}
+function fileIcon(kind){const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 20 22");svg.setAttribute("class","file-glyph");svg.setAttribute("aria-hidden","true");const k=fileKind(kind);svg.dataset.kind=k;const marks={pdf:'<rect x="3" y="10" width="14" height="7" rx="1.5" fill="#b95c55"/><text x="10" y="15.2" fill="white" font-size="5.4" text-anchor="middle" font-family="sans-serif" font-weight="700">PDF</text>',md:'<path d="M5.5 15v-4l2.5 2.5 2.5-2.5v4m2-2 2.5 2.5 2.5-2.5m-2.5-3v5" stroke="#52799b" stroke-width="1.1" fill="none"/>',text:'<path d="M6 11h8m-8 3h8m-8 3h6" stroke="#8192a4" stroke-width="1.1"/>'};svg.innerHTML='<path d="M4 1.5h8l4 4V20H4z" fill="#fafbfd" stroke="#9da9b6" stroke-width=".8"/><path d="M12 1.5v4h4" fill="#e4eaf0" stroke="#9da9b6" stroke-width=".8"/>'+marks[k];return svg}
+function tagToken(text,onRemove){const b=document.createElement("span"),label=document.createElement("span"),x=document.createElement("button");b.className="tag";label.textContent=text;x.textContent="×";x.type="button";x.setAttribute("aria-label","移除 "+text);x.onclick=onRemove;b.append(label,x);return b}
+const api={fileKind,menuIndex,menuPosition,normalizeTag,fileIcon,tagToken};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVAComponents=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+
+/* layout-engine.js */
+(function(root){"use strict";
+const defaults={mode:"standard",side:216,ins:294,listWidth:330,listHeight:264,sideHidden:false,insHidden:false,dark:false};
+const modes=["standard","vertical","list-only","read-only"];
+function clamp(n,min,max){return Math.round(Math.max(min,Math.min(max,n)))}
+function normalize(raw){const a=raw&&typeof raw==="object"?raw:{};const out={...defaults};if(modes.includes(a.mode))out.mode=a.mode;for(const [k,min,max] of [["side",145,340],["ins",210,440],["listWidth",130,500],["listHeight",110,620]])if(typeof a[k]==="number"&&Number.isFinite(a[k]))out[k]=clamp(a[k],min,max);for(const k of ["sideHidden","insHidden","dark"])if(typeof a[k]==="boolean")out[k]=a[k];return out}
+function resolve(raw,width,height){const s=normalize(raw),w=Math.max(0,width),h=Math.max(0,height);let showSide=!s.sideHidden&&s.mode!=="read-only",showIns=!s.insHidden&&s.mode!=="read-only";
+const minCenter=s.mode==="vertical"?520:420;
+if(w<(showSide?150:0)+(showIns?215:0)+minCenter+(showSide?5:0)+(showIns?5:0))showIns=false;
+if(w<(showSide?150:0)+minCenter+(showSide?5:0))showSide=false;
+const gaps=5*(Number(showSide)+Number(showIns)),available=Math.max(0,w-gaps-minCenter);
+let side=showSide?clamp(s.side,145,Math.max(145,available-(showIns?210:0))):0;
+let ins=showIns?clamp(s.ins,210,Math.max(210,available-side)):0;
+const center=Math.max(0,w-gaps-side-ins);
+const listWidth=clamp(s.listWidth,Math.min(130,Math.max(0,center-5-270)),Math.max(0,center-5-270));
+const listHeight=clamp(s.listHeight,Math.min(110,Math.max(0,h-115-190)),Math.max(0,h-115-190));
+return {side,ins,center,listWidth,listHeight,showSide,showIns,autoSide:!showSide&&!s.sideHidden&&s.mode!=="read-only",autoIns:!showIns&&!s.insHidden&&s.mode!=="read-only"}}
+function resize(raw,key,value){return normalize({...normalize(raw),[key]:value})}
+const api={defaults,normalize,resolve,resize,modes};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVALayout=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+
+/* command-registry.js */
+(function(root){"use strict";
+const optional=["newDoc","importDoc","favorite","tagFocus"],modes=["both","icons","text"];
+function preferences(raw){const r=raw&&typeof raw==="object"?raw:{};return {mode:modes.includes(r.mode)?r.mode:"both",hidden:optional.filter(id=>Array.isArray(r.hidden)&&r.hidden.includes(id))}}
+function shortcut(e){if(e.isComposing||e.repeat||e.altKey||!(e.ctrlKey||e.metaKey))return null;const k=String(e.key).toLowerCase();return !e.shiftKey&&k==="f"?"search":!e.shiftKey&&k==="b"?"toggleSide":e.shiftKey&&k==="f"?"favorite":null}
+class Registry{constructor(){this.entries=new Map()}add(id,entry){if(this.entries.has(id))throw Error("Duplicate command: "+id);this.entries.set(id,entry)}enabled(id){const e=this.entries.get(id);return !!e&&(!e.enabled||e.enabled())}run(id){if(!this.enabled(id))return false;this.entries.get(id).run();return true}}
+const api={Registry,preferences,shortcut,optional};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVACommands=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+
+/* sidebar-model.js */
+(function(root){"use strict";
+const sections=[
+{id:"fav",name:"收藏夹",nodes:[{id:"favorites",name:"收藏文档",icon:"star"}]},
+{id:"global",name:"全局",nodes:[{id:"inbox",name:"全局收件箱",icon:"inbox"},{id:"tags",name:"全部标签",icon:"tag"},{id:"trash",name:"废纸篓",icon:"trash"}]},
+{id:"libraries",name:"打开的资料库",nodes:[{id:"all",name:"研究资料库",icon:"database",children:[{id:"projects",name:"研究项目",icon:"folder",children:[{id:"projects:architecture",name:"知识架构",icon:"folder"},{id:"projects:evidence",name:"研究证据",icon:"folder"}]},{id:"references",name:"参考资料",icon:"folder"}]}]},
+{id:"smart",name:"智能分组",nodes:[{id:"recent",name:"最近修改",icon:"clock"},{id:"pdf",name:"PDF 文档",icon:"pdf"}]},
+{id:"topics",name:"研究专题 · 示例",nodes:[{id:"topic:architecture",name:"知识架构",icon:"tag"},{id:"topic:evidence",name:"证据管理",icon:"tag"}]}];
+function exactTags(docs){const m=new Map();for(const d of docs){if(d.trashed)continue;for(const t of new Set(d.tags||[]))m.set(t,(m.get(t)||0)+1)}return [...m].sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")).map(([name,count])=>({id:"tag:"+name,name,count,icon:"tag"}))}
+function matchesExtra(d,g){if(g.startsWith("tag:"))return !d.trashed&&d.tags.includes(g.slice(4));if(g==="projects:architecture")return !d.trashed&&d.group==="projects"&&d.tags.includes("知识架构");if(g==="projects:evidence")return !d.trashed&&d.group==="projects"&&d.tags.includes("证据");return null}
+function filterNodes(nodes,q){const needle=q.trim().toLowerCase();if(!needle)return nodes;return nodes.flatMap(n=>{if(n.name.toLowerCase().includes(needle))return [n];const children=filterNodes(n.children||[],needle);return children.length?[{...n,children}]:[]})}
+function normalize(raw){const a=raw&&typeof raw==="object"?raw:{};return {mode:a.mode==="tags"?"tags":"library",collapsed:Array.isArray(a.collapsed)?[...new Set(a.collapsed.filter(x=>typeof x==="string"&&x.length<=100))].slice(0,100):[]}}
+const api={sections,exactTags,matchesExtra,filterNodes,normalize};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVASidebar=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+
+/* grid-model.js */
+(function(root){"use strict";
+const columns=[{id:"name",label:"名称",width:360,min:140},{id:"date",label:"修改日期",width:140,min:95},{id:"kind",label:"类型",width:95,min:70},{id:"size",label:"大小",width:90,min:65},{id:"tags",label:"标签",width:150,min:80}];
+function normalize(raw){const a=raw&&typeof raw==="object"?raw:{};return {hidden:columns.filter(c=>c.id!=="name"&&(Array.isArray(a.hidden)?a.hidden.includes(c.id):c.id==="tags")).map(c=>c.id),widths:Object.fromEntries(columns.map(c=>[c.id,typeof a.widths?.[c.id]==="number"&&Number.isFinite(a.widths[c.id])?Math.round(Math.max(c.min,Math.min(700,a.widths[c.id]))):c.width])),compact:!!a.compact}}
+function select(ids,prior,id,anchor,mode){if(!ids.includes(id))return {ids:prior.filter(x=>ids.includes(x)),anchor};if(mode==="range"&&ids.includes(anchor)){const a=ids.indexOf(anchor),b=ids.indexOf(id);return {ids:ids.slice(Math.min(a,b),Math.max(a,b)+1),anchor}}if(mode==="toggle"){const next=new Set(prior.filter(x=>ids.includes(x)));if(next.has(id))next.delete(id);else next.add(id);return {ids:ids.filter(x=>next.has(x)),anchor:id}}return {ids:[id],anchor:id}}
+function sizeBytes(s){const m=String(s).match(/^([\d.]+)\s*(B|KB|MB|GB)$/i);return m?Number(m[1])*({B:1,KB:1024,MB:1048576,GB:1073741824}[m[2].toUpperCase()]):-1}
+function compare(a,b,k){return k==="size"?sizeBytes(a.size)-sizeBytes(b.size):String(k==="tags"?a.tags.join("、"):a[k]).localeCompare(String(k==="tags"?b.tags.join("、"):b[k]),"zh-CN")}
+const api={columns,normalize,select,sizeBytes,compare};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVAGrid=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+
+/* navigation-model.js */
+(function(root){"use strict";
+const names={all:"研究资料库",projects:"研究项目",references:"参考资料","projects:architecture":"知识架构","projects:evidence":"研究证据",inbox:"全局收件箱",favorites:"收藏文档",tags:"全部标签",trash:"废纸篓",recent:"最近修改",pdf:"PDF 文档","topic:architecture":"知识架构","topic:evidence":"证据管理"};
+function path(g){const node=(id)=>({id,label:names[id],icon:id==="all"?"database":"folder"});if(g==="all")return [node(g)];if(g==="projects"||g==="references")return [node("all"),node(g)];if(g==="projects:architecture"||g==="projects:evidence")return [node("all"),node("projects"),node(g)];if(g.startsWith("tag:"))return [{id:"tags",label:names.tags,icon:"tag"},{id:g,label:g.slice(4),icon:"tag"}];return [{id:g,label:names[g]||g,icon:({inbox:"inbox",favorites:"star",trash:"trash",recent:"clock",pdf:"pdf",tags:"tag"})[g]||"tag"}]}
+function visit(history,index,g){if(history[index]===g)return {history:[...history],index};const next=[...history.slice(0,index+1),g].slice(-50);return {history:next,index:next.length-1}}
+function step(history,index,delta){return Math.max(0,Math.min(history.length-1,index+delta))}
+function statistics(items,chosen,allCount,sizeBytes){const ids=new Set(chosen),selected=items.filter(d=>ids.has(d.id));let bytes=0,unknown=0;for(const d of selected){const n=sizeBytes(d.size);if(Number.isFinite(n)&&n>=0)bytes+=n;else unknown++}return {visible:items.length,total:allCount,selected:selected.length,bytes,unknown}}
+function sizeLabel(n){if(n>=1048576)return (n/1048576).toFixed(1)+" MB";if(n>=1024)return (n/1024).toFixed(1)+" KB";return Math.round(n)+" B"}
+const api={path,visit,step,statistics,sizeLabel};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVANavigation=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+
+/* inspector-model.js */
+(function(root){"use strict";
+function normalize(raw){const r=raw&&typeof raw==="object"?raw:{};const text=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";return {alias:text(r.alias,120),url:text(r.url,500),comment:text(r.comment,1000),rating:Number.isInteger(r.rating)?Math.max(0,Math.min(5,r.rating)):0,state:["未审核","审核中","已审核"].includes(r.state)?r.state:"未审核",priority:["普通","重要","紧急"].includes(r.priority)?r.priority:"普通"}}
+function update(raw,key,value){const m=normalize(raw);if(!Object.hasOwn(m,key))return m;return normalize({...m,[key]:value})}
+function related(doc,docs){return docs.filter(d=>d.id!==doc.id&&!d.trashed).map(d=>({id:d.id,name:d.name,shared:[...new Set(d.tags.filter(t=>doc.tags.includes(t)))]})).filter(d=>d.shared.length).sort((a,b)=>b.shared.length-a.shared.length||a.name.localeCompare(b.name,"zh-CN"))}
+const api={normalize,update,related};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVAInspector=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+
+/* reader-model.js */
+(function(root){"use strict";
+function kind(d){return !d?"empty":d.pdfUrl?"pdf":d.kind==="Markdown"?"markdown":d.kind==="PDF"?"sample":"text"}
+function zoom(n){return Math.max(60,Math.min(180,Math.round(Number.isFinite(n)?n:100)))}
+function blocks(body){return String(body).split(/\n\s*\n/).filter(x=>x.trim()).map((s,i)=>{const m=s.match(/^(#{1,3})\s+([^\n]+)$/);return m?{tag:"h"+m[1].length,text:m[2]}:{tag:i===0&&!s.includes("\n")?"h1":"p",text:s}})}
+function pdfHeader(bytes){return bytes.length>=5&&[37,80,68,70,45].every((v,i)=>bytes[i]===v)}
+const api={kind,zoom,blocks,pdfHeader};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVAReader=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+
+/* eva-api.js */
+/* EVA 通信层：只负责和后端说话（登录态、错误映射、分片上传、下载），不含界面逻辑。 */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.EVAApi = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  class ApiError extends Error {
+    constructor(status, message) {
+      super(message);
+      this.name = "ApiError";
+      this.status = status;
+    }
+  }
+
+  const MESSAGES = {
+    0: "无法连接后端服务，请确认服务已启动",
+    401: "登录已失效，请重新登录",
+    403: "没有权限执行此操作",
+    404: "资源不存在或没有权限访问",
+    409: "内容已被其他操作修改，请刷新后重试",
+    413: "文件超过后端的大小限制",
+    415: "后端不支持这种文件类型",
+    422: "请求内容不符合接口要求",
+    429: "操作过于频繁，请稍后再试",
+    503: "存储或依赖服务暂时不可用",
+    504: "处理超时，请稍后重试"
+  };
+
+  function detailText(payload) {
+    if (!payload || typeof payload !== "object") return "";
+    const detail = payload.detail;
+    if (typeof detail === "string") return detail;
+    if (Array.isArray(detail) && detail[0] && detail[0].msg) return String(detail[0].msg);
+    return "";
+  }
+
+  class Api {
+    constructor(options) {
+      const o = options || {};
+      this.fetchImpl = o.fetch || (typeof fetch === "function" ? fetch.bind(globalThis) : null);
+      this.onUnauthorized = o.onUnauthorized || null;
+      this.token = null;
+    }
+
+    setToken(token) {
+      this.token = token;
+    }
+
+    async login(username, password) {
+      const data = await this.request("POST", "/auth/login", { body: { username, password }, anonymous: true });
+      this.token = data.access_token;
+      return data;
+    }
+
+    async logout() {
+      try {
+        await this.request("POST", "/auth/logout");
+      } finally {
+        this.token = null;
+      }
+    }
+
+    async request(method, path, options) {
+      const o = options || {};
+      if (!this.fetchImpl) throw new ApiError(0, MESSAGES[0]);
+      const headers = {};
+      if (!o.anonymous && this.token) headers.Authorization = "Bearer " + this.token;
+      let body;
+      if (o.binary) {
+        headers["Content-Type"] = "application/octet-stream";
+        body = o.body;
+      } else if (o.body !== undefined) {
+        headers["Content-Type"] = "application/json";
+        body = JSON.stringify(o.body);
+      }
+      Object.assign(headers, o.headers || {});
+      const controller = new AbortController();
+      const timeout = o.timeout === undefined ? 30000 : o.timeout;
+      let timer = null;
+      if (timeout) timer = setTimeout(() => controller.abort(), timeout);
+      let res;
+      try {
+        res = await this.fetchImpl(path, {
+          method,
+          headers,
+          body,
+          signal: controller.signal,
+          cache: "no-store",
+          credentials: "same-origin",
+          redirect: "error"
+        });
+      } catch (error) {
+        if (error && error.name === "AbortError") throw new ApiError(0, "请求超时，请稍后重试");
+        throw new ApiError(0, MESSAGES[0]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+      const isLogin = path === "/auth/login";
+      if (res.status === 401 && !isLogin && this.onUnauthorized) this.onUnauthorized();
+      if (!res.ok) {
+        let text = "";
+        try {
+          text = detailText(await res.json());
+        } catch (error) {
+          text = "";
+        }
+        let message = MESSAGES[res.status] || "请求失败（HTTP " + res.status + "）";
+        if (res.status === 401 && isLogin) message = "用户名或密码错误";
+        else if (!MESSAGES[res.status] && text) message += "：" + text;
+        throw new ApiError(res.status, message);
+      }
+      if (o.raw) return { blob: await res.blob(), headers: res.headers };
+      if (res.status === 204) return null;
+      return res.json();
+    }
+
+    get(path, options) {
+      return this.request("GET", path, options);
+    }
+
+    post(path, body, options) {
+      return this.request("POST", path, Object.assign({}, options, { body }));
+    }
+
+    put(path, body, options) {
+      return this.request("PUT", path, Object.assign({}, options, { body }));
+    }
+
+    del(path, options) {
+      return this.request("DELETE", path, options);
+    }
+
+    async sha256(buffer) {
+      const subtle = globalThis.crypto && globalThis.crypto.subtle;
+      if (!subtle) throw new ApiError(0, "当前浏览器不支持文件校验，无法上传");
+      const digest = await subtle.digest("SHA-256", buffer);
+      return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    /* 分片上传：后端要求每片长度等于 min(分片大小, 剩余字节)，并带该片 SHA-256。 */
+    async upload(input) {
+      const PART = 1024 * 1024;
+      const file = input.file;
+      const bytes = await file.arrayBuffer();
+      if (bytes.byteLength !== file.size) throw new ApiError(0, "读取文件时内容发生变化，请重试");
+      const whole = await this.sha256(bytes);
+      const session = await this.post("/uploads", {
+        library_id: input.libraryId,
+        group_id: input.groupId,
+        name: file.name,
+        size: bytes.byteLength,
+        sha256: whole,
+        part_size: PART
+      });
+      const base = "/uploads/" + encodeURIComponent(session.id);
+      const total = Math.ceil(bytes.byteLength / PART);
+      for (let n = 0; n < total; n++) {
+        const part = bytes.slice(n * PART, Math.min(bytes.byteLength, (n + 1) * PART));
+        const checksum = await this.sha256(part);
+        await this.put(base + "/parts/" + n, part, {
+          binary: true,
+          headers: { "X-Content-SHA256": checksum },
+          timeout: 120000
+        });
+        if (input.onProgress) input.onProgress((n + 1) / total);
+      }
+      const done = await this.post(base + "/complete");
+      return done.document_id;
+    }
+  }
+
+  return { Api, ApiError };
+});
+
+
+/* eva-model.js */
+/* EVA 数据模型层：节点键、侧栏树、文件类型等纯函数，不碰界面，可用 node 测试。 */
+(function(root,factory){const api=factory(root);if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVAModel=api;})(typeof globalThis!=="undefined"?globalThis:this,function(root){
+"use strict";
+const LIB="lib:",GRP="grp:",TAG="tag:",SMART="smart:",SEARCH="search:";
+const TEXT_EXT=new Set(["md","markdown","txt","log","csv","tsv","json","html","htm","xml","yml","yaml"]);
+function extOf(name){const s=String(name),i=s.lastIndexOf(".");return i<0?"":s.slice(i+1).toLowerCase()}
+function kindOf(name){const e=extOf(name);if(e==="pdf")return "PDF";if(e==="md"||e==="markdown")return "Markdown";return !e||TEXT_EXT.has(e)?"Text":e.toUpperCase().slice(0,6)}
+function isTextLike(name){return kindOf(name)==="Text"||kindOf(name)==="Markdown"}
+function formatSize(n){if(!Number.isFinite(n)||n<0)return null;if(n>=1073741824)return (n/1073741824).toFixed(1)+" GB";if(n>=1048576)return (n/1048576).toFixed(1)+" MB";if(n>=1024)return (n/1024).toFixed(1)+" KB";return Math.round(n)+" B"}
+function parseContentRange(header){const m=/\/(\d+|\*)\s*$/.exec(String(header||""));return m&&m[1]!=="*"?Number(m[1]):null}
+/* 由分组平铺数据（id/name/parent_id）生成资料库树节点。 */
+function libraryNode(lib,rows){const byParent=new Map();for(const r of rows||[]){const p=r.parent_id?GRP+r.parent_id:LIB+lib.id;if(!byParent.has(p))byParent.set(p,[]);byParent.get(p).push(r)}
+  const build=key=>(byParent.get(key)||[]).map(r=>({id:GRP+r.id,name:r.name,icon:"folder",children:build(GRP+r.id)}));
+  return {id:LIB+lib.id,name:lib.name,icon:"database",children:build(LIB+lib.id)}}
+function flatten(nodes,depth,out){out=out||[];depth=depth||0;for(const n of nodes||[]){out.push({id:n.id,name:n.name,icon:n.icon,depth});flatten(n.children,depth+1,out)}return out}
+/* 把树节点登记进索引：label/图标/父节点，供面包屑和菜单使用。 */
+function index(nodes,idx){for(const n of nodes||[]){idx.label[n.id]=n.name;idx.icon[n.id]=n.icon;for(const c of n.children||[])idx.parent[c.id]=n.id;index(n.children,idx)}return idx}
+function pathOf(key,idx){const crumbs=[];const seen=new Set();for(let k=key;k&&!seen.has(k);k=idx.parent[k]){seen.add(k);const navigable=k in idx.fixed||k.startsWith(TAG)||idx.label[k]!==undefined&&!idx.dead.includes(k);crumbs.unshift({id:k,label:idx.label[k]||(k.startsWith(TAG)?k.slice(TAG.length):k),icon:idx.icon[k]||"file",dead:!navigable})}return crumbs}
+function matchesNode(d,g,members){if(g==="trash")return !!d.trashed;if(d.trashed)return false;
+  if(g==="favorites")return !!d.favorite;if(g==="pdf")return d.kind==="PDF";if(g==="tags")return d.tags.length>0;
+  if(g.startsWith(TAG))return d.tags.includes(g.slice(TAG.length));
+  if(g.startsWith(LIB))return d.libraryId===g.slice(LIB.length);
+  if(g.startsWith(GRP))return d.groups.some(x=>GRP+x.id===g);
+  if(members&&members.has(g)){const set=members.get(g);return !!set&&set.has(d.id)}
+  return false}
+const api={LIB,GRP,TAG,SMART,SEARCH,extOf,kindOf,isTextLike,formatSize,parseContentRange,libraryNode,flatten,index,pathOf,matchesNode};
+if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVAModel=api;
+return api;
+});
+
+
+/* eva-store.js */
+/* EVA 数据层：保存界面需要的状态，负责所有后端读写。
+   不直接操作界面；数据变化后通过 emit(事件) 通知控制器（workspace.js）。可以在 node 里用假 API 测试。 */
+(function(root,factory){if(typeof module!=="undefined"&&module.exports)module.exports=factory();else root.EVAStore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
+"use strict";
+const enc=encodeURIComponent;
+const M=typeof EVAModel!=="undefined"?EVAModel:require("./eva-model.js");
+const errText=e=>e&&e.message?e.message:"操作失败";
+function emptyIndex(){return {label:{favorites:"收藏文档",trash:"废纸篓",tags:"全部标签",pdf:"PDF 文档",smart:"智能分组",search:"搜索"},parent:{},icon:{favorites:"star",trash:"trash",tags:"tag",pdf:"pdf",smart:"clock",search:"search"},fixed:{favorites:1,trash:1,tags:1,pdf:1},dead:["smart","search"]}}
+function revokePdf(d){if(d&&d.pdf)for(const u of d.pdf.urls.values())URL.revokeObjectURL(u)}
+function makeDoc(info,libId){return {id:info.id,name:info.name,revision:info.revision,trashed:!!info.trashed,libraryId:info.library_id||libId,kind:M.kindOf(info.name),date:"—",groups:[],versions:[],tags:[],favorite:false,comment:"",rating:0,size:null,body:null,intel:null,pdf:null,pdfError:null,hydrated:false}}
+
+class Store{
+  constructor(Api){
+    this.api=new Api({onUnauthorized:()=>{if(this.state.session){this.reset("登录已失效，请重新登录");this.emit("session")}}});
+    this.state={session:false,username:"",libraries:[],library:null,tree:[],smartGroups:[],docs:[],members:new Map(),orders:new Map(),index:emptyIndex()};
+    this.handlers={};this.message="";this.gen=0;this.writing=false;this.hydrating=new Map();
+  }
+  on(name,fn){this.handlers[name]=fn}
+  emit(name){if(this.handlers[name])this.handlers[name]()}
+  notify(message){this.message=message;this.emit("status")}
+  reset(message){this.gen++;const s=this.state;for(const d of s.docs)revokePdf(d);s.session=false;s.library=null;s.tree=[];s.smartGroups=[];s.docs=[];s.members=new Map();s.orders=new Map();s.index=emptyIndex();this.message=message||"";this.writing=false}
+  find(id){return this.state.docs.find(d=>d.id===id)}
+
+  async login(username,password){
+    await this.api.login(username,password);const s=this.state;s.session=true;s.username=username;s.libraries=await this.api.get("/libraries");
+    if(!s.libraries.length){this.notify("当前账户没有可访问的资料库");this.emit("session");return}
+    await this.openLibrary(s.libraries[0].id);
+  }
+  async logout(){try{await this.api.logout()}catch(e){/* 本地会话照常清除 */}this.reset("");this.emit("session")}
+
+  async openLibrary(id){
+    const s=this.state,t=++this.gen;this.writing=false;for(const d of s.docs)revokePdf(d);
+    s.docs=[];s.members=new Map();s.orders=new Map();
+    const lib=s.libraries.find(x=>x.id===id)||s.libraries[0];
+    try{
+      const [rows,smart]=await Promise.all([this.api.get(`/libraries/${enc(lib.id)}/tree`),this.api.get(`/libraries/${enc(lib.id)}/smart-groups`)]);
+      if(t!==this.gen)return;
+      s.library=lib;s.tree=rows;s.smartGroups=smart;await this.refreshDocs(t);if(t!==this.gen)return;
+      this.buildIndex();this.notify(s.library.role==="reader"?"已连接（只读）":"已连接本地后端");
+      this.emit("session");this.emit("change");this.hydrateAll();this.loadSmartCounts(t);
+    }catch(e){if(t===this.gen){this.notify(errText(e));this.emit("session");this.emit("change")}}
+  }
+  buildIndex(){const s=this.state,idx=s.index=emptyIndex();if(!s.library)return;M.index([M.libraryNode(s.library,s.tree)],idx);
+    for(const g of s.smartGroups){const k=M.SMART+g.id;idx.label[k]=g.name;idx.parent[k]="smart";idx.icon[k]="clock"}}
+
+  /* 列表接口只返回 id/名称/版本；标签、收藏、所在分组要逐个文档读取，所以先汇总再“补水”。 */
+  async refreshDocs(ticket){
+    const s=this.state,t=ticket===undefined?this.gen:ticket;if(!s.library)return;
+    const lists=await Promise.all([this.api.get(`/libraries/${enc(s.library.id)}/trash`),...s.tree.map(g=>this.api.get(`/groups/${enc(g.id)}/documents`))]);
+    if(t!==this.gen)return;
+    const merged=new Map();for(const list of lists)for(const info of list)if(info&&!merged.has(info.id))merged.set(info.id,info);
+    const old=new Map(s.docs.map(d=>[d.id,d]));
+    s.docs=[...merged.values()].map(info=>{const prev=old.get(info.id);if(prev&&prev.revision===info.revision){prev.name=info.name;prev.trashed=!!info.trashed;return prev}return makeDoc(info,s.library.id)});
+  }
+  hydrate(id){
+    const d=this.find(id);if(!d||d.trashed)return Promise.resolve();
+    const key=id+":"+d.revision+"@"+this.gen,running=this.hydrating.get(key);if(running)return running;
+    const t=this.gen;
+    const job=(async()=>{try{
+      const [det,org]=await Promise.all([this.api.get(`/documents/${enc(id)}/details`),this.api.get(`/documents/${enc(id)}/organization`)]);
+      if(t!==this.gen||this.find(id)!==d)return;
+      Object.assign(d,{name:det.document.name,revision:det.document.revision,groups:det.placements.map(p=>({id:p.id,name:p.name})),versions:det.versions,tags:org.tags,favorite:org.favorite,comment:org.comment,rating:org.rating,hydrated:true});
+      await this.sizeOf(d,t);
+    }catch(e){if(t===this.gen&&e.status!==404)this.notify(errText(e))}})().finally(()=>this.hydrating.delete(key));
+    this.hydrating.set(key,job);return job;
+  }
+  async hydrateAll(){
+    const t=this.gen,ids=this.state.docs.filter(d=>!d.trashed&&!d.hydrated).map(d=>d.id);
+    for(let i=0;i<ids.length;i+=6){await Promise.all(ids.slice(i,i+6).map(id=>this.hydrate(id)));if(t===this.gen&&this.state.session)this.emit("change")}
+  }
+  /* 后端没有单独的“大小”字段；用 Range 请求只取 1 字节，从 Content-Range 里读出总长度。 */
+  async sizeOf(d,t){
+    try{const r=await this.api.get(`/documents/${enc(d.id)}/content`,{raw:true,headers:{Range:"bytes=0-0"}});
+      if(t!==this.gen||!this.state.docs.includes(d))return;
+      const n=M.parseContentRange(r.headers.get("Content-Range"));if(n!==null){d.size=M.formatSize(n);this.emit("grid")}}
+    catch(e){/* 读不到大小时留空 */}
+  }
+  async loadSmartCounts(t){
+    for(const g of this.state.smartGroups){const k=M.SMART+g.id;
+      try{const r=await this.api.get(`/smart-groups/${enc(g.id)}/results?limit=100`);if(t!==this.gen)return;
+        this.state.members.set(k,new Set(r.results.map(x=>x.id)));this.state.orders.set(k,r.results.map(x=>x.id))}
+      catch(e){if(t===this.gen)this.notify(errText(e))}}
+    if(t===this.gen)this.emit("sidebar");
+  }
+  /* 简单搜索框按“字面量”搜索：给关键词加双引号，避免被当成 AND / OR / 括号语法。 */
+  async runSearch(q){
+    const t=this.gen,s=this.state;if(!s.library||!q)return null;
+    try{
+      const r=await this.api.post("/search",{query:'"'+q.replace(/["\\]/g,"\\$&")+'"',library_id:s.library.id,limit:100});if(t!==this.gen)return null;
+      const key=M.SEARCH+encodeURIComponent(q);
+      for(const k of [...s.members.keys()])if(k.startsWith(M.SEARCH)){s.members.delete(k);s.orders.delete(k)}
+      s.members.set(key,new Set(r.results.map(x=>x.id)));s.orders.set(key,r.results.map(x=>x.id));
+      s.index.label[key]="搜索“"+q+"”";s.index.parent[key]="search";s.index.icon[key]="search";
+      this.notify(r.total>r.results.length?`找到 ${r.total} 个结果，显示前 ${r.results.length} 个`:`找到 ${r.total} 个结果`);
+      return key;
+    }catch(e){this.notify(errText(e));return null}
+  }
+
+  /* 正文：优先用后端提取结果（支持 PDF/Office 等）；提取不支持的纯文本类型退回读取原文。 */
+  async loadBody(d){
+    const t=this.gen;d.body={state:"LOADING",text:""};this.emit("reader");
+    try{
+      let r=null;try{r=await this.api.get(`/documents/${enc(d.id)}/extraction`)}catch(e){if(e.status!==404&&e.status!==400)throw e}
+      if(t!==this.gen||this.find(d.id)!==d)return;
+      let text=null,state=r?r.state:"UNSUPPORTED",mime=r?r.mime:"";
+      if(r&&(r.state==="READY"||r.state==="TRUNCATED"||r.state==="EMPTY"))text=r.text;
+      else if(r&&r.state==="UNSUPPORTED"&&M.isTextLike(d.name)){
+        try{const raw=await this.api.get(`/documents/${enc(d.id)}`);text=raw.text;state="RAW"}catch(e){if(e.status!==400&&e.status!==404)throw e}
+      }
+      if(t!==this.gen||this.find(d.id)!==d)return;
+      d.body=text===null?{state,text:"",mime}:{state,text,mime};
+    }catch(e){if(t===this.gen&&this.find(d.id)===d)d.body={state:"ERROR",text:"",message:errText(e)}}
+    if(t===this.gen&&this.find(d.id)===d)this.emit("reader");
+  }
+  /* PDF：页面是带登录态的接口返回的 PNG，不能直接放进 <img>，所以先取回再转成 blob 地址，按需加载。 */
+  async loadPdf(d){
+    const t=this.gen;
+    try{const info=await this.api.get(`/documents/${enc(d.id)}/pdf`);if(t!==this.gen||this.find(d.id)!==d)return;
+      revokePdf(d);d.pdf={revision:info.revision,pages:info.pages,urls:new Map(),pending:new Set(),annots:null};this.emit("reader");this.loadAnnots(d)}
+    catch(e){if(t===this.gen&&this.find(d.id)===d){d.pdfError=errText(e);this.emit("reader")}}
+  }
+  async loadPage(d,n){
+    const pdf=d.pdf;if(!pdf||pdf.urls.has(n)||pdf.pending.has(n))return;pdf.pending.add(n);const t=this.gen;
+    try{const r=await this.api.get(`/documents/${enc(d.id)}/pdf/pages/${n}?revision=${pdf.revision}`,{raw:true});if(t!==this.gen)return;pdf.urls.set(n,URL.createObjectURL(r.blob))}
+    catch(e){if(t===this.gen)this.notify(errText(e))}finally{pdf.pending.delete(n)}
+    if(t===this.gen)this.emit("page");
+  }
+  async loadAnnots(d){
+    const t=this.gen;
+    try{const list=await this.api.get(`/documents/${enc(d.id)}/pdf/annotations?revision=${d.pdf.revision}`);if(t!==this.gen||this.find(d.id)!==d||!d.pdf)return;d.pdf.annots=list;this.emit("reader")}
+    catch(e){if(t===this.gen)this.notify(errText(e))}
+  }
+  async addAnnot(d,page,rect){
+    const ok=await this.write("正在添加标注",async()=>{const row=await this.api.post(`/documents/${enc(d.id)}/pdf/annotations`,{expected_revision:d.pdf.revision,page,kind:"highlight",x:rect.x,y:rect.y,w:rect.w,h:rect.h,note:""});d.pdf.annots.push(row)});
+    if(ok){this.notify("已添加标注");this.emit("reader")}
+  }
+  async removeAnnot(d,aid){
+    const ok=await this.write("正在删除标注",async()=>{await this.api.del(`/documents/${enc(d.id)}/pdf/annotations/${enc(aid)}?revision=${d.pdf.revision}`);d.pdf.annots=d.pdf.annots.filter(a=>a.id!==aid)});
+    if(ok){this.notify("已删除标注");this.emit("reader")}
+  }
+  async loadIntel(d){
+    const t=this.gen;d.intel={loading:true};this.emit("inspector");
+    try{const r=await this.api.get(`/documents/${enc(d.id)}/intelligence?limit=10`);if(t!==this.gen||this.find(d.id)!==d)return;d.intel=r}
+    catch(e){if(t===this.gen&&this.find(d.id)===d)d.intel={loading:false,error:errText(e)}}
+    if(t===this.gen&&this.find(d.id)===d)this.emit("inspector");
+  }
+
+  /* 所有写操作共用一个入口：同一时间只允许一个写操作，统一提示错误，版本冲突时重新读取文档。 */
+  async write(label,fn){
+    if(this.writing)return false;this.writing=true;this.notify(label+"…");
+    try{await fn();return true}
+    catch(e){this.notify(errText(e));if(e&&e.status===409){const d=this.pending;if(d)await this.hydrate(d.id);this.emit("change")}return false}
+    finally{this.writing=false}
+  }
+  async setTags(d,tags){
+    const vals=[...new Set(tags.map(t=>String(t).trim()).filter(Boolean))];
+    if(vals.length>100||vals.some(t=>t.length>128))return this.notify("标签最多 100 个，每个不超过 128 字");
+    const ok=await this.write("正在保存标签",async()=>{const r=await this.api.put(`/documents/${enc(d.id)}/tags`,{tags:vals});d.tags=r.tags});
+    if(ok){this.notify("标签已更新");this.emit("change")}
+  }
+  async toggleFavorite(d){
+    const ok=await this.write("正在更新收藏",async()=>{const r=await this.api.put(`/documents/${enc(d.id)}/favorite`,{favorite:!d.favorite});d.favorite=r.favorite});
+    if(ok){this.notify(d.favorite?"已收藏":"已取消收藏");this.emit("change")}
+  }
+  async rename(d,name){
+    const ok=await this.write("正在重命名",async()=>{await this.api.put(`/documents/${enc(d.id)}/name`,{name});d.name=name});
+    if(ok){this.notify("已重命名");this.emit("change")}
+    return ok;
+  }
+  async setProperties(d,patch){
+    const ok=await this.write("正在保存属性",async()=>{await this.api.put(`/documents/${enc(d.id)}/properties`,{comment:patch.comment===undefined?d.comment:patch.comment,rating:patch.rating===undefined?d.rating:patch.rating});Object.assign(d,patch)});
+    if(ok)this.notify("属性已保存");
+    return ok;
+  }
+  async saveContent(d,text){
+    this.pending=d;
+    const ok=await this.write("正在保存",async()=>{const r=await this.api.put(`/documents/${enc(d.id)}/content`,{text,expected_revision:d.revision});d.revision=r.revision;d.body={state:"READY",text};this.cacheText(d)});
+    if(ok){this.notify("已保存（版本 "+d.revision+"）");this.emit("change")}
+    return ok;
+  }
+  /* 写入正文缓存后，全文搜索才能找到正文内容。 */
+  cacheText(d){return this.api.post(`/documents/${enc(d.id)}/extraction`).catch(()=>{})}
+  async indexText(d){
+    try{const r=await this.api.post(`/documents/${enc(d.id)}/extraction`);this.notify("正文缓存已更新（"+r.state+"）")}
+    catch(e){this.notify(errText(e))}
+  }
+  /* 后端按文件名后缀选择正文解析器；没有后缀的笔记不会被索引，所以默认补上 .md。 */
+  async createNote(name,text,groupId){
+    let id=null;if(!M.extOf(name))name+=".md";
+    const ok=await this.write("正在新建",async()=>{const r=await this.api.post("/documents",{library_id:this.state.library.id,group_id:groupId,name,text});id=r.id});
+    if(ok&&id)await this.afterCreate(id);return ok?id:null;
+  }
+  async importFile(file,groupId){
+    let id=null;
+    const ok=await this.write("正在导入 "+file.name,async()=>{id=await this.api.upload({libraryId:this.state.library.id,groupId,file,onProgress:p=>this.notify("正在导入 "+file.name+" "+Math.round(p*100)+"%")})});
+    if(ok&&id)await this.afterCreate(id);return ok?id:null;
+  }
+  async afterCreate(id){await this.refreshDocs();this.hydrate(id);this.cacheText({id});this.emit("change")}
+  async createGroup(name,parentId){
+    let id=null;
+    const ok=await this.write("正在新建分组",async()=>{const r=await this.api.post(`/libraries/${enc(this.state.library.id)}/groups`,{name,parent_id:parentId||null});id=r.id;this.state.tree=await this.api.get(`/libraries/${enc(this.state.library.id)}/tree`)});
+    if(ok){this.buildIndex();this.notify("已新建分组");this.emit("change")}
+    return ok?id:null;
+  }
+  async renameGroup(gid,name){
+    const ok=await this.write("正在重命名分组",async()=>{await this.api.put(`/groups/${enc(gid)}/name`,{name});await this.reloadPlacements()});
+    if(ok){this.notify("已重命名分组");this.emit("change")}
+  }
+  async reloadPlacements(){const s=this.state;s.tree=await this.api.get(`/libraries/${enc(s.library.id)}/tree`);this.buildIndex();await this.refreshDocs();for(const d of s.docs)d.hydrated=false;await this.hydrateAll()}
+  async trashDoc(d){
+    if(!d.groups.length)await this.hydrate(d.id);
+    const ok=await this.write("正在移至废纸篓",async()=>{for(const p of [...d.groups])await this.api.del(`/documents/${enc(d.id)}/placements/${enc(p.id)}`)});
+    if(ok){await this.refreshDocs();this.notify("已移至废纸篓");this.emit("change")}
+  }
+  async restoreDoc(d,groupId){
+    const ok=await this.write("正在恢复",async()=>{await this.api.post(`/documents/${enc(d.id)}/restore`,{group_id:groupId})});
+    if(ok){await this.refreshDocs();await this.hydrate(d.id);this.notify("已恢复到分组");this.emit("change")}
+  }
+  async moveDoc(d,source,target){
+    const ok=await this.write("正在移动",async()=>{await this.api.post(`/documents/${enc(d.id)}/move`,{source_group_id:source,target_group_id:target});d.hydrated=false;await this.hydrate(d.id)});
+    if(ok){this.notify("已移动");this.emit("change")}
+  }
+  async replicateDoc(d,groupId){
+    const ok=await this.write("正在添加引用",async()=>{await this.api.post(`/documents/${enc(d.id)}/replicate`,{group_id:groupId});d.hydrated=false;await this.hydrate(d.id)});
+    if(ok){this.notify("已添加引用");this.emit("change")}
+  }
+  async duplicateDoc(d,groupId){
+    let id=null;
+    const ok=await this.write("正在创建副本",async()=>{const r=await this.api.post(`/documents/${enc(d.id)}/duplicate`,{group_id:groupId});id=r.id});
+    if(ok&&id)await this.afterCreate(id);return ok?id:null;
+  }
+  /* PDF OCR 单页。后端 revision 必须与 PDF 一致。返回 {revision, page, text?} */
+  async ocrPage(d,page,lang="eng"){
+    if(!d.pdf)throw new Error("先加载 PDF 才能 OCR");
+    let r=null;const ok=await this.write("正在 OCR 第 "+(page+1)+" 页",async()=>{r=await this.api.post(`/documents/${enc(d.id)}/pdf/pages/${page}/ocr?revision=${d.pdf.revision}&lang=${lang}`,{})});
+    if(ok&&r){this.notify("OCR 完成："+(r.text?String(r.text.length)+" 个字符":"无文本"))}
+    return ok?r:null;
+  }
+  /* 分组操作：移动分组到新父分组（parentId=null 表示资料库顶层） */
+  async moveGroup(gid,parentId){
+    const ok=await this.write("正在移动分组",async()=>{await this.api.put(`/groups/${enc(gid)}/parent`,{parent_id:parentId});await this.reloadPlacements()});
+    if(ok){this.notify("已移动分组");this.emit("change")}
+    return ok;
+  }
+  /* 智能分组 CRUD */
+  async createSmartGroup(name,query){
+    let id=null;const ok=await this.write("正在新建智能分组",async()=>{const r=await this.api.post(`/libraries/${enc(this.state.library.id)}/smart-groups`,{name,query});id=r.id});
+    if(ok&&id){
+      this.state.smartGroups=await this.api.get(`/libraries/${enc(this.state.library.id)}/smart-groups`);this.buildIndex();await this.loadSmartCounts(this.gen);this.notify("已新建智能分组");this.emit("sidebar")
+    }
+    return ok?id:null;
+  }
+  async updateSmartGroup(gid,name,query){
+    const cur=this.state.smartGroups.find(g=>g.id===gid);if(!cur)return null;
+    const ok=await this.write("正在更新智能分组",async()=>{await this.api.put(`/smart-groups/${enc(gid)}`,{name,query,expected_revision:cur.revision})});
+    if(ok){
+      this.state.smartGroups=await this.api.get(`/libraries/${enc(this.state.library.id)}/smart-groups`);this.buildIndex();
+      const k=M.SMART+gid;if(this.state.members.has(k)){const r=await this.api.get(`/smart-groups/${enc(gid)}/results?limit=100`);this.state.members.set(k,new Set(r.results.map(x=>x.id)));this.state.orders.set(k,r.results.map(x=>x.id))}
+      this.notify("智能分组已更新");this.emit("sidebar");this.emit("change")
+    }
+    return ok;
+  }
+  async deleteSmartGroup(gid){
+    const cur=this.state.smartGroups.find(g=>g.id===gid);if(!cur)return false;
+    const ok=await this.write("正在删除智能分组",async()=>{await this.api.del(`/smart-groups/${enc(gid)}?expected_revision=${cur.revision}`)});
+    if(ok){
+      this.state.smartGroups=this.state.smartGroups.filter(g=>g.id!==gid);const k=M.SMART+gid;this.state.members.delete(k);this.state.orders.delete(k);delete this.state.index.label[k];delete this.state.index.parent[k];delete this.state.index.icon[k];
+      this.notify("智能分组已删除");this.emit("sidebar");this.emit("change")
+    }
+    return ok;
+  }
+}
+return {Store,emptyIndex,makeDoc};
+});
+
+
+/* workspace.js */
+/* EVA 工作台控制器
+   以 R06.9 原生样板（native-ui/workspace.js）为界面目标。布局、菜单、键盘、分隔线、工具栏配置、列设置、
+   列表选择等与数据无关的交互按原样板逐函数移植；数据来源换成 EVAStore（真实后端）。 */
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const M=EVAModel;
+const store=new EVAStore.Store(EVAApi.Api),S=store.state;
+const paths={"panel-left": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 4v16\"/>", "panel-right": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M15 4v16\"/>", "layout": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 11h18\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "import": "<path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"/>", "flag": "<path d=\"M5 21V4c5-3 9 3 14 0v11c-5 3-9-3-14 0\"/>", "tag": "<path d=\"M3 4h9l9 9-8 8-10-10z\"/><circle cx=\"8\" cy=\"8\" r=\"1.4\"/>", "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6m0-10h.01\"/>", "moon": "<path d=\"M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z\"/>", "folder": "<path d=\"M3 6h7l2 3h9v11H3z\"/>", "database": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0\"/>", "inbox": "<path d=\"M4 4h16l2 12v5H2v-5zM2 16h6l2 3h4l2-3h6\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 10v8m4-8v8\"/>", "star": "<path d=\"m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 6v6l4 2\"/>", "chevron-right": "<path d=\"m9 5 7 7-7 7\"/>", "chevron-down": "<path d=\"m5 9 7 7 7-7\"/>", "chevron-left": "<path d=\"m15 5-7 7 7 7\"/>", "file": "<path d=\"M6 3h8l5 5v13H6zM14 3v6h5M9 13h7m-7 4h7\"/>", "pdf": "<path d=\"M6 3h8l5 5v13H6zM14 3v6h5\"/><path d=\"M9 16c5-9 4 2 0 0 0-3 8-2 6 1-2 1-7-3-6-1\"/>", "list": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>", "minus": "<path d=\"M5 12h14\"/>", "edit": "<path d=\"m5 15 10-10 4 4-10 10-5 1zM13 7l4 4\"/>", "highlight": "<path d=\"m5 15 10-10 4 4-10 10zM3 21h14\"/>", "link": "<path d=\"m9 15 6-6M8 17l-2 2a4 4 0 0 1-5-5l5-5a4 4 0 0 1 5 0m5-2 2-2a4 4 0 0 1 5 5l-5 5a4 4 0 0 1-5 0\"/>", "outline": "<path d=\"M5 5h14M8 12h11m-7 7h7M3 5h.01M5 12h.01M9 19h.01\"/>", "network": "<circle cx=\"12\" cy=\"5\" r=\"3\"/><circle cx=\"5\" cy=\"18\" r=\"3\"/><circle cx=\"19\" cy=\"18\" r=\"3\"/><path d=\"m10 8-4 7m8-7 4 7M8 18h8\"/>", "more": "<circle cx=\"5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/>", "x": "<path d=\"m6 6 12 12M18 6 6 18\"/>", "check": "<path d=\"m5 12 4 4 10-10\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2\"/>"};
+function icon(name){const n=document.createElementNS("http://www.w3.org/2000/svg","svg");n.setAttribute("class","ico");n.setAttribute("viewBox","0 0 24 24");n.setAttribute("aria-hidden","true");n.setAttribute("fill","none");n.setAttribute("stroke","currentColor");n.setAttribute("stroke-width","1.6");n.setAttribute("stroke-linecap","round");n.setAttribute("stroke-linejoin","round");n.innerHTML=paths[name]||paths.file;return n}
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const canWrite=()=>!!S.library&&S.library.role!=="reader";
+
+/* ---------- 界面状态（只读账号、只读分组等权限在 S.library.role 里） ---------- */
+let group=null,lastNode=null,selected=null,history=[],historyIndex=0,sort="default",ascending=true,view="list",zoom=100,inspector="info",segment="generic",layout="standard",editing=null;
+let inlineId=null,annotDrag=false;const readingPositions=new Map();let displayedDoc=null;
+let chosenIds=[],selectionAnchor=null,gridPrefs=EVAGrid.normalize({hidden:["date","tags"]});
+let searchTimer=null;
+
+/* ---------- 数据层事件 -> 界面刷新 ---------- */
+store.on("status",()=>{$("status").textContent=store.message});
+store.on("session",()=>{if(S.session)showWorkspace();else showLogin(store.message)});
+store.on("change",()=>{if(S.session)render()});
+store.on("grid",()=>{if(S.session)renderGrid(visibleDocs())});
+store.on("sidebar",()=>{if(S.session)renderSidebar()});
+store.on("reader",()=>{if(S.session)renderReader()});
+store.on("inspector",()=>{if(S.session)renderInspector()});
+store.on("page",()=>{const d=active();if(!d||!d.pdf)return;for(const sheet of $("pdfPages").querySelectorAll(".pdf-sheet")){const n=Number(sheet.dataset.page),img=sheet.querySelector("img");if(img&&!img.getAttribute("src")&&d.pdf.urls.has(n)){img.src=d.pdf.urls.get(n);sheet.dataset.ready="true"}}});
+
+/* ---------- 登录层 / 会话 ---------- */
+const LOGIN_HTML='<section id="loginView" hidden><form id="loginForm" class="login-card"><div class="login-brand">知识管理工作台</div><h1>登录</h1><p class="login-lead">连接本机的 EVA 服务。登录凭据只在当前页面内使用，刷新后需要重新登录。</p><label for="loginUser">用户名</label><input id="loginUser" autocomplete="username" maxlength="128" required><label for="loginPass">密码</label><input id="loginPass" type="password" autocomplete="current-password" maxlength="256" required><button type="submit" id="loginSubmit" class="login-submit">登录</button><p id="loginError" role="alert"></p><p class="login-foot">本地模式 · 数据保存在这台电脑上</p></form></section>';
+const ASK_HTML='<dialog id="askDialog"><form id="askForm"><h2 id="askTitle"></h2><p id="askInputWrap"><label for="askInput" id="askLabel"></label><input id="askInput"></p><p id="askSelectWrap"><label for="askSelect" id="askSelectLabel"></label><select id="askSelect"></select></p><p id="askError" role="alert"></p><div class="inline-actions"><button type="button" id="askCancel">取消</button><button type="submit">确定</button></div></form></dialog>';
+function injectShell(){document.body.insertAdjacentHTML("beforeend",LOGIN_HTML+ASK_HTML);const pdf=el("div");pdf.id="pdfPages";pdf.className="pdf-pages";pdf.hidden=true;$("readerScroll").insertBefore(pdf,$("paper"));const bar=document.querySelector(".statusbar");if(bar.children.length>1)bar.children[1].textContent="EVA · 知识管理工作台";const who=el("span","","whoami"),out=el("button","退出登录","linklike");out.type="button";out.onclick=()=>store.logout();bar.append(who,out)}
+function showLogin(message){document.body.classList.add("logged-out");$("loginView").hidden=false;group=null;selected=null;history=[];historyIndex=0;$("loginError").textContent=message||"";setTimeout(()=>$("loginUser").focus(),0)}
+function showWorkspace(){document.body.classList.remove("logged-out");$("loginView").hidden=true;if(S.library&&!known(group)){group=M.LIB+S.library.id;history=[group];historyIndex=0}const cap=document.querySelector(".command-caption");if(cap&&S.library)cap.textContent=S.library.name;const who=document.querySelector(".whoami");if(who)who.textContent=S.username;applyLayout();render();focusRow()}
+/* 通用询问对话框：opt.label + opt.value 显示输入框；opt.select 显示下拉选择。返回 {value, selected} 或 null（取消）。 */
+function ask(opt){return new Promise(resolve=>{const dlg=$("askDialog"),hasInput=!!opt.label,hasSelect=!!opt.select;
+  $("askTitle").textContent=opt.title||"";$("askInputWrap").hidden=!hasInput;$("askSelectWrap").hidden=!hasSelect;$("askError").textContent="";
+  if(hasInput){$("askLabel").textContent=opt.label;$("askInput").value=opt.value||"";$("askInput").maxLength=opt.maxLength||160}
+  if(hasSelect){$("askSelectLabel").textContent=opt.select.label||"";const s=$("askSelect");s.replaceChildren();for(const o of opt.select.options){const n=el("option","\u3000".repeat(o.indent||0)+o.name);n.value=o.id;s.append(n)}s.value=opt.select.value||"";if(s.selectedIndex<0&&s.options.length)s.value=s.options[0].value}
+  let done=false;const finish=v=>{if(done)return;done=true;dlg.oncancel=null;$("askForm").onsubmit=null;dlg.close();resolve(v)};
+  dlg.oncancel=()=>finish(null);$("askCancel").onclick=()=>finish(null);
+  $("askForm").onsubmit=e=>{e.preventDefault();const v={};if(hasInput){v.value=$("askInput").value.trim();if(!v.value){$("askError").textContent="名称不能为空";return}}if(hasSelect)v.selected=$("askSelect").value;finish(v)};
+  dlg.showModal();(hasInput?$("askInput"):$("askSelect")).focus()})}
+function status(s){$("status").textContent=s}
+const active=()=>store.find(selected);
+function known(k){return !!k&&(k in S.index.fixed||k.startsWith(M.TAG)||S.members.has(k)||k in S.index.label&&!S.index.dead.includes(k))}
+function go(g,record=true){if(!known(g))return;if(group&&!group.startsWith(M.SEARCH)&&group!==g)lastNode=group;group=g;if(record){const n=EVANavigation.visit(history,historyIndex,g);history=n.history;historyIndex=n.index}selected=null;chosenIds=[];selectionAnchor=null;render()}
+function choose(id){selected=id;chosenIds=[id];selectionAnchor=id;render()}
+function render(){if(!S.session)return;const items=visibleDocs(),ids=items.map(d=>d.id);chosenIds=chosenIds.filter(id=>ids.includes(id));if(!ids.includes(selected))selected=chosenIds[0]||ids[0]||null;if(selected&&!chosenIds.length)chosenIds=[selected];if(selected&&!chosenIds.includes(selected))selected=chosenIds[0]||null;renderNavigation(items);renderSidebar();renderGrid(items);renderReader();renderTags();renderInspector()}
+function visibleDocs(){if(!group)return [];let a=S.docs.filter(d=>M.matchesNode(d,group,S.members));const order=S.orders.get(group);if(order)a.sort((x,y)=>order.indexOf(x.id)-order.indexOf(y.id));else if(sort!=="default")a.sort((x,y)=>EVAGrid.compare(x,y,sort)*(ascending?1:-1));else if(!ascending)a.reverse();return a}
+
+/* ---------- 阅读器 ---------- */
+function readerKind(d){return d&&d.kind==="PDF"?"pdf":d&&d.kind==="Markdown"?"markdown":d?"text":null}
+function renderPaper(){const d=active();$("paper").replaceChildren();$("paper").style.zoom=zoom/100;$("zoomReset").textContent=zoom+"%";if(!d){$("paper").append(el("p","请选择文档。"));return}if(d.trashed){$("paper").append(el("h1",d.name),el("div","此文档在废纸篓中，恢复后才能阅读。","lead"));return}
+  if(!d.body||d.body.state==="LOADING"){$("paper").append(el("p",d.body?"正在加载正文…":"正在读取…","empty"));if(!d.body)store.loadBody(d);return}
+  const b=d.body;
+  if(b.state==="ERROR"){$("paper").append(el("p","正文加载失败："+b.message,"empty"));return}
+  if(!["READY","TRUNCATED","EMPTY","RAW"].includes(b.state)){$("paper").append(el("div",d.name,"eyebrow"),el("h1",d.name),el("div",b.state==="ENCRYPTED"?"这个文件已加密，无法在线预览。":b.state==="TOO_LARGE"?"文件太大，暂不支持在线预览。":"这种文件类型暂不支持在线预览，可以下载后用本地程序打开。","lead"));return}
+  if(!b.text.trim()){$("paper").append(el("h1",d.name),el("div","这个文档没有可显示的文字。","lead"));return}
+  for(const x of EVAReader.blocks(b.text))$("paper").append(el(x.tag,x.text))}
+function renderReader(){const d=active(),kind=readerKind(d);
+const switched=displayedDoc!==(d?.id||null);if(switched){if(displayedDoc)readingPositions.set(displayedDoc,$("readerScroll").scrollTop);displayedDoc=d?.id||null;inlineId=null}
+const isPdf=kind==="pdf";
+$("readerPages").hidden=!isPdf;$("readerScroll").classList.toggle("native-pdf-scroll",isPdf);$("pdfPages").hidden=!isPdf;
+$("paper").hidden=isPdf||inlineId===d?.id&&!!d;
+$("inlineEditor").hidden=!(d&&inlineId===d.id);
+const textLike=!!d&&M.isTextLike(d.name)&&!d.trashed;
+$("readerMode").disabled=!textLike||!canWrite();$("readerMode").textContent=inlineId===d?.id&&d?"阅读":"编辑";
+$("openPdf").disabled=!canWrite();$("editDoc").disabled=!textLike||!canWrite();
+$("docCaption").textContent=d?.name||"未选中文档";
+$("favorite").disabled=!d||d.trashed;$("favorite").setAttribute("aria-pressed",String(!!d?.favorite));$("addTag").disabled=!d||d.trashed;
+if(isPdf){if(!annotDrag)renderPdf(d);for(const id of ["zoomOut","zoomIn","zoomReset"])$(id).disabled=true}
+else{$("pdfPages").replaceChildren();for(const id of ["zoomOut","zoomIn","zoomReset"])$(id).disabled=false;renderPaper();$("paper").classList.toggle("plain-text",kind==="text")}
+if(switched)$("readerScroll").scrollTop=readingPositions.get(d?.id)||0}
+/* PDF：页面图片由数据层按需取回（见 EVAStore.loadPage），这里只负责画页面框和页码栏 */
+function renderPdf(d){if(!d)return;const box=$("pdfPages"),rail=$("readerPages"),pages=d.pdf?d.pdf.pages:0;rail.replaceChildren(el("div","页面","reader-page-label"));box.replaceChildren();
+  if(d.pdfError){box.append(el("p",d.pdfError,"empty"));return}
+  if(!d.pdf){box.append(el("p","正在读取 PDF…","empty"));store.loadPdf(d);return}
+  for(let i=0;i<pages;i++){const sheet=el("div",undefined,"pdf-sheet");sheet.dataset.page=i;sheet.dataset.ready="false";sheet.dataset.number=i+1;const img=document.createElement("img");img.alt="第 "+(i+1)+" 页";img.draggable=false;if(d.pdf.urls.has(i)){img.src=d.pdf.urls.get(i);sheet.dataset.ready="true"}sheet.append(img);sheet.addEventListener("pointerdown",e=>startAnnot(e,d,sheet));box.append(sheet);pageObserver.observe(sheet);
+    const tile=el("button",undefined,"page-tile"+(i===0?" active":""));tile.type="button";tile.setAttribute("aria-label","第 "+(i+1)+" 页");const mini=el("span",undefined,"page-mini");mini.append(el("b","第 "+(i+1)+" 页"),el("i"),el("i"));tile.append(mini,el("small",String(i+1)));tile.onclick=()=>{box.children[i]?.scrollIntoView({block:"start"});markTile(i)};rail.append(tile)}
+  box.append(el("p","在页面上拖动鼠标可以添加高亮标注。","pdf-hint"));
+  for(let i=0;i<Math.min(pages,3);i++)store.loadPage(d,i);
+  drawAnnots(d)}
+function markTile(i){for(const t of $("readerPages").querySelectorAll(".page-tile"))t.classList.toggle("active",Number(t.querySelector("small").textContent)-1===i)}
+function drawAnnots(d){if(!d||!d.pdf)return;for(const sheet of $("pdfPages").querySelectorAll(".pdf-sheet")){for(const a of sheet.querySelectorAll(".pdf-annot:not(.draft)"))a.remove();const page=Number(sheet.dataset.page);for(const a of d.pdf.annots||[])if(a.page===page){const r=el("div",undefined,"pdf-annot"+(a.kind==="note"?" note":""));r.style.left=a.x*100+"%";r.style.top=a.y*100+"%";r.style.width=a.w*100+"%";r.style.height=a.h*100+"%";r.title=a.note||"标注";sheet.append(r)}}}
+function startAnnot(e,d,sheet){if(e.button!==0||!canWrite())return;const img=sheet.querySelector("img");if(!img||!img.naturalWidth)return;e.preventDefault();try{sheet.setPointerCapture(e.pointerId)}catch(err){/* 个别浏览器不支持 */}
+  const rect=sheet.getBoundingClientRect(),at=m=>({x:clamp01((m.clientX-rect.left)/rect.width),y:clamp01((m.clientY-rect.top)/rect.height)}),a=at(e);let b=a;annotDrag=true;const box=el("div",undefined,"pdf-annot draft");sheet.append(box);
+  const draw=()=>{const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);box.style.left=x*100+"%";box.style.top=y*100+"%";box.style.width=Math.abs(a.x-b.x)*100+"%";box.style.height=Math.abs(a.y-b.y)*100+"%"};
+  const move=m=>{b=at(m);draw()},up=()=>{annotDrag=false;sheet.removeEventListener("pointermove",move);sheet.removeEventListener("pointerup",up);sheet.removeEventListener("pointercancel",up);box.remove();const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),w=Math.abs(a.x-b.x),h=Math.abs(a.y-b.y);if(w>0.01&&h>0.01)store.addAnnot(d,Number(sheet.dataset.page),{x,y,w:Math.min(w,1-x),h:Math.min(h,1-y)})};
+  draw();sheet.addEventListener("pointermove",move);sheet.addEventListener("pointerup",up);sheet.addEventListener("pointercancel",up)}
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const pageObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{for(const en of entries){if(!en.isIntersecting)continue;const sheet=en.target,d=active();pageObserver.unobserve(sheet);if(d&&d.pdf&&sheet.isConnected)store.loadPage(d,Number(sheet.dataset.page))}},{root:$("readerScroll"),rootMargin:"900px"}):{observe(){}};
+let tileTick=false;
+function trackTile(){if(tileTick)return;tileTick=true;requestAnimationFrame(()=>{tileTick=false;const d=active();if(!d||!d.pdf)return;const top=$("readerScroll").getBoundingClientRect().top;let best=-1,gap=1e9;for(const s of $("pdfPages").querySelectorAll(".pdf-sheet")){const g=Math.abs(s.getBoundingClientRect().top-top);if(g<gap){gap=g;best=Number(s.dataset.page)}}if(best>=0)markTile(best)})}
+
+/* ---------- 标签栏 / 检查器 ---------- */
+function renderTags(){const d=active();$("tags").replaceChildren();for(const t of d?.tags||[])$("tags").append(EVAComponents.tagToken(t,()=>store.setTags(d,d.tags.filter(v=>v!==t))))}
+function grid(pane,rows){const dl=el("dl",undefined,"property-grid editable-properties");for(const [k,v] of rows){const dd=el("dd");if(v&&v.nodeType)dd.append(v);else dd.textContent=v===null||v===undefined||v===""?"—":String(v);dl.append(el("dt",k),dd)}pane.append(dl)}
+function renderInspector(){for(const b of document.querySelectorAll(".inspect-tabs button"))b.setAttribute("aria-pressed",String(b.id==="inspect-"+inspector));const pane=$("insContent"),d=active();pane.replaceChildren();if(!d){pane.append(el("p","未选中文档","empty"));return}const title=t=>pane.append(el("div",t,"inspect-section"));const editable=canWrite()&&!d.trashed;
+  if(inspector==="info"){const s=el("div",undefined,"inspect-segments");for(const [k,t] of [["generic","通用"],["data","数据"]]){const b=el("button",t);b.setAttribute("aria-pressed",String(segment===k));b.onclick=()=>{segment=k;renderInspector()};s.append(b)}pane.append(s);
+    if(segment==="generic"){const name=el("input");name.value=d.name;name.maxLength=160;name.setAttribute("aria-label","文档名称");name.disabled=!editable;name.onchange=async()=>{const v=name.value.trim();if(!v||v===d.name){name.value=d.name;return}await store.rename(d,v)};
+      title("文档属性");grid(pane,[["名称",name],["路径",d.trashed?"废纸篓":d.hydrated?d.groups.map(g=>g.name).join(" / ")||"（不在任何分组中）":"读取中…"],["修改时间","—"],["文件类型",d.kind],["大小",d.size||(d.hydrated?"读取中…":"—")]]);
+      const stars=el("div",undefined,"rating-control");for(let i=1;i<=5;i++){const b=el("button",i<=d.rating?"★":"☆");b.setAttribute("aria-label","评分 "+i);b.setAttribute("aria-pressed",String(i<=d.rating));b.disabled=!editable;b.onclick=()=>store.setProperties(d,{rating:d.rating===i?0:i});stars.append(b)}
+      grid(pane,[["评分",stars],["标签",d.tags.join("、")||"—"]]);title("备注");const t=el("textarea");t.value=d.comment||"";t.maxLength=1000;t.rows=4;t.setAttribute("aria-label","备注");t.disabled=!editable;t.onchange=()=>store.setProperties(d,{comment:t.value});grid(pane,[["备注",t]])}
+    else{title("文档身份与数据");const source={READY:"后端提取",TRUNCATED:"后端提取（已截断）",EMPTY:"空文档",RAW:"原始文本"};grid(pane,[["文档 ID",d.id],["版本","第 "+d.revision+" 版"],["正文字符",d.body&&d.body.text?String(d.body.text.length):d.hydrated?"—":"读取中…"],["正文来源",d.body?source[d.body.state]||d.body.state:"—"],["存储","本地后端 · 对象存储"]])}}
+  else if(inspector==="tag"){title("文档标签");const tokens=el("div",undefined,"inspector-tokens");for(const t of d.tags)tokens.append(EVAComponents.tagToken(t,()=>store.setTags(d,d.tags.filter(x=>x!==t))));pane.append(tokens);const input=el("input");input.placeholder="添加标签…";input.setAttribute("aria-label","检查器添加标签");input.className="inspector-input";input.disabled=!editable;input.onkeydown=e=>{if(e.key!=="Enter")return;const t=EVAComponents.normalizeTag(input.value,d.tags);if(t){input.value="";store.setTags(d,[...d.tags,t])}};pane.append(input)}
+  else if(inspector==="outline"){title("文档目录");const hs=[...$("paper").querySelectorAll("h1,h2")];if(!hs.length)pane.append(el("p","这篇文档没有可以跳转的标题。","empty"));for(const h of hs){const b=el("button",h.textContent,"inspector-outline");b.onclick=()=>h.scrollIntoView({block:"start"});pane.append(b)}}
+  else if(inspector==="highlight"){if(d.kind!=="PDF")pane.append(el("p","标注功能目前支持 PDF 文档。","empty"));else{title("PDF 标注");const list=d.pdf?d.pdf.annots||[]:null;if(list===null)pane.append(el("p","正在读取标注…","empty"));else if(!list.length)pane.append(el("p","这篇文档还没有标注。在页面上拖动鼠标即可添加高亮。","empty"));for(const a of list){const n=el("div",undefined,"note"+(a.kind==="note"?" green":""));n.append(el("p",a.note||(a.kind==="note"?"便签":"高亮")),el("small","第 "+(a.page+1)+" 页"));if(canWrite()){const x=el("button","×","note-remove");x.type="button";x.setAttribute("aria-label","删除标注");x.onclick=()=>store.removeAnnot(d,a.id);n.append(x)}pane.append(n)}}}
+  else if(inspector==="network"){title("相关文档");if(!d.intel){pane.append(el("p","正在计算…","empty"));store.loadIntel(d);return}if(d.intel.error){pane.append(el("p",d.intel.error,"empty"));return}for(const r of d.intel.related||[]){const b=el("button",undefined,"related-item");b.append(icon("file"),el("span",r.name),el("span",Math.round(r.score*100)+"%","related-score"));b.onclick=()=>{go(M.LIB+S.library.id);choose(r.id)};pane.append(b)}if(!(d.intel.related||[]).length)pane.append(el("p","暂无相关文档。","empty"));title("推荐分组");for(const c of d.intel.classifications||[]){const b=el("button",undefined,"related-item");b.append(icon("folder"),el("span",c.name),el("span",Math.round(c.score*100)+"%","related-score"));b.onclick=()=>go(M.GRP+c.id);pane.append(b)}pane.append(el("p","由后端按正文词汇相似度计算，先“更新正文缓存”结果更准确。","inspect-note"))}
+  else{title("版本历史");if(!d.hydrated)pane.append(el("p","正在读取…","empty"));else if(!(d.versions||[]).length)pane.append(el("p","没有版本记录。","empty"));for(const v of (d.versions||[]).slice().reverse())pane.append(el("button","版本 "+v.number+" · "+String(v.sha256).slice(0,12),"inspector-outline"))}}
+
+/* ---------- 操作：废纸篓、移动、重命名、分组、下载 ---------- */
+function groupOptions(){return S.library?M.flatten([M.libraryNode(S.library,S.tree)]).filter(n=>n.id.startsWith("grp:")).map(n=>({id:n.id.slice(4),name:n.name,indent:n.depth-1})):[]}
+async function pickTarget(title){const opts=groupOptions();if(!opts.length){status("请先新建一个分组");return null}const v=await ask({title,select:{label:"目标分组",options:opts}});return v?v.selected:null}
+async function trashAction(d){if(d.trashed){const gid=await pickTarget("恢复到分组");if(gid)await store.restoreDoc(d,gid)}else await store.trashDoc(d)}
+async function moveDialog(d){if(!d.hydrated)await store.hydrate(d.id);const opts=groupOptions().filter(g=>!d.groups.some(x=>x.id===g.id));if(!opts.length){status("文档已经在这个分组里，或者没有其他分组");return}const v=await ask({title:"移动到分组",select:{label:"目标分组",options:opts}});if(!v)return;const here=group&&group.startsWith("grp:")&&d.groups.some(x=>"grp:"+x.id===group);const source=here?group.slice(4):(d.groups[0]&&d.groups[0].id);if(!source){status("读不到文档当前所在的分组");return}await store.moveDoc(d,source,v.selected)}
+async function renameDialog(d){const v=await ask({title:"重命名",label:"新名称",value:d.name});if(v)await store.rename(d,v.value)}
+async function groupDialog(parentId){const opts=[{id:"",name:"（资料库顶层）",indent:0},...groupOptions()];const v=await ask({title:"新建分组",label:"分组名称",select:{label:"放在哪个分组下",options:opts,value:parentId||""}});if(!v)return;const id=await store.createGroup(v.value,v.selected||null);if(id)go("grp:"+id)}
+async function renameGroupDialog(gid,name){const v=await ask({title:"分组改名",label:"新的分组名称",value:name});if(v)await store.renameGroup(gid,v.value)}
+async function targetGroup(){const opts=groupOptions();if(!opts.length)return null;const here=group&&group.startsWith("grp:")?group.slice(4):"";if(here)return here;if(opts.length===1)return opts[0].id;return pickTarget("选择分组")}
+async function importFiles(files){const f=files[0];if(!f)return;if(f.size>32*1024*1024){status("文件超过 32 MiB，后端暂不支持");return}const gid=await targetGroup();if(!gid)return;const id=await store.importFile(f,gid);if(id){go("grp:"+gid);choose(id)}}
+async function downloadDoc(d){try{const r=await store.api.get("/documents/"+encodeURIComponent(d.id)+"/content",{raw:true,timeout:120000});const url=URL.createObjectURL(r.blob),a=document.createElement("a");a.href=url;a.download=d.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);status("已开始下载 "+d.name)}catch(e){status(e.message||"下载失败")}}
+/* ---------- 布局、菜单（移植自 R06.9 样板） ---------- */
+const LAYOUT_KEY="eva-live-layout-v1";let layoutState=EVALayout.normalize(null);
+try{layoutState=EVALayout.normalize(JSON.parse(localStorage.getItem(LAYOUT_KEY)))}catch{}
+function persistLayout(){try{localStorage.setItem(LAYOUT_KEY,JSON.stringify(layoutState))}catch{status("布局记忆不可用")}}
+function applyLayout(){layout=layoutState.mode;const b=document.body,r=EVALayout.resolve(layoutState,document.querySelector(".workspace").clientWidth,document.querySelector(".workspace").clientHeight);b.classList.remove("vertical","list-only","read-only");if(layout!=="standard")b.classList.add(layout);b.classList.toggle("hide-side",!r.showSide);b.classList.toggle("hide-ins",!r.showIns);b.classList.toggle("dark",layoutState.dark);for(const [k,v] of Object.entries({"--side-width":r.side,"--ins-width":r.ins,"--list-width":r.listWidth,"--list-height":r.listHeight}))document.documentElement.style.setProperty(k,v+"px");$("toggleSide").setAttribute("aria-pressed",String(r.showSide));$("toggleIns").setAttribute("aria-pressed",String(r.showIns));$("theme").setAttribute("aria-pressed",String(layoutState.dark));$("centerSplit").setAttribute("aria-orientation",layout==="vertical"?"vertical":"horizontal");$("sideSplit").setAttribute("aria-valuenow",r.side);$("insSplit").setAttribute("aria-valuenow",r.ins);$("centerSplit").setAttribute("aria-valuenow",layout==="vertical"?r.listWidth:r.listHeight);$("toggleSide").title=r.autoSide?"空间不足，侧栏自动隐藏":"侧栏";$("toggleIns").title=r.autoIns?"空间不足，检查器自动隐藏":"检查器"}
+function setLayout(v){layoutState=EVALayout.normalize({...layoutState,mode:v});applyLayout();persistLayout();status("布局："+v)}
+function resetLayout(){layoutState=EVALayout.normalize(null);applyLayout();persistLayout();status("已恢复默认布局")}
+let menuReturn=null;
+function hideMenu(restore=false){const m=$("menu");m.hidden=true;if(restore&&menuReturn?.isConnected)menuReturn.focus();menuReturn=null}
+function showMenu(x,y,items,trigger=document.activeElement){const m=$("menu");m.replaceChildren();menuReturn=trigger;for(const [label,fn,hint="",enabled=true] of items){const b=el("button",label);if(hint)b.append(el("span",hint,"accelerator"));b.disabled=!enabled;b.type="button";b.setAttribute("role","menuitem");b.tabIndex=-1;b.onclick=()=>{hideMenu();fn()};m.append(b)}m.hidden=false;const pos=EVAComponents.menuPosition(x,y,m.offsetWidth,m.offsetHeight,innerWidth,innerHeight);m.style.left=pos.left+"px";m.style.top=pos.top+"px";m.querySelector("button:not(:disabled)")?.focus()}
+function menuAt(id,items){const r=$(id).getBoundingClientRect();showMenu(r.left,r.bottom+2,items,$(id))}
+$("menu").onkeydown=e=>{const items=[...$("menu").querySelectorAll('[role="menuitem"]:not(:disabled)')];if(e.key==="Escape"){e.preventDefault();e.stopPropagation();hideMenu(true);return}if(e.key==="Tab"){hideMenu(true);return}if(["ArrowUp","ArrowDown","Home","End"].includes(e.key)){e.preventDefault();items[EVAComponents.menuIndex(items.indexOf(document.activeElement),e.key,items.length)]?.focus()}};
+function layoutMenu(){return [["标准 · 上下分割",()=>setLayout("standard")],["纵向 · 左右分割",()=>setLayout("vertical")],["纯列表",()=>setLayout("list-only")],["专注阅读",()=>setLayout("read-only")],["恢复默认布局",resetLayout]]}
+
+/* ---------- 工具栏与阅读器按钮 ---------- */
+async function edit(d,draft){editing=d?d.id:null;$("editorTitle").textContent=d?"编辑文档":"新建笔记";$("editName").value=draft?draft.name:d?d.name:"";if(d&&!d.body)await store.loadBody(d);$("editBody").value=draft?draft.body:d&&(d.body&&d.body.text)||"";$("editor").showModal()}
+$("editorForm").onsubmit=async e=>{e.preventDefault();const name=$("editName").value.trim(),body=$("editBody").value;if(!name||store.writing)return;const d=store.find(editing);
+if(d){if(body!==((d.body&&d.body.text)||"")){if(!await store.saveContent(d,body))return}if(name!==d.name)await store.rename(d,name)}
+else{$("editor").close();const gid=await targetGroup();if(!gid){edit(null,{name,body});return}const id=await store.createNote(name,body,gid);if(id){go("grp:"+gid);choose(id)}return}
+$("editor").close()};
+$("cancelEdit").onclick=()=>$("editor").close();$("newDoc").onclick=$("sideNew").onclick=()=>edit();$("editDoc").onclick=()=>edit(active());
+let importTarget=null;
+$("importDoc").onclick=()=>{importTarget=null;$("fileInput").click()};$("fileInput").removeAttribute("accept");$("fileInput").onchange=()=>{importFiles($("fileInput").files);$("fileInput").value=""};
+$("openPdf").onclick=()=>{importTarget=null;$("pdfInput").click()};$("pdfInput").onchange=()=>{importFiles($("pdfInput").files);$("pdfInput").value=""};
+$("readerMode").onclick=()=>{const d=active();if(!d||$("readerMode").disabled)return;if(inlineId===d.id){inlineId=null;renderReader();return}inlineId=d.id;$("inlineBody").value=d.body&&d.body.text||"";renderReader();$("inlineBody").focus()};
+$("inlineCancel").onclick=()=>{inlineId=null;renderReader()};
+$("inlineSave").onclick=async()=>{const d=active();if(d&&d.id===inlineId){if(await store.saveContent(d,$("inlineBody").value))inlineId=null;render()}};
+function queueSearch(){clearTimeout(searchTimer);const q=$("search").value.trim();if(!q){if(group&&group.startsWith(M.SEARCH))go(lastNode||M.LIB+(S.library?S.library.id:""));return}searchTimer=setTimeout(runSearch,300)}
+async function runSearch(){const q=$("search").value.trim();if(!S.library||!q)return;const k=await store.runSearch(q);if(k)go(k)}
+$("back").onclick=()=>{if(historyIndex>0)go(history[--historyIndex],false)};$("forward").onclick=()=>{if(historyIndex<history.length-1)go(history[++historyIndex],false)};$("search").oninput=queueSearch;$("search").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(searchTimer);runSearch()}else if(e.key==="Escape"){$("search").value="";queueSearch()}};$("sort").onchange=e=>{sort=e.target.value;render()};$("sortDir").onclick=()=>{ascending=!ascending;render()};for(const b of document.querySelectorAll("[data-sort]"))b.onclick=()=>{sort=b.dataset.sort;$("sort").value=sort;render()};$("favorite").onclick=()=>{const d=active();if(d)store.toggleFavorite(d)};
+$("toggleSide").onclick=()=>{if(layoutState.mode==="read-only"){layoutState.mode="standard";layoutState.sideHidden=false}else if(EVALayout.resolve(layoutState,document.querySelector(".workspace").clientWidth,document.querySelector(".workspace").clientHeight).autoSide){status("窗口过窄，扩大窗口后恢复侧栏");return}else layoutState.sideHidden=!layoutState.sideHidden;applyLayout();persistLayout()};$("toggleIns").onclick=()=>{if(layoutState.mode==="read-only"){layoutState.mode="standard";layoutState.insHidden=false}else if(EVALayout.resolve(layoutState,document.querySelector(".workspace").clientWidth,document.querySelector(".workspace").clientHeight).autoIns){status("窗口过窄，扩大窗口后恢复检查器");return}else layoutState.insHidden=!layoutState.insHidden;applyLayout();persistLayout()};$("theme").onclick=()=>{layoutState.dark=!layoutState.dark;applyLayout();persistLayout()};$("layoutButton").onclick=()=>menuAt("layoutButton",layoutMenu());$("sideSettings").onclick=()=>menuAt("sideSettings",layoutMenu());$("sideMenu").onclick=()=>menuAt("sideMenu",commandItems(["newDoc","importDoc","newGroup"]));
+$("tagFocus").onclick=()=>$("addTag").focus();$("addTag").onkeydown=e=>{if(e.key!=="Enter")return;const d=active(),t=e.target.value.trim();if(d&&EVAComponents.normalizeTag(t,d.tags)){e.target.value="";store.setTags(d,[...d.tags,t])}};for(const b of document.querySelectorAll(".inspect-tabs button"))b.onclick=()=>{inspector=b.id.slice(8);renderInspector()};$("showOutline").onclick=()=>{inspector="outline";renderInspector()};$("showNotes").onclick=()=>{inspector="highlight";renderInspector()};
+function stepDoc(delta){const items=visibleDocs(),i=items.findIndex(d=>d.id===selected);if(items[i+delta])choose(items[i+delta].id)}$("prevDoc").onclick=()=>stepDoc(-1);$("nextDoc").onclick=()=>stepDoc(1);$("zoomOut").onclick=()=>{zoom=EVAReader.zoom(zoom-10);renderReader()};$("zoomIn").onclick=()=>{zoom=EVAReader.zoom(zoom+10);renderReader()};$("zoomReset").onclick=()=>{zoom=100;renderReader()};
+function bindSplitter(id,keyFor,axisFor,reverse=false){const node=$(id);const set=(key,v)=>{layoutState=EVALayout.resize(layoutState,key,v);applyLayout()};node.onpointerdown=e=>{if(e.button!==0)return;const key=keyFor(),axis=axisFor(),origin=axis==="x"?e.clientX:e.clientY,initial=Number(node.getAttribute("aria-valuenow"));node.setPointerCapture(e.pointerId);node.onpointermove=m=>set(key,initial+((axis==="x"?m.clientX:m.clientY)-origin)*(reverse?-1:1));node.onpointerup=node.onpointercancel=()=>{node.onpointermove=null;persistLayout()}};node.onkeydown=e=>{const axis=axisFor(),keys=axis==="x"?["ArrowLeft","ArrowRight"]:["ArrowUp","ArrowDown"];if(!keys.includes(e.key))return;e.preventDefault();set(keyFor(),Number(node.getAttribute("aria-valuenow"))+(e.key===keys[1]?10:-10)*(reverse?-1:1));persistLayout()}}
+bindSplitter("sideSplit",()=>"side",()=>"x");bindSplitter("insSplit",()=>"ins",()=>"x",true);bindSplitter("centerSplit",()=>layout==="vertical"?"listWidth":"listHeight",()=>layout==="vertical"?"x":"y");window.addEventListener("resize",applyLayout);
+document.addEventListener("click",e=>{if(!e.target.closest("#menu")&&!e.target.closest("#actions,#layoutButton,#sideMenu,#sideSettings,#menuFile,#menuEdit,#menuView,#menuGo,#menuWindow,#historyMenu,#locationMenu"))hideMenu()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden)hideMenu(true)});
+
+/* ---------- 命令注册（快捷键、菜单、工具栏共用） ---------- */
+const commandRegistry=new EVACommands.Registry();
+const commandLabels={newDoc:"新建笔记",importDoc:"导入文件",favorite:"收藏 / 取消收藏",tagFocus:"编辑标签",toggleSide:"显示 / 隐藏侧栏",toggleIns:"显示 / 隐藏检查器",theme:"切换主题",editDoc:"编辑文档",back:"后退",forward:"前进",search:"搜索资料库",trash:"移至废纸篓 / 恢复",rename:"重命名…",moveDoc:"移动到分组…",replicate:"引用到分组…",duplicate:"创建副本…",download:"下载",indexText:"更新正文缓存",newGroup:"新建分组…",logout:"退出登录",standard:"标准 · 上下分割",vertical:"纵向 · 左右分割","list-only":"纯列表","read-only":"专注阅读",resetLayout:"恢复默认布局",customize:"自定义工具栏…",ocrPage:"OCR 当前 PDF 页…",copyLink:"复制文档链接",newSmart:"新建智能分组…",editSmart:"编辑智能分组…",deleteSmart:"删除智能分组",moveGroup:"移动分组到…",deletePermanent:"永久删除"};
+const hints={search:"Ctrl/⌘ F",toggleSide:"Ctrl/⌘ B",favorite:"Ctrl/⌘ Shift F"};
+const NEEDS_DOC=["favorite","tagFocus","editDoc","trash","rename","moveDoc","replicate","duplicate","download","indexText","ocrPage","copyLink","deletePermanent"];
+const NEEDS_WRITABLE_DOC=["rename","moveDoc","replicate","duplicate","indexText","ocrPage"];
+for(const [id,label] of Object.entries(commandLabels)){const b=$(id);if(!b||typeof b.onclick!=="function")continue;const fn=b.onclick;commandRegistry.add(id,{run:()=>fn.call(b),enabled:()=>!b.disabled&&(!NEEDS_DOC.includes(id)||!!active())});b.onclick=()=>commandRegistry.run(id)}
+const writableDoc=()=>{const d=active();return !!d&&canWrite()&&!d.trashed};
+commandRegistry.add("search",{run:()=>$("search").focus()});
+commandRegistry.add("trash",{enabled:()=>!!active()&&(active().trashed?true:canWrite()),run:()=>trashAction(active())});
+commandRegistry.add("rename",{enabled:writableDoc,run:()=>renameDialog(active())});
+commandRegistry.add("moveDoc",{enabled:writableDoc,run:()=>moveDialog(active())});
+commandRegistry.add("replicate",{enabled:writableDoc,run:()=>replicateDialog(active())});
+commandRegistry.add("duplicate",{enabled:writableDoc,run:async()=>{const d=active(),gid=await pickTarget("创建副本到分组");if(gid){const id=await store.duplicateDoc(d,gid);if(id){go("grp:"+gid);choose(id)}}}});
+commandRegistry.add("download",{enabled:()=>!!active(),run:()=>downloadDoc(active())});
+commandRegistry.add("indexText",{enabled:writableDoc,run:()=>store.indexText(active())});
+commandRegistry.add("newGroup",{enabled:()=>canWrite(),run:()=>groupDialog(group&&group.startsWith("grp:")?group.slice(4):null)});
+commandRegistry.add("logout",{run:()=>store.logout()});
+for(const mode of ["standard","vertical","list-only","read-only"])commandRegistry.add(mode,{run:()=>setLayout(mode)});
+commandRegistry.add("resetLayout",{run:resetLayout});
+commandRegistry.add("customize",{run:openToolbarConfig});
+/* 新增命令 */
+commandRegistry.add("ocrPage",{enabled:()=>{const d=active();return writableDoc()&&d?.kind==="PDF"},run:async()=>{const d=active();const v=await ask({title:"OCR PDF 页面",label:"页号（从 1 开始）",value:"1",select:{label:"语言",options:[{name:"英语 eng",id:"eng"},{name:"简体中文 chi_sim",id:"chi_sim"},{name:"繁體中文 chi_tra",id:"chi_tra"},{name:"日文 jpn",id:"jpn"},{name:"韩文 kor",id:"kor"},{name:"德语 deu",id:"deu"},{name:"法语 fra",id:"fra"},{name:"自动识别",id:"eng+chi_sim"}]}});if(!v)return;const pageNum=Number(v.value)-1;if(!d.pdf)await store.loadPdf(d);if(!d.pdf||pageNum<0||pageNum>=d.pdf.pages){status("页号超出范围（共 "+(d.pdf?.pages||0)+" 页）");return}await store.ocrPage(d,pageNum,v.selected)}});
+commandRegistry.add("copyLink",{enabled:()=>!!active(),run:()=>{const d=active();const u=location.origin+location.pathname+"#/doc/"+encodeURIComponent(d.id);try{navigator.clipboard.writeText(u).then(()=>status("已复制文档链接到剪贴板")).catch(()=>{const ta=el("textarea",u);document.body.append(ta);ta.select();document.execCommand("copy");ta.remove();status("已复制文档链接")})}catch(e){status("复制失败："+e.message)}}});
+commandRegistry.add("newSmart",{enabled:()=>canWrite()&&!!S.library,run:async()=>{const v=await ask({title:"新建智能分组",label:"名称",select:{label:"查询（留空表示全部文档）",options:[{name:"全部文档",id:"*"},{name:"PDF 文档",id:"kind:PDF"},{name:"最近 7 天",id:"date>=now-7d"},{name:"带标签",id:"tags:"},{name:"收藏",id:"favorite:true"}]});if(!v)return;const qv=v.value.trim();const qp=v.selected==="*"?"":v.selected;await store.createSmartGroup(qv,qp)}});
+commandRegistry.add("editSmart",{enabled:()=>canWrite()&&!!S.library,run:async()=>{const list=S.smartGroups.map(g=>({id:g.id,name:g.name,query:g.query}));if(!list.length){status("还没有智能分组");return}const v=await ask({title:"编辑智能分组",select:{label:"选择要编辑的",options:list.map(g=>({id:g.id,name:g.name,indent:0}))}});if(!v)return;const cur=list.find(x=>x.id===v.selected);const v2=await ask({title:"编辑 "+cur.name,label:"新名称",value:cur.name,select:{label:"查询",options:[{name:cur.query||"（空）",id:cur.query||""}]}});if(!v2)return;await store.updateSmartGroup(cur.id,v2.value,v2.selected)}});
+commandRegistry.add("deleteSmart",{enabled:()=>canWrite()&&!!S.library,run:async()=>{const list=S.smartGroups.map(g=>({id:g.id,name:g.name}));if(!list.length){status("还没有智能分组");return}const v=await ask({title:"删除智能分组",select:{label:"选择要删除的",options:list.map(g=>({id:g.id,name:g.name,indent:0}))}});if(!v)return;const yes=await ask({title:"确认删除智能分组",label:'输入分组名称 "'+(list.find(x=>x.id===v.selected)?.name||"")+'" 以确认删除（不可恢复）',value:""});if(!yes)return;await store.deleteSmartGroup(v.selected)}});
+commandRegistry.add("moveGroup",{enabled:()=>canWrite(),run:async()=>{const gid=group&&group.startsWith("grp:")?group.slice(4):null;if(!gid){status("先进入一个分组再移动它");return}const parentOpts=[{id:"",name:"（资料库顶层）",indent:0},...groupOptions().filter(g=>g.id!==gid)];if(parentOpts.length<=1){status("没有其他可以移动到的位置");return}const v=await ask({title:"移动分组到",select:{label:"新的父分组",options:parentOpts}});if(!v)return;await store.moveGroup(gid,v.selected||null)}});
+commandRegistry.add("deletePermanent",{enabled:()=>{const d=active();return !!d&&canWrite()&&d.trashed},run:async()=>{const d=active();const yes=await ask({title:"永久删除文档",label:'输入文档名称 "'+d.name+'" 以确认删除（不可恢复）',value:""});if(!yes)return;await store.trashDoc(d);await store.refreshDocs();status("已永久删除 "+d.name)}});
+async function replicateDialog(d){const gid=await pickTarget("引用到分组");if(gid)await store.replicateDoc(d,gid)}
+function commandItems(ids){return ids.map(id=>[commandLabels[id],()=>commandRegistry.run(id),hints[id]||"",commandRegistry.enabled(id)])}
+const actionMenu=()=>commandItems(["newDoc","importDoc","favorite","editDoc","rename","copyLink","ocrPage","moveDoc","replicate","duplicate","download","trash","deletePermanent","indexText","customize"]);
+layoutMenu=()=>commandItems(["standard","vertical","list-only","read-only","resetLayout"]);
+for(const [id,ids] of Object.entries({menuFile:["newDoc","importDoc","newGroup","newSmart","download","logout"],menuEdit:["editDoc","rename","favorite","tagFocus","moveDoc","replicate","duplicate","copyLink","ocrPage","trash","deletePermanent","indexText"],menuView:["standard","vertical","list-only","read-only","theme"],menuGo:["back","forward","search"],menuWindow:["toggleSide","toggleIns","customize","resetLayout","logout"]}))$(id).onclick=()=>menuAt(id,commandItems(ids));
+$("actions").onclick=()=>menuAt("actions",actionMenu());
+
+/* ---------- 工具栏配置（移植） ---------- */
+let toolbarPrefs=EVACommands.preferences(null);
+try{toolbarPrefs=EVACommands.preferences(JSON.parse(localStorage.getItem("eva-live-toolbar-v1")))}catch{}
+function applyToolbar(){document.body.dataset.toolbarMode=toolbarPrefs.mode;for(const id of EVACommands.optional)$(id).hidden=toolbarPrefs.hidden.includes(id)}
+function fillToolbarOptions(prefs){$("toolbarMode").value=prefs.mode;$("toolbarOptions").replaceChildren();for(const id of EVACommands.optional){const l=el("label"),c=el("input");c.type="checkbox";c.value=id;c.checked=!prefs.hidden.includes(id);l.append(c,document.createTextNode(" "+commandLabels[id]));$("toolbarOptions").append(l)}}
+function openToolbarConfig(){fillToolbarOptions(toolbarPrefs);$("toolbarDialog").showModal()}
+$("toolbarReset").onclick=()=>fillToolbarOptions(EVACommands.preferences(null));$("toolbarCancel").onclick=()=>$("toolbarDialog").close();
+$("toolbarForm").onsubmit=e=>{e.preventDefault();toolbarPrefs=EVACommands.preferences({mode:$("toolbarMode").value,hidden:[...$("toolbarOptions").querySelectorAll("input:not(:checked)")].map(x=>x.value)});applyToolbar();try{localStorage.setItem("eva-live-toolbar-v1",JSON.stringify(toolbarPrefs))}catch{status("工具栏设置仅本次会话")}$("toolbarDialog").close()};
+document.addEventListener("keydown",e=>{if(!S.session||e.defaultPrevented||document.querySelector("dialog[open]")||!$("menu").hidden)return;const combo=(()=>{const k=String(e.key).toLowerCase();if(e.isComposing||e.altKey)return null;const mod=e.ctrlKey||e.metaKey;if(mod&&!e.shiftKey&&k==="f")return"search";if(mod&&!e.shiftKey&&k==="b")return"toggleSide";if(mod&&e.shiftKey&&k==="f")return"favorite";if(mod&&e.shiftKey&&k==="n")return"newGroup";if(mod&&e.shiftKey&&k==="s")return"newSmart";if(mod&&!e.shiftKey&&k==="d")return"duplicate";if(mod&&e.shiftKey&&k==="d")return"copyLink";if(mod&&!e.shiftKey&&k==="e")return"editDoc";if(mod&&!e.shiftKey&&k==="r")return"trash";if(mod&&e.shiftKey&&k==="r")return"indexText";if(mod&&!e.shiftKey&&k==="o")return"download";if(mod&&!e.shiftKey&&k==="i")return"importDoc";if(!mod&&(e.key==="Delete"||e.key==="Backspace"))return"trash";return null})();if(!combo)return;if(!["search"].includes(combo)&&e.target.closest("input,textarea,select,[contenteditable=true]"))return;if(commandRegistry.run(combo))e.preventDefault()});
+
+/* ---------- 侧栏（树来自后端：收藏夹 / 全局 / 打开的资料库 / 智能分组） ---------- */
+let sidePrefs=EVASidebar.normalize(null);
+try{sidePrefs=EVASidebar.normalize(JSON.parse(localStorage.getItem("eva-live-sidebar-v1")))}catch{}
+function saveSidebar(){try{localStorage.setItem("eva-live-sidebar-v1",JSON.stringify(sidePrefs))}catch{status("侧栏配置仅本次会话")}}
+function sidebarSections(){const tree=S.library?[M.libraryNode(S.library,S.tree)]:[];
+  const out=[{id:"fav",name:"收藏夹",nodes:[{id:"favorites",name:"收藏文档",icon:"star"}]},{id:"global",name:"全局",nodes:[{id:"tags",name:"全部标签",icon:"tag"},{id:"trash",name:"废纸篓",icon:"trash"}]}];
+  if(S.libraries.length)out.push({id:"libraries",name:"打开的资料库",nodes:S.libraries.map(l=>l.id===(S.library&&S.library.id)?tree[0]:M.libraryNode(l,[]))});
+  if(S.library)out.push({id:"smart",name:"智能分组",nodes:[{id:"pdf",name:"PDF 文档",icon:"pdf"},...S.smartGroups.map(g=>({id:M.SMART+g.id,name:g.name,icon:"clock"}))]});
+  return out}
+function openNode(id){if(id.startsWith("lib:")&&S.library&&id.slice(4)!==S.library.id){group=id;store.openLibrary(id.slice(4));return}go(id)}
+function renderSidebar(){const root=$("tree"),query=$("sideFilter").value,searching=!!query.trim();root.replaceChildren();$("sideLibrary").setAttribute("aria-pressed",String(sidePrefs.mode==="library"));$("sideTags").setAttribute("aria-pressed",String(sidePrefs.mode==="tags"));const sections=sidePrefs.mode==="tags"?[{id:"taglist",name:"全部标签",nodes:EVASidebar.exactTags(S.docs)}]:sidebarSections();
+function disclosure(id,name,expanded){const b=el("button",expanded?"⌄":"›","side-disclosure");b.dataset.collapse=id;b.setAttribute("aria-expanded",String(expanded));b.setAttribute("aria-label",(expanded?"折叠 ":"展开 ")+name);b.disabled=searching;return b}
+function rows(nodes,depth){for(const n of nodes){const wrap=el("div",undefined,"side-node");wrap.style.setProperty("--depth",depth);const branch=!!n.children?.length,expanded=searching||!sidePrefs.collapsed.includes(n.id);wrap.append(branch?disclosure(n.id,n.name,expanded):el("span",undefined,"disclosure-space"));const b=el("button",undefined,"tree-row"+(group===n.id?" active":""));b.dataset.group=n.id;b.setAttribute("aria-current",String(group===n.id));b.append(icon(n.icon),el("span",n.name,"node-name"),el("span",String(S.docs.filter(d=>M.matchesNode(d,n.id,S.members)).length),"count"));wrap.append(b);root.append(wrap);if(branch&&expanded)rows(n.children,depth+1)}}
+for(const s of sections){const nodes=EVASidebar.filterNodes(s.nodes,query);if(!nodes.length)continue;const id="section:"+s.id,expanded=searching||!sidePrefs.collapsed.includes(id),h=el("div",undefined,"section-heading");h.append(disclosure(id,s.name,expanded),el("span",s.name));root.append(h);if(expanded)rows(nodes,0)}if(!root.children.length)root.append(el("p","没有匹配节点","empty"))}
+function switchSidebar(mode){sidePrefs.mode=mode;saveSidebar();renderSidebar()}
+$("sideLibrary").onclick=()=>switchSidebar("library");$("sideTags").onclick=()=>switchSidebar("tags");$("sideFilter").oninput=renderSidebar;
+$("tree").onclick=e=>{const c=e.target.closest("[data-collapse]");if(c){const k=c.dataset.collapse;sidePrefs.collapsed=sidePrefs.collapsed.includes(k)?sidePrefs.collapsed.filter(x=>x!==k):[...sidePrefs.collapsed,k];saveSidebar();renderSidebar();[...$("tree").querySelectorAll("[data-collapse]")].find(x=>x.dataset.collapse===k)?.focus();return}const b=e.target.closest("[data-group]");if(b){openNode(b.dataset.group);[...$("tree").querySelectorAll("[data-group]")].find(x=>x.dataset.group===group)?.focus()}};
+$("tree").onkeydown=e=>{if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;const buttons=[...$("tree").querySelectorAll("button:not(:disabled)")];const i=buttons.indexOf(document.activeElement);if(i<0)return;e.preventDefault();buttons[EVAComponents.menuIndex(i,e.key,buttons.length)]?.focus()};
+$("tree").oncontextmenu=e=>{const b=e.target.closest("[data-group]");if(!b||!canWrite())return;e.preventDefault();const id=b.dataset.group,nodes=M.flatten(S.library?[M.libraryNode(S.library,S.tree)]:[]);openNode(id);
+if(id.startsWith("grp:"))showMenu(e.clientX,e.clientY,[["新建笔记",()=>edit()],["导入文件到这里",()=>{importTarget=id.slice(4);$("fileInput").click()}],["新建子分组…",()=>groupDialog(id.slice(4))],["分组改名…",()=>renameGroupDialog(id.slice(4),(nodes.find(n=>n.id===id)||{}).name)],["移动分组到…",()=>commandRegistry.run("moveGroup")]]);
+else if(id.startsWith("lib:"))showMenu(e.clientX,e.clientY,[["新建分组…",()=>groupDialog(null)],["新建智能分组…",()=>commandRegistry.run("newSmart")]]);
+else if(id.startsWith(M.SMART)){const gid=id.slice(M.SMART.length);showMenu(e.clientX,e.clientY,[["编辑智能分组…",()=>commandRegistry.run("editSmart")],["删除智能分组",()=>commandRegistry.run("deleteSmart")]])}
+else if(id==="smart")showMenu(e.clientX,e.clientY,[["新建智能分组…",()=>commandRegistry.run("newSmart")]])};
+
+/* ---------- 列表（移植；行内“更多”菜单调用真实操作） ---------- */
+try{const saved=localStorage.getItem("eva-live-grid-v1");if(saved)gridPrefs=EVAGrid.normalize(JSON.parse(saved))}catch{}
+function saveGrid(){try{localStorage.setItem("eva-live-grid-v1",JSON.stringify(gridPrefs))}catch{status("列表配置仅本次会话")}}
+function focusRow(){const root=view==="grid"?$("cards"):$("rows");[...root.children].find(n=>n.dataset.id===selected)?.focus()}
+function pickGrid(id,e={}){const ids=visibleDocs().map(d=>d.id),r=EVAGrid.select(ids,chosenIds,id,selectionAnchor,e.shiftKey?"range":e.ctrlKey||e.metaKey?"toggle":"single");chosenIds=r.ids;selectionAnchor=r.anchor;selected=chosenIds.includes(id)?id:chosenIds.at(-1)||null;if(!chosenIds.length){chosenIds=[id];selected=id}render();focusRow()}
+function setSort(k){if(sort===k)ascending=!ascending;else{sort=k;ascending=true}$("sort").value=sort;render()}
+function renderGrid(items){const cols=EVAGrid.columns.filter(c=>!gridPrefs.hidden.includes(c.id));$("gridCols").replaceChildren();$("gridHead").replaceChildren();const applyWidths=()=>{let total=0;for(const c of cols){total+=gridPrefs.widths[c.id];const col=[...$("gridCols").children].find(n=>n.dataset.col===c.id);if(col)col.style.width=gridPrefs.widths[c.id]+"px"}$("table").style.minWidth=total+"px"};
+for(const c of cols){const col=el("col");col.dataset.col=c.id;$("gridCols").append(col);const th=el("th"),b=el("button",c.label+(sort===c.id?(ascending?" ↑":" ↓"):""));th.setAttribute("aria-sort",sort===c.id?(ascending?"ascending":"descending"):"none");b.onclick=()=>setSort(c.id);const handle=el("span",undefined,"column-resize");handle.tabIndex=0;handle.setAttribute("role","separator");handle.setAttribute("aria-label","调整"+c.label+"列宽");handle.setAttribute("aria-orientation","vertical");handle.setAttribute("aria-valuenow",gridPrefs.widths[c.id]);handle.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();const x=e.clientX,w=gridPrefs.widths[c.id];handle.setPointerCapture(e.pointerId);handle.onpointermove=m=>{gridPrefs=EVAGrid.normalize({...gridPrefs,widths:{...gridPrefs.widths,[c.id]:w+m.clientX-x}});applyWidths();handle.setAttribute("aria-valuenow",gridPrefs.widths[c.id])};handle.onpointerup=handle.onpointercancel=()=>{handle.onpointermove=null;saveGrid()}};handle.onkeydown=e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();gridPrefs=EVAGrid.normalize({...gridPrefs,widths:{...gridPrefs.widths,[c.id]:gridPrefs.widths[c.id]+(e.key==="ArrowRight"?10:-10)}});applyWidths();handle.setAttribute("aria-valuenow",gridPrefs.widths[c.id]);saveGrid()};th.append(b,handle);$("gridHead").append(th)}applyWidths();
+$("rows").replaceChildren();$("cards").replaceChildren();$("table").classList.toggle("compact",gridPrefs.compact);
+function keyHandler(d,e){if(!["ArrowDown","ArrowUp","Home","End"," "].includes(e.key))return;e.preventDefault();if(e.key===" "){pickGrid(d.id,{ctrlKey:true});return}const i=e.key==="Home"?0:e.key==="End"?items.length-1:items.indexOf(d)+(e.key==="ArrowDown"?1:-1);if(items[i])pickGrid(items[i].id,e)}
+for(const d of items){const tr=el("tr");tr.dataset.id=d.id;tr.tabIndex=d.id===selected?0:-1;tr.setAttribute("aria-selected",String(chosenIds.includes(d.id)));tr.classList.toggle("primary-row",d.id===selected);for(const c of cols){const td=el("td",undefined,c.id);if(c.id==="name"){const n=el("div",undefined,"filename"),ic=el("span",undefined,"file-icon");ic.dataset.kind=d.kind;ic.append(EVAComponents.fileIcon(d.kind));n.append(ic,el("span",d.name));if(d.favorite){const star=el("span","★","row-favorite");star.setAttribute("aria-label","收藏");n.append(star)}td.append(n)}else if(c.id==="size")td.textContent=d.size||"—";else if(c.id==="tags")td.textContent=d.tags.join("、")||"—";else td.textContent=d[c.id];tr.append(td)}tr.onclick=e=>pickGrid(d.id,e);tr.onkeydown=e=>keyHandler(d,e);tr.oncontextmenu=e=>{e.preventDefault();choose(d.id);showMenu(e.clientX,e.clientY,actionMenu())};$("rows").append(tr);const c=el("button",undefined,"doc-card");c.dataset.id=d.id;c.setAttribute("aria-selected",String(chosenIds.includes(d.id)));c.append(EVAComponents.fileIcon(d.kind),el("span",d.name),el("small",d.kind,"muted"));c.onclick=e=>pickGrid(d.id,e);c.onkeydown=e=>keyHandler(d,e);$("cards").append(c)}
+$("table").hidden=view!=="list";$("cards").hidden=view!=="grid";$("emptyList").hidden=!!items.length;$("viewList").setAttribute("aria-pressed",String(view==="list"&&!gridPrefs.compact));$("viewCompact").setAttribute("aria-pressed",String(view==="list"&&gridPrefs.compact));$("viewGrid").setAttribute("aria-pressed",String(view==="grid"))}
+let columnDraft=null;
+function fillColumns(prefs){columnDraft=prefs;$("columnOptions").replaceChildren();for(const c of EVAGrid.columns){const l=el("label"),b=el("input");b.type="checkbox";b.value=c.id;b.checked=!prefs.hidden.includes(c.id);b.disabled=c.id==="name";l.append(b,document.createTextNode(" "+c.label));$("columnOptions").append(l)}}
+$("columnMenu").onclick=()=>{fillColumns(gridPrefs);$("columnsDialog").showModal()};$("columnsCancel").onclick=()=>$("columnsDialog").close();$("columnsReset").onclick=()=>fillColumns(EVAGrid.normalize(null));$("columnsForm").onsubmit=e=>{e.preventDefault();gridPrefs=EVAGrid.normalize({...columnDraft,hidden:[...$("columnOptions").querySelectorAll("input:not(:checked)")].map(x=>x.value)});saveGrid();$("columnsDialog").close();render()};
+$("viewList").onclick=()=>{view="list";gridPrefs.compact=false;saveGrid();render()};$("viewCompact").onclick=()=>{view="list";gridPrefs.compact=true;saveGrid();render()};$("viewGrid").onclick=()=>{view="grid";render()};
+
+/* ---------- 顶部导航 ---------- */
+function crumbLabel(g){return M.pathOf(g,S.index).map(c=>c.label).join(" / ")}
+function renderNavigation(items){const crumbs=M.pathOf(group,S.index),root=$("breadcrumbs");root.replaceChildren();for(const [i,c] of crumbs.entries()){if(i)root.append(el("span","›","crumb-sep"));const b=el("button",undefined,"crumb"+(i===crumbs.length-1?" current":""));b.append(icon(c.icon),el("span",c.label));b.title=c.label;if(c.dead)b.disabled=true;else b.onclick=()=>go(c.id);if(i===crumbs.length-1&&!c.dead)b.setAttribute("aria-current","location");root.append(b)}$("upPath").disabled=crumbs.filter(c=>!c.dead).length<2;$("back").disabled=historyIndex===0;$("forward").disabled=historyIndex===history.length-1;const stats=EVANavigation.statistics(items,chosenIds,S.docs.filter(d=>M.matchesNode(d,group,S.members)).length,EVAGrid.sizeBytes);$("itemsCount").textContent=(stats.visible===stats.total?String(stats.visible):stats.visible+" / "+stats.total)+" 个项目 · "+stats.selected+" 个选中";$("itemsCount").title=stats.selected>1?"现有操作仅针对主选中项":"";$("selectionSize").textContent=stats.selected?(stats.unknown===stats.selected?"大小未知":EVANavigation.sizeLabel(stats.bytes)+(stats.unknown?" + 未知":"")):"";$("selectionSize").title="选中项目大小合计";$("sortDir").setAttribute("aria-label",ascending?"当前升序，切换方向":"当前降序，切换方向");$("sortDir").title=$("sortDir").getAttribute("aria-label");$("sortDir").style.transform=ascending?"":"rotate(180deg)"}
+$("upPath").onclick=()=>{const c=M.pathOf(group,S.index).filter(x=>!x.dead);if(c.length>1)go(c.at(-2).id)};
+$("historyMenu").onclick=()=>menuAt("historyMenu",history.map((g,i)=>[(i===historyIndex?"✓ ":"")+crumbLabel(g),()=>{historyIndex=i;go(g,false)},"",i!==historyIndex]).reverse());
+$("locationMenu").onclick=()=>menuAt("locationMenu",[["收藏文档","favorites"],["废纸篓","trash"],["全部标签","tags"],["PDF 文档","pdf"]].map(([l,id])=>[l,()=>go(id),"",id!==group]).concat(M.flatten(S.library?[M.libraryNode(S.library,S.tree)]:[]).map(n=>["\u3000".repeat(n.depth)+n.name,()=>go(n.id),"",n.id!==group]),S.smartGroups.map(g=>[g.name,()=>go(M.SMART+g.id),"",M.SMART+g.id!==group])));
+
+/* ---------- 启动 ---------- */
+injectShell();
+$("loginForm").onsubmit=async e=>{e.preventDefault();const btn=$("loginSubmit");if(btn.disabled)return;btn.disabled=true;$("loginError").textContent="";try{await store.login($("loginUser").value.trim(),$("loginPass").value);$("loginPass").value=""}catch(err){$("loginError").textContent=err.message||"登录失败"}finally{btn.disabled=false}};
+async function importFiles(files){const f=files[0];if(!f)return;if(f.size>32*1024*1024){status("文件超过 32 MiB，后端暂不支持");return}const gid=importTarget||await targetGroup();importTarget=null;if(!gid)return;const id=await store.importFile(f,gid);if(id){go("grp:"+gid);choose(id)}}
+$("readerScroll").addEventListener("scroll",trackTile);
+applyToolbar();applyLayout();showLogin("");
+})();
+
+
+</script></body></html>

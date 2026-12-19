@@ -1,0 +1,164 @@
+PASS syntax appearance.ts
+PASS syntax state.ts
+PASS syntax pdf-state.ts
+PASS syntax research-state.ts
+PASS syntax local-repository.ts
+PASS syntax Workspace.tsx
+PASS syntax main.tsx
+PASS initial selection
+PASS unique IDs
+PASS group navigation
+PASS all documents
+PASS recent ordering
+PASS PDF filter
+PASS row selection and inspector
+PASS next previous
+PASS query and empty state
+PASS query recovery
+PASS unsupported group disabled
+PASS no legacy scripts
+PASS actual fixture identity
+PASS page navigation
+PASS page bounds
+PASS thumbnail navigation
+PASS zoom and fit
+PASS search highlight
+PASS identity isolation
+PASS thumbnail toggle
+PASS save canonical excerpt
+PASS deduplicate excerpt
+PASS source navigation
+PASS snapshot export
+PASS excerpt identity isolation
+PASS delete excerpt
+PASS native inspector tabs
+PASS collapsed exchange
+PASS non-PDF inspector
+PASS local save restore
+PASS local canonical quote
+PASS local invalid identity
+PASS local failed restore preserves data
+PASS local write failure visible
+PASS toolbar clear hidden initially
+PASS toolbar clear restores list and focus
+PASS toolbar Escape resets search
+PASS unsupported toolbar commands stay disabled
+PASS sidebar collapse preserves selected document
+PASS sidebar nested collapse
+PASS sidebar section collapse
+PASS sidebar filter reveals ancestors and preserves collapse
+PASS sidebar filter empty and Escape
+PASS sidebar quick navigation and current state
+PASS sidebar counts independent of document search
+PASS sidebar invalid collapse ignored
+PASS numeric size sort and reversal
+PASS sort date and aria state
+PASS name and kind sorting
+PASS invalid sort ignored
+PASS size conversion
+PASS keyboard row navigation and focus
+PASS empty list visibility
+PASS sort retains search and selection
+PASS compact sort control synchronized
+PASS reader search closed by default and toggle
+PASS reader close preserves query and source highlight
+PASS page navigation outside search
+PASS off-page hit cannot be saved
+PASS reader search Escape focus and clear
+PASS reader search Enter cycles
+PASS zoom bounds disabled
+PASS metadata form visible and identity
+PASS metadata update propagates to list and tags
+PASS metadata validation atomic
+PASS rating toggle and document isolation
+PASS favorite filter updates
+PASS metadata search and stable selection
+PASS metadata form submit and draft key stability
+PASS panel visibility and retained selection
+PASS three layout modes
+PASS focus preserves prior panel and layout preferences
+PASS layout keyboard shortcut ignores input
+PASS workspace snapshot round trip via controls
+PASS invalid workspace restore atomic
+PASS unknown metadata identity rejected
+PASS storage failure reported
+PASS appearance control cycles three modes
+PASS effective appearance truth table
+PASS system appearance change and cleanup
+PASS appearance snapshot restore and legacy compatibility
+PASS invalid appearance atomic rejection
+PASS toolbar glyph scope
+PASS toolbar stroke and fill separation
+PASS toolbar layout pressed states
+PASS theme glyph remains marked in all modes
+PASS secondary chrome glyph scope
+PASS file artwork excluded from chrome paint
+PASS inspector disabled and selected semantics preserved
+PASS reader search expanded state remains independent of theme
+PASS split clamp and invalid input
+PASS split keyboard and reverse direction
+PASS split pointer capture and release
+PASS split layout independence and focus guard
+PASS split snapshot legacy and invalid atomic
+PASS split reset and double click
+PASS catalog load preserves selected identity
+PASS catalog invalid atomic
+PASS catalog identity and selection guard
+PASS catalog rejects fixture substitution
+PASS catalog control pending and retry
+PASS remote save requires read revision
+PASS remote read updates list and inspector
+PASS remote read preserves edit made during request
+PASS remote response tied to original document
+PASS remote save receipt does not overwrite newer edits
+PASS remote conflict preserves local and requires reread
+PASS remote malformed receipt rejected
+PASS remote revisions excluded from local snapshot
+PASS remote load disables draft fields and other requests
+PASS reading difference stages without overwrite
+PASS reading adopt explicit control
+PASS reading keep local and explicit save
+PASS reading cancel requires reload
+PASS reading comparison follows local navigation
+PASS reading identical receipt preserves search
+PASS reading local restore invalidates comparison
+PASS reading comparison cannot resolve on another document
+PASS remote reading requires revision
+PASS remote reading restores state and resource URLs
+PASS remote reading rejects mismatched manifest
+PASS remote reading rejects invalid page
+PASS remote reading preserves changed position
+PASS remote save preserves newer reading changes
+PASS remote reading conflict and local fallback
+PASS remote reading does not attach to another PDF
+PASS remote resource error visible without false fallback
+PASS research save requires explicit revision
+PASS research read stages without overwriting local
+PASS research adopt remote preserves reading
+PASS research keep local and cancel are explicit
+PASS research save preserves newer edits
+PASS research conflict blocks retry without losing draft
+PASS research invalid identity rejected
+PASS research local restore invalidates revision
+PASS research invalid save receipt blocks retry
+PASS research staged comparison scoped to fixture
+PASS inspector research action groups are named
+PASS inspector busy state follows research request
+PASS inspector notices announce atomic status
+PASS inspector metadata group and notices
+PASS metadata comparison preserves applied draft and blocks save
+PASS metadata keep local obtains revision without overwrite
+PASS metadata cancel invalidates prior revision
+PASS metadata equal read does not remount form
+PASS metadata stage cannot apply to another document
+PASS metadata comparison discarded by local workspace restore
+PASS metadata stage removed when catalog identity disappears
+PASS local research restore blocked during reading request
+PASS research union retains both and deduplicates
+PASS research union keeps reading position
+PASS research union canonical source
+PASS research union invalid local fails atomically
+PASS research union empty remote preserves local
+PASS research union cancel confirmation preserves stage
+PASS research union explicit control and warning
+PASS research union stale save retains merged data

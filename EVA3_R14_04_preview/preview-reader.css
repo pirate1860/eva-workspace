@@ -1,0 +1,8 @@
+/* Static 1440px preview only: historical readbar uses absolute positions. */
+.readbar #pdfPrev{position:absolute;left:389px;top:5px;width:24px}
+.readbar #pdfPage{position:absolute;left:416px;top:5px;width:38px}
+.readbar #pdfNext{position:absolute;left:458px;top:5px;width:24px}
+.readbar #fitPage{position:absolute;left:485px;top:5px;width:36px}
+.readbar #pageCount{left:526px;top:11px}
+.readbar #readerFindToggle{position:absolute;left:573px;top:5px;width:26px;display:block!important}
+.readbar .doc-caption{max-width:205px;right:10px}

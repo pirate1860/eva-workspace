@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "required": [
+    "task",
+    "target_version",
+    "method",
+    "status",
+    "observations",
+    "unknowns"
+  ],
+  "properties": {
+    "task": {
+      "type": "string"
+    },
+    "target_version": {
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "public_docs",
+        "synthetic_fixture",
+        "authorized_black_box",
+        "authorized_analysis"
+      ]
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "failed",
+        "blocked",
+        "not_run"
+      ]
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifact_sha256": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "environment": {
+    "commands": {
+      "postgres": false,
+      "initdb": false,
+      "pg_ctl": false,
+      "psql": false,
+      "docker": false,
+      "podman": false,
+      "minio": false,
+      "rea": false,
+      "craft-anything": false
+    },
+    "modules": {
+      "psycopg": false,
+      "psycopg2": false,
+      "boto3": true,
+      "alembic": true
+    },
+    "config_present": {
+      "EVA_PG_URL": false,
+      "EVA_S3_ENDPOINT": false,
+      "EVA_S3_BUCKET": false,
+      "EVA_S3_PREFIX": false
+    }
+  },
+  "gate": {
+    "status": "BLOCKED",
+    "blockers": [
+      "psycopg3 missing",
+      "EVA_PG_URL missing",
+      "EVA_S3_ENDPOINT missing",
+      "EVA_S3_BUCKET missing",
+      "EVA_S3_PREFIX missing",
+      "disposable confirmation missing"
+    ],
+    "configuration_present": {
+      "EVA_PG_URL": false,
+      "EVA_S3_ENDPOINT": false,
+      "EVA_S3_BUCKET": false,
+      "EVA_S3_PREFIX": false
+    },
+    "driver_present": false,
+    "release": "BLOCKED",
+    "network_attempted": false
+  },
+  "exit_code": 2
+}

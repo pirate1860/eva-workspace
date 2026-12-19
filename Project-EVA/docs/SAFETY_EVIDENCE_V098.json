@@ -1,0 +1,34 @@
+{
+  "specialized_tests": {
+    "count": 11,
+    "exit": 0,
+    "result": "PASS"
+  },
+  "resource_probe": {
+    "RLIMIT_AS": [
+      536870912,
+      536870912
+    ],
+    "RLIMIT_CPU": [
+      5,
+      6
+    ],
+    "RLIMIT_CORE": [
+      0,
+      0
+    ],
+    "RLIMIT_FSIZE": [
+      4194304,
+      4194304
+    ],
+    "allocation_rejected": true,
+    "file_limit_enforced": true
+  },
+  "probe_exit": 0,
+  "production_parser_integrated": false,
+  "network_isolation_verified": false,
+  "filesystem_isolation_verified": false,
+  "windows_verified": false,
+  "kylin_verified": false,
+  "release": "BLOCKED"
+}

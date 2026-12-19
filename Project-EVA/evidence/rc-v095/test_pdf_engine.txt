@@ -1,0 +1,26 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_annotation_immutable (test_pdf_engine.PDF.test_annotation_immutable) ... ok
+test_backup (test_pdf_engine.PDF.test_backup) ... ok
+test_bounds (test_pdf_engine.PDF.test_bounds) ... ok
+test_info_and_render (test_pdf_engine.PDF.test_info_and_render) ... ok
+test_invalid_pdf (test_pdf_engine.PDF.test_invalid_pdf) ... ok
+test_ocr (test_pdf_engine.PDF.test_ocr) ... ok
+test_ocr_language (test_pdf_engine.PDF.test_ocr_language) ... ok
+test_permissions (test_pdf_engine.PDF.test_permissions) ... ok
+test_revision (test_pdf_engine.PDF.test_revision) ... ok
+test_upgrade (test_pdf_engine.PDF.test_upgrade) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 14.308s
+
+OK

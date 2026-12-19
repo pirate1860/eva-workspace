@@ -1,0 +1,12 @@
+﻿feature_id,功能,原版版本,证据,规格,实现,测试,研究状态,验收状态,差异
+FEAT-KB-001,创建知识库,,,,,,待研究,未运行,
+FEAT-DOC-001,导入文件,,,,,,待研究,未运行,
+FEAT-DOC-002,外部索引,,,,,,待研究,未运行,
+FEAT-DOC-003,Replicate,,,,,,待研究,未运行,
+FEAT-DOC-004,Duplicate,,,,,,待研究,未运行,
+FEAT-DOC-005,删除与恢复,,,,,,待研究,未运行,
+FEAT-SEARCH-001,全文检索,,,,,,待研究,未运行,
+FEAT-INT-001,See Also,,,,,,待研究,未运行,
+FEAT-INT-002,Classify,,,,,,待研究,未运行,
+FEAT-AUTO-001,Smart Groups,,,,,,待研究,未运行,
+FEAT-AUTO-002,Smart Rules,,,,,,待研究,未运行,

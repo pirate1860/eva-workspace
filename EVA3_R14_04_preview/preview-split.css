@@ -1,0 +1,7 @@
+/* Static renderer only: default 1440x960 stack geometry. */
+.workspace .side{width:266px!important}
+.workspace .inspector{width:336px!important}
+.workspace:not(.columns):not(.list-only):not(.focus-reader) .list-pane,.list-scroll{height:423px!important}
+.reader{top:428px;height:385px}
+.reader-body,.reader-body .reader-pages,.reader-body .reader-scroll{height:345px}
+.statusbar #resetSizes{position:absolute;left:504px;top:1px;height:17px;width:82px;border:1px solid #c6cbd2;border-radius:3px}

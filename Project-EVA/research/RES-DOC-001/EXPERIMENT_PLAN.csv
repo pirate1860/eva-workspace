@@ -1,0 +1,13 @@
+﻿id,scenario,observation,reference_version,status
+RES-DOC-01,同库导入及复用,记录UUID、名称、内容、标签、路径,4.5 Server,未运行
+RES-DOC-02,修改复用对象,记录所有位置的属性变化,4.5 Server,未运行
+RES-DOC-03,复制并修改副本,记录新身份、内容独立性,4.5 Server,未运行
+RES-DOC-04,跨库复用与复制,记录菜单状态、链接和目标身份,4.5 Server,未运行
+RES-DOC-05,删除一个位置,记录其他位置、回收站,4.5 Server,未运行
+RES-DOC-06,删除最后位置及恢复,记录身份、恢复位置、历史,4.5 Server,未运行
+RES-DOC-07,复用分组及循环,记录层级、限制和子对象行为,4.5 Server,未运行
+RES-DOC-08,同库复制外部索引,记录合成源文件数量和联动,4.5 Server,未运行
+RES-DOC-09,跨库复制外部索引,记录合成源文件数量和联动,4.5 Server,未运行
+RES-DOC-10,移除外部索引及清理,只使用可丢弃合成文件；记录提示及磁盘结果,4.5 Server,未运行
+RES-DOC-11,外部文件改名、失联、更新,记录身份和重新索引,4.5 Server,未运行
+RES-DOC-12,相同字节及近似内容,记录重复判断与跨库范围,4.5 Server,未运行

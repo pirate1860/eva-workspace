@@ -1,0 +1,23 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_actual_unified_injected_components (test_production.Tests.test_actual_unified_injected_components) ... ok
+test_config (test_production.Tests.test_config) ... ok
+test_init_rollback_on_store_failure (test_production.Tests.test_init_rollback_on_store_failure) ... ok
+test_lock_busy (test_production.Tests.test_lock_busy) ... ok
+test_lock_release (test_production.Tests.test_lock_release) ... ok
+test_non_pg_gate_rejected (test_production.Tests.test_non_pg_gate_rejected) ... ok
+test_staged_upload_and_replay (test_production.Tests.test_staged_upload_and_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.799s
+
+OK

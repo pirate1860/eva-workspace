@@ -1,0 +1,36 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_abort (test_transfer.Tests.test_abort) ... ok
+test_corrupt_part_and_repair (test_transfer.Tests.test_corrupt_part_and_repair) ... ok
+test_empty (test_transfer.Tests.test_empty) ... ok
+test_existing_corrupt_blob (test_transfer.Tests.test_existing_corrupt_blob) ... ok
+test_http_flow_and_range (test_transfer.Tests.test_http_flow_and_range) ... ok
+test_http_other_principal (test_transfer.Tests.test_http_other_principal) ... ok
+test_http_oversized_part (test_transfer.Tests.test_http_oversized_part) ... ok
+test_idempotent_commit (test_transfer.Tests.test_idempotent_commit) ... ok
+test_idempotent_part (test_transfer.Tests.test_idempotent_part) ... ok
+test_large_stream (test_transfer.Tests.test_large_stream) ... ok
+test_missing (test_transfer.Tests.test_missing) ... ok
+test_out_of_order (test_transfer.Tests.test_out_of_order) ... ok
+test_owner_scope (test_transfer.Tests.test_owner_scope) ... ok
+test_ranges (test_transfer.Tests.test_ranges) ... ok
+test_reconcile_missing_and_orphan (test_transfer.Tests.test_reconcile_missing_and_orphan) ... ok
+test_resume_restart (test_transfer.Tests.test_resume_restart) ... ok
+test_rollback_retry (test_transfer.Tests.test_rollback_retry) ... ok
+test_whole_checksum (test_transfer.Tests.test_whole_checksum) ... ok
+test_wrong_checksum (test_transfer.Tests.test_wrong_checksum) ... ok
+test_wrong_size_or_number (test_transfer.Tests.test_wrong_size_or_number) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.338s
+
+OK

@@ -1,0 +1,41 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_audit_no_credentials (test_security.Tests.test_audit_no_credentials) ... ok
+test_copy_two_sides (test_security.Tests.test_copy_two_sides) ... ok
+test_create_group_mismatch (test_security.Tests.test_create_group_mismatch) ... ok
+test_disabled (test_security.Tests.test_disabled) ... ok
+test_expiration (test_security.Tests.test_expiration) ... ok
+test_forged_token (test_security.Tests.test_forged_token) ... ok
+test_group_visibility (test_security.Tests.test_group_visibility) ... ok
+test_library_visibility (test_security.Tests.test_library_visibility) ... ok
+test_login_no_cache (test_security.Tests.test_login_no_cache) ... ok
+test_logout (test_security.Tests.test_logout) ... ok
+test_missing_token (test_security.Tests.test_missing_token) ... ok
+test_openapi_auth_contract (test_security.Tests.test_openapi_auth_contract) ... ok
+test_password_and_token_storage (test_security.Tests.test_password_and_token_storage) ... ok
+test_range_authorization (test_security.Tests.test_range_authorization) ... ok
+test_read_permissions (test_security.Tests.test_read_permissions) ... ok
+test_reader_create_denied (test_security.Tests.test_reader_create_denied) ... ok
+test_reader_edit_denied (test_security.Tests.test_reader_edit_denied) ... ok
+test_remove_restore_permissions (test_security.Tests.test_remove_restore_permissions) ... ok
+test_replication_boundary (test_security.Tests.test_replication_boundary) ... ok
+test_revoked_download (test_security.Tests.test_revoked_download) ... ok
+test_revoked_grant (test_security.Tests.test_revoked_grant) ... ok
+test_upload_flow (test_security.Tests.test_upload_flow) ... ok
+test_upload_owner_isolation (test_security.Tests.test_upload_owner_isolation) ... ok
+test_upload_revocation (test_security.Tests.test_upload_revocation) ... ok
+test_wrong_password (test_security.Tests.test_wrong_password) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 5.630s
+
+OK

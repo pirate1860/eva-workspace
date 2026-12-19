@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: reject absolute and protocol-relative API URLs before fetch
+ok 1 - reject absolute and protocol-relative API URLs before fetch
+  ---
+  duration_ms: 4.087152
+  type: 'test'
+  ...
+# Subtest: session reset clears query and pending dialog state
+ok 2 - session reset clears query and pending dialog state
+  ---
+  duration_ms: 1.419896
+  type: 'test'
+  ...
+# Subtest: JSON response from expired session cannot update state
+ok 3 - JSON response from expired session cannot update state
+  ---
+  duration_ms: 0.992242
+  type: 'test'
+  ...
+# Subtest: failed library switch clears prior selection and visible document
+ok 4 - failed library switch clears prior selection and visible document
+  ---
+  duration_ms: 2.699674
+  type: 'test'
+  ...
+# Subtest: partial document detail failure does not commit incomplete state
+ok 5 - partial document detail failure does not commit incomplete state
+  ---
+  duration_ms: 0.950029
+  type: 'test'
+  ...
+# Subtest: PDF safe wrapper forwards event and prevents concurrent actions
+ok 6 - PDF safe wrapper forwards event and prevents concurrent actions
+  ---
+  duration_ms: 0.743773
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.360712
+

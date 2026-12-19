@@ -1,0 +1,24 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_actual_scan_search (test_ocr.Tests.test_actual_scan_search) ... ok
+test_dedup (test_ocr.Tests.test_dedup) ... ok
+test_lease (test_ocr.Tests.test_lease) ... ok
+test_native_priority (test_ocr.Tests.test_native_priority) ... ok
+test_permission (test_ocr.Tests.test_permission) ... ok
+test_revocation (test_ocr.Tests.test_revocation) ... ok
+test_stale_revision (test_ocr.Tests.test_stale_revision) ... ok
+test_truncated_fallback (test_ocr.Tests.test_truncated_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.464s
+
+OK

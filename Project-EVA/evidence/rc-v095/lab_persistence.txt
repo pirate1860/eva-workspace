@@ -1,0 +1,31 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_api_flow (test_persistence.Tests.test_api_flow) ... ok
+test_conflict (test_persistence.Tests.test_conflict) ... ok
+test_corruption (test_persistence.Tests.test_corruption) ... ok
+test_cross_library (test_persistence.Tests.test_cross_library) ... ok
+test_duplicate (test_persistence.Tests.test_duplicate) ... ok
+test_noop (test_persistence.Tests.test_noop) ... ok
+test_openapi (test_persistence.Tests.test_openapi) ... ok
+test_remove_restore (test_persistence.Tests.test_remove_restore) ... ok
+test_replicate (test_persistence.Tests.test_replicate) ... ok
+test_restart (test_persistence.Tests.test_restart) ... ok
+test_restore_constraint (test_persistence.Tests.test_restore_constraint) ... ok
+test_rollback_create (test_persistence.Tests.test_rollback_create) ... ok
+test_s3_stub (test_persistence.Tests.test_s3_stub) ... ok
+test_storage_failure (test_persistence.Tests.test_storage_failure) ... ok
+test_versions (test_persistence.Tests.test_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.880s
+
+OK

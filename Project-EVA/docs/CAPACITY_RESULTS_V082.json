@@ -1,0 +1,18 @@
+{
+  "scope": "local ASGI SQLite CAS; single run; no network",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "measurements": {
+    "stage_127_mib_seconds": 1.986831111000356,
+    "commit_128_mib_seconds": 0.762266849000298,
+    "replay_seconds": 0.010271929000737146,
+    "missing_part_recovery": true,
+    "batch_bytes": 134217728,
+    "export_seconds": 0.7271711099992899,
+    "archive_bytes": 134222761,
+    "large_physical_objects": 1,
+    "export_verified": true,
+    "integrity_after_transfer": true
+  },
+  "peak_rss_kib_linux": 414328
+}

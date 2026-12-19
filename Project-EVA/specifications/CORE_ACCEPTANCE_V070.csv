@@ -1,0 +1,29 @@
+﻿subsystem,name,priority,previous_maturity,current_maturity,local_test_evidence,remaining_gap,release_status,original_parity
+01,知识库管理,P0,2,2,test_system; test_security,库管理完整UI、原版行为,OPEN,未验证
+02,文档对象管理,P0,3,3,test_core_workflow; persistence; test_preview,边缘语义、正式并发,OPEN,未验证
+03,对象存储,P0,2,2,test_infrastructure; test_production,真实S3及故障恢复,OPEN,未验证
+04,外部文件索引,P1,1,2,test_external,Windows/麒麟路径语义、手动扫描运维,OPEN,未验证
+05,元数据,P0,3,3,test_advanced; test_metadata_query,字段条件持久化、UI验收,OPEN,未验证
+06,完整性恢复,P0,3,3,test_foundation; test_preview; test_staged_exchange,真实PG/S3备份恢复、故障注入,OPEN,未验证
+07,文件传输,P0,2,2,transfer; test_staged_exchange,GB级传输、真正multipart、网络断点,OPEN,未验证
+08,导入导出,P0,2,3,test_bulk_exchange; test_staged_exchange,全量可逆迁移、容量压力,OPEN,未验证
+09,分组及引用,P0,3,3,test_organization; test_preview,原版引用行为、浏览器,OPEN,未验证
+10,标签,P0,2,3,test_metadata_query; test_organization,层级标签、标签组、正式并发,OPEN,未验证
+11,预览编辑,P0,2,2,test_reader_preview; test_processing,完整Markdown、Office排版、浏览器,OPEN,未验证
+12,PDF,P0,2,2,test_pdf_engine; test_reader_preview,文字选区、连续阅读、解析隔离,OPEN,未验证
+13,OCR提取,P0,3,3,test_ocr; test_automation,中文与混合PDF质量、解析隔离,OPEN,未验证
+14,版本历史,P0,3,3,test_advanced; test_preview,原版版本行为、UI验收,OPEN,未验证
+15,全文搜索,P0,3,3,test_index; test_search,正式PG性能、中文及语义对照,OPEN,未验证
+16,See Also,P0,1,2,test_intelligence; test_intelligence_v2; test_v051,真实语料及原版对照,OPEN,未验证
+17,Classify,P0,1,2,test_intelligence; test_v051,分类拒绝质量及原版对照,OPEN,未验证
+18,链接图谱,P1,0,2,test_knowledge_links,持久链接索引、真实浏览器,OPEN,未验证
+19,AI与MCP,P2,0,0,无；P2,不纳入Core,DEFERRED,未验证
+20,重复检测,P1,1,2,test_knowledge_links,真实规模及UI；不含近似检测,OPEN,未验证
+21,Smart Groups,P0,2,2,test_smart_groups; test_preview,结构化字段条件、完整编辑器,OPEN,未验证
+22,Smart Rules,P0,2,3,test_smart_rules; test_rule_schedule,周期及事件触发、正式并发,OPEN,未验证
+23,批处理脚本,P1,1,2,test_advanced; test_metadata_query; test_staged_exchange,明确内置批处理发行子集,OPEN,未验证
+24,网页订阅邮件,P2,0,0,无；P2,用户暂缓,DEFERRED,未验证
+25,外部应用Agent,P2,0,0,无；P2,用户暂缓,DEFERRED,未验证
+26,权限安全,P0,2,2,security; test_system; test_production,HTTPS、正式多进程权限,OPEN,未验证
+27,备份服务器,P0,2,2,test_foundation; test_system,正式部署、恢复及运维,OPEN,未验证
+28,界面交互,P0,1,2,test_workspace; workspace_python; Node state,React构建、真实浏览器、目标平台,OPEN,未验证

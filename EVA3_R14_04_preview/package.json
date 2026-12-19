@@ -1,0 +1,24 @@
+{
+  "name": "eva-product-r1404",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "test": "node test_workspace.cjs"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "@types/node": "22.15.3",
+    "typescript": "5.8.3",
+    "tsx": "4.19.3",
+    "vite": "6.4.1"
+  }
+}

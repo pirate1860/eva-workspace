@@ -1,0 +1,18 @@
+offline lock exit 1
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/@types%2fnode failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-17T18_15_50_271Z-debug-0.log
+
+build exit 2
+
+> build
+> npm run check && vite build
+
+
+> check
+> tsc --noEmit
+
+Workspace.tsx(1,51): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+main.tsx(1,19): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+main.tsx(2,26): error TS2307: Cannot find module 'react-dom/client' or its corresponding type declarations.
+main.tsx(8,25): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.

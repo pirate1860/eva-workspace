@@ -1,0 +1,389 @@
+{
+  "records": [
+    {
+      "id": "a1",
+      "group": "security",
+      "title": "访问控制",
+      "tags": [
+        "权限"
+      ],
+      "body": "访问控制 用户授权 会话撤销 审计日志"
+    },
+    {
+      "id": "a2",
+      "group": "security",
+      "title": "身份权限",
+      "tags": [
+        "权限"
+      ],
+      "body": "用户授权 访问控制 角色权限 审计"
+    },
+    {
+      "id": "a3",
+      "group": "security",
+      "title": "认证",
+      "tags": [
+        "权限"
+      ],
+      "body": "会话撤销 角色权限 用户授权"
+    },
+    {
+      "id": "b1",
+      "group": "history",
+      "title": "历史档案",
+      "tags": [
+        "史料"
+      ],
+      "body": "历史档案 地方志 史料 整理"
+    },
+    {
+      "id": "b2",
+      "group": "history",
+      "title": "地方史料",
+      "tags": [
+        "史料"
+      ],
+      "body": "地方志 历史档案 史料 校勘"
+    },
+    {
+      "id": "b3",
+      "group": "history",
+      "title": "档案",
+      "tags": [
+        "史料"
+      ],
+      "body": "历史档案 史料"
+    },
+    {
+      "id": "c1",
+      "group": "climate",
+      "title": "Climate models",
+      "tags": [
+        "climate"
+      ],
+      "body": "climate model temperature precipitation atmospheric simulation"
+    },
+    {
+      "id": "c2",
+      "group": "climate",
+      "title": "Weather modeling",
+      "tags": [
+        "climate"
+      ],
+      "body": "atmospheric simulation climate model precipitation"
+    },
+    {
+      "id": "c3",
+      "group": "climate",
+      "title": "Climate",
+      "tags": [
+        "climate"
+      ],
+      "body": "climate model"
+    },
+    {
+      "id": "d1",
+      "group": "medicine",
+      "title": "Clinical trials",
+      "tags": [
+        "trial"
+      ],
+      "body": "clinical trial randomized placebo treatment outcomes"
+    },
+    {
+      "id": "d2",
+      "group": "medicine",
+      "title": "Trial design",
+      "tags": [
+        "trial"
+      ],
+      "body": "randomized clinical trial placebo outcomes"
+    },
+    {
+      "id": "d3",
+      "group": "medicine",
+      "title": "Trial",
+      "tags": [
+        "trial"
+      ],
+      "body": "clinical trial"
+    },
+    {
+      "id": "e1",
+      "group": "network",
+      "title": "Network protocols",
+      "tags": [
+        "network"
+      ],
+      "body": "network protocol packet routing latency congestion"
+    },
+    {
+      "id": "e2",
+      "group": "network",
+      "title": "Routing",
+      "tags": [
+        "network"
+      ],
+      "body": "packet routing network protocol latency"
+    },
+    {
+      "id": "e3",
+      "group": "network",
+      "title": "Protocol",
+      "tags": [
+        "network"
+      ],
+      "body": "network protocol"
+    },
+    {
+      "id": "f1",
+      "group": "art",
+      "title": "绘画技法",
+      "tags": [
+        "绘画"
+      ],
+      "body": "绘画技法 色彩构图 油画 光影"
+    },
+    {
+      "id": "f2",
+      "group": "art",
+      "title": "油画构图",
+      "tags": [
+        "绘画"
+      ],
+      "body": "油画 绘画技法 色彩构图"
+    },
+    {
+      "id": "f3",
+      "group": "art",
+      "title": "绘画",
+      "tags": [
+        "绘画"
+      ],
+      "body": "绘画技法 油画"
+    },
+    {
+      "id": "n1",
+      "group": null,
+      "title": "Untitled",
+      "tags": [],
+      "body": "meeting notes"
+    },
+    {
+      "id": "n2",
+      "group": null,
+      "title": "临时",
+      "tags": [],
+      "body": "待办事项"
+    },
+    {
+      "id": "n3",
+      "group": null,
+      "title": "随机记录",
+      "tags": [],
+      "body": "香蕉 火车 星星"
+    },
+    {
+      "id": "n4",
+      "group": null,
+      "title": "Clinical trials",
+      "tags": [
+        "trial"
+      ],
+      "body": "coffee beans roasting"
+    },
+    {
+      "id": "m1",
+      "group": null,
+      "title": "安全档案",
+      "tags": [
+        "权限"
+      ],
+      "body": "历史档案 史料 用户授权 访问控制"
+    },
+    {
+      "id": "m2",
+      "group": null,
+      "title": "Climate networks",
+      "tags": [
+        "climate"
+      ],
+      "body": "climate model precipitation network protocol packet routing"
+    },
+    {
+      "id": "s1",
+      "group": null,
+      "title": "Synonym challenge",
+      "tags": [],
+      "body": "access governance identity verification"
+    }
+  ],
+  "relevance": {
+    "a1": [
+      "a2",
+      "a3"
+    ],
+    "a2": [
+      "a1",
+      "a3"
+    ],
+    "a3": [
+      "a1",
+      "a2"
+    ],
+    "b1": [
+      "b2",
+      "b3"
+    ],
+    "b2": [
+      "b1",
+      "b3"
+    ],
+    "b3": [
+      "b1",
+      "b2"
+    ],
+    "c1": [
+      "c2",
+      "c3"
+    ],
+    "c2": [
+      "c1",
+      "c3"
+    ],
+    "c3": [
+      "c1",
+      "c2"
+    ],
+    "d1": [
+      "d2",
+      "d3"
+    ],
+    "d2": [
+      "d1",
+      "d3"
+    ],
+    "d3": [
+      "d1",
+      "d2"
+    ],
+    "e1": [
+      "e2",
+      "e3"
+    ],
+    "e2": [
+      "e1",
+      "e3"
+    ],
+    "e3": [
+      "e1",
+      "e2"
+    ],
+    "f1": [
+      "f2",
+      "f3"
+    ],
+    "f2": [
+      "f1",
+      "f3"
+    ],
+    "f3": [
+      "f1",
+      "f2"
+    ],
+    "m1": [
+      "a1",
+      "a2",
+      "a3",
+      "b1",
+      "b2",
+      "b3"
+    ],
+    "m2": [
+      "c1",
+      "c2",
+      "c3",
+      "e1",
+      "e2",
+      "e3"
+    ],
+    "s1": [
+      "a1",
+      "a2",
+      "a3"
+    ]
+  },
+  "classes": {
+    "a1": [
+      "security"
+    ],
+    "a2": [
+      "security"
+    ],
+    "a3": [
+      "security"
+    ],
+    "b1": [
+      "history"
+    ],
+    "b2": [
+      "history"
+    ],
+    "b3": [
+      "history"
+    ],
+    "c1": [
+      "climate"
+    ],
+    "c2": [
+      "climate"
+    ],
+    "c3": [
+      "climate"
+    ],
+    "d1": [
+      "medicine"
+    ],
+    "d2": [
+      "medicine"
+    ],
+    "d3": [
+      "medicine"
+    ],
+    "e1": [
+      "network"
+    ],
+    "e2": [
+      "network"
+    ],
+    "e3": [
+      "network"
+    ],
+    "f1": [
+      "art"
+    ],
+    "f2": [
+      "art"
+    ],
+    "f3": [
+      "art"
+    ],
+    "m1": [
+      "security",
+      "history"
+    ],
+    "m2": [
+      "climate",
+      "network"
+    ],
+    "s1": [
+      "security"
+    ]
+  },
+  "noise": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+  ]
+}

@@ -1,0 +1,12 @@
+PASS UTF-8 JSON and same-origin request
+PASS unapproved path rejected before fetch
+PASS declared size rejected before reading
+PASS stream byte limit cancels oversized response
+PASS invalid UTF-8 rejected
+PASS malformed JSON rejected
+PASS wrong MIME rejected and canceled
+PASS HTTP error cancels response
+PASS conflict types preserved across clients
+PASS write network error is not retried
+PASS oversized outgoing payload rejected
+PASS catalog decoder still rejects wrong identity

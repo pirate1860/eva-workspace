@@ -1,0 +1,8 @@
+﻿id,title,url,purpose,access_date
+S1,仓库 README,https://github.com/xbxpower/devonthink4-zh,仓库声明、结构与授权提示,2026-12-14
+S2,术语表,https://github.com/xbxpower/devonthink4-zh/blob/main/GLOSSARY.md,功能术语线索,2026-12-14
+S3,构建脚本,https://github.com/xbxpower/devonthink4-zh/blob/main/build.py,模块入口及资源格式,2026-12-14
+S4,官方版本对照,https://shop.devontechnologies.com/apps/devonthink/editions,版本功能范围,2026-12-14
+S5,官方第四代介绍,https://www.devontechnologies.com/apps/devonthink/new,第四代新增功能,2026-12-14
+S6,官方发布说明,https://www.devontechnologies.com/apps/devonthink/releases/,4.5 版本增量,2026-12-14
+S7,官方文档处理介绍,https://shop.devontechnologies.com/apps/devonthink/office,文档处理能力,2026-12-14

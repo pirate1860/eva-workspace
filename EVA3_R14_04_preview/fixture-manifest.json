@@ -1,0 +1,13 @@
+{
+  "document_id": "d02",
+  "source_sha256": "ab720e29b45dad94b231cde09ed1f2cb8d161667e97e88d2f9462a514b6f8d9b",
+  "assets": {
+    "EVA_Reader_Acceptance.pdf": "ab720e29b45dad94b231cde09ed1f2cb8d161667e97e88d2f9462a514b6f8d9b",
+    "page-1.png": "b71acd0eeed26bac7e8e981b765abca192679d183642f7d2a09fdec38e5da9c4",
+    "page-2.png": "ab6c7f82771dfb69c6de0a780641a1b8a7f0e611b95a0e96d1d85d02e62664ab",
+    "page-3.png": "ee56c4cd668233a065578b706da7e4ee7eb8a149c70a02b59a51995e49c301b6",
+    "thumb-1.png": "c48912dc8fcfb0d5f6472530d355a29f85bed506a3dea28fd9fc31dfd75c85ba",
+    "thumb-2.png": "6a8c38f6a80e00ee0fddcb11cd63f5441a991fb4efc354c1eef063161a82072d",
+    "thumb-3.png": "b0ba63033f76362801821fba2dc7449681bfebb3d7f5d74f8df2d3c3ec4a21af"
+  }
+}

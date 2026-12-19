@@ -1,0 +1,19 @@
+﻿source_id,title,url,version,scope
+O01,官方版本对照,https://shop.devontechnologies.com/apps/devonthink/editions,4.x,功能存在及最低授权级别；非全集
+O02,官方第四代介绍,https://www.devontechnologies.com/apps/devonthink/new,4.x,新增功能与架构线索
+O03,4.5 发布公告,https://www.devontechnologies.com/blog/20261209-devonthink-45-messier,4.5,2026-12-09 发布及编辑器增量
+O04,厂商发布论坛公告,https://discourse.devontechnologies.com/t/devonthink-4-5-messier/88140,4.5,WebDAV、Web 工作台、MCP、图谱增量
+O05,手册下载页,https://www.devontechnologies.com/support/download/extras,4.5,手册入口已发现；正文未读取
+O06,自动版本管理,https://shop.devontechnologies.com/blog/20250603-versioning-in-devonthink,4.x,2025-06-03；需验证4.5延续性
+O07,命名版本,https://www.devontechnologies.com/blog/20260203-devonthink-named-versions,4.2+,2026-02-03；命名版本
+O08,定时任务,https://www.devontechnologies.com/blog/20260623-schedule-tasks-devonthink,4.x,2026-06-23；规则与提醒
+O09,日期检索,https://www.devontechnologies.com/blog/20261117-search-by-date-devonthink,4.x,2026-11-17；字段与相对日期
+O10,用户控制,https://www.devontechnologies.com/blog/20260630-devonthink-user-control,4.x,2026-06-30；主动启用同步和AI
+O11,从正文检索,https://www.devontechnologies.com/blog/20260428-search-from-document-text,4.x,2026-04-28；选中文字与词频分析
+O12,外部索引历史文档,https://download.devontechnologies.com/download/devonthink/3.8.2/DEVONthink.help/Contents/Resources/pgs/inandout-import.html,3.8.2,历史证据；不可直接认定4.5
+O13,回收站历史说明,https://www.devontechnologies.com/blog/20220517-understanding-devonthinks-trash,3.x,历史证据；需复测
+O14,重复项历史说明,https://www.devontechnologies.com/blog/tuesdaytipdealingwithduplicatesindevonthink,旧版,历史证据；需复测
+O15,第四代帮助介绍,https://www.devontechnologies.com/blog/20250408-devonthink-4-help,4.x,帮助索引与检索
+O16,版本选择说明,https://www.devontechnologies.com/support/faq/what-edition-of-devonthink-should-i-buy,4.x,Server 共享能力
+O17,帮助助手更新,https://mail.devontechnologies.com/blog/20261020-help-assistant-devonthink,4.4+,帮助助手授权变化
+O18,第四代正式发布,https://shop.devontechnologies.com/blog/20250626-devonthink-40-copernicus,4.0,2025-06-26 发布

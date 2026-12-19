@@ -1,0 +1,308 @@
+{
+  "baseline_zip_sha256": "2903b52cd800eef0a55b24e66c36cc9e74bf090a2cd226bd504bce29d836261a",
+  "baseline_files_verified": 383,
+  "total": 406,
+  "records": [
+    {
+      "module": "lab_object_model",
+      "exit": 0,
+      "count": 14,
+      "passed": true,
+      "log_sha256": "5427c5a1f8d6983fcd332caf6aaf384c97ddeb3a5273459a42c0da9d72332bf0"
+    },
+    {
+      "module": "lab_persistence",
+      "exit": 0,
+      "count": 15,
+      "passed": true,
+      "log_sha256": "6371f7ba3663971c74afc2740878ee17e79be1c0119a7d90eb808d8883640916"
+    },
+    {
+      "module": "lab_security",
+      "exit": 0,
+      "count": 25,
+      "passed": true,
+      "log_sha256": "9b3500197531e04c02d502361248fa935bafd5f779ca3ecaf806cc6424d6c000"
+    },
+    {
+      "module": "lab_transfer",
+      "exit": 0,
+      "count": 20,
+      "passed": true,
+      "log_sha256": "9ccf7fc30ead1b0e83fc68e466eee9bc77921798ebb16c6366aa03d98e9b4380"
+    },
+    {
+      "module": "react_host_contract",
+      "exit": 0,
+      "count": 3,
+      "passed": true,
+      "log_sha256": "4599461ef0a060a5880b9253b3657d18f6b12667dd9ecf903aa2dcdf8c8b9109"
+    },
+    {
+      "module": "react_state",
+      "exit": 0,
+      "count": 13,
+      "passed": true,
+      "log_sha256": "b534d96c21a5d7d5742d0e3ba10c673071ddf95af68672dbfb566dfdca87e3e2"
+    },
+    {
+      "module": "test_advanced",
+      "exit": 0,
+      "count": 12,
+      "passed": true,
+      "log_sha256": "5fcaf07c600bfad4abf602141b02a324760343f7f62ea02efc832aec45f2fcff"
+    },
+    {
+      "module": "test_automation",
+      "exit": 0,
+      "count": 10,
+      "passed": true,
+      "log_sha256": "bd0c4ffa0d6d430c8af88ca98bd2c80d130c4707889d5bf6d6c868f38b695fb1"
+    },
+    {
+      "module": "test_bulk_exchange",
+      "exit": 0,
+      "count": 6,
+      "passed": true,
+      "log_sha256": "c02881d421b55be325cfbae035635d722fd3b2f5ebc2784a2572d1e3366fcaec"
+    },
+    {
+      "module": "test_core_migrations",
+      "exit": 0,
+      "count": 1,
+      "passed": true,
+      "log_sha256": "eca0c0caaeacedf1a06cae86f8edae496833fe647086f273b33ffa32cf275b20"
+    },
+    {
+      "module": "test_core_workflow",
+      "exit": 0,
+      "count": 1,
+      "passed": true,
+      "log_sha256": "8c69ae4f6419926fc8c7c5bd3a8710e983be57275309898042d2c9fe9ca0b639"
+    },
+    {
+      "module": "test_cross_library",
+      "exit": 0,
+      "count": 6,
+      "passed": true,
+      "log_sha256": "44c31ed25cb5c83572e66bc70c27c7223442dbae8fc256e5ea4143cb4dc88552"
+    },
+    {
+      "module": "test_external",
+      "exit": 0,
+      "count": 12,
+      "passed": true,
+      "log_sha256": "52c67bd56bc369e1a6a9445da0f49a97f98b15a3612005ae5edb930dd13e7c56"
+    },
+    {
+      "module": "test_foundation",
+      "exit": 0,
+      "count": 12,
+      "passed": true,
+      "log_sha256": "bf94c441bd0deda6c3ce07265945b49f051b074828cd490e8988e9e9475e9ed6"
+    },
+    {
+      "module": "test_index",
+      "exit": 0,
+      "count": 12,
+      "passed": true,
+      "log_sha256": "a041a92ac869a174fa14e6462befcfe2f4b4ef01c74e2942cbe0d6337efa2c33"
+    },
+    {
+      "module": "test_infrastructure",
+      "exit": 0,
+      "count": 9,
+      "passed": true,
+      "log_sha256": "9bffd653a373cdedb8f2a88f4d87243dd594874dd8f225819e1ec35cc61e4b7f"
+    },
+    {
+      "module": "test_integration",
+      "exit": 0,
+      "count": 13,
+      "passed": true,
+      "log_sha256": "7b438fb80931d853910f38cd9b1f4dbed72f2c250475b933e41f49b9385fb478"
+    },
+    {
+      "module": "test_integrity_v081",
+      "exit": 0,
+      "count": 7,
+      "passed": true,
+      "log_sha256": "3d03d1322d1cd641820ef5be72aa590a127351eca2c4112cf200f4b33f0f80b1"
+    },
+    {
+      "module": "test_intelligence",
+      "exit": 0,
+      "count": 11,
+      "passed": true,
+      "log_sha256": "5fb7d6cfef961bb26236d914d90c1c1ad4461e7c191048f2de2f054c0428715d"
+    },
+    {
+      "module": "test_intelligence_v2",
+      "exit": 0,
+      "count": 3,
+      "passed": true,
+      "log_sha256": "82c3491515450f6e48ae3a3dd75038426e5782351f5dc1c67c350a5b6cfe1a2f"
+    },
+    {
+      "module": "test_jobs",
+      "exit": 0,
+      "count": 16,
+      "passed": true,
+      "log_sha256": "67bc81a06cfe4aba6a90d1e30cb97aad47ddced7e7c14f852cd73a353c4f74a1"
+    },
+    {
+      "module": "test_knowledge_links",
+      "exit": 0,
+      "count": 6,
+      "passed": true,
+      "log_sha256": "068e43c860660a6fa08eaace1147be8008172f07a9e904c81ae9d5bbb86e4a4b"
+    },
+    {
+      "module": "test_live_gate_v091",
+      "exit": 0,
+      "count": 8,
+      "passed": true,
+      "log_sha256": "1cd568e1c8a76a1a11331eb310184c062a414b987b670265230eb46e9c5706ee"
+    },
+    {
+      "module": "test_metadata_query",
+      "exit": 0,
+      "count": 7,
+      "passed": true,
+      "log_sha256": "771a8b0a2364652c05352529ba2d279c631f317748c7ffae830eefed507884dd"
+    },
+    {
+      "module": "test_ocr",
+      "exit": 0,
+      "count": 8,
+      "passed": true,
+      "log_sha256": "3b3d0705580658dcda2da108e29601388500c0714ea16aa106396a5d692d0efc"
+    },
+    {
+      "module": "test_organization",
+      "exit": 0,
+      "count": 12,
+      "passed": true,
+      "log_sha256": "192fc5ef62ac47d3407185cd3c165a181bd4125406cf5bf0ea2ac5760b83ae18"
+    },
+    {
+      "module": "test_pdf_engine",
+      "exit": 0,
+      "count": 10,
+      "passed": true,
+      "log_sha256": "a65c2db5b0aaf4b0a3d236cb2ff02be6ccf4f8ea38088fff5a664192f9fa2699"
+    },
+    {
+      "module": "test_periodic_review",
+      "exit": 0,
+      "count": 14,
+      "passed": true,
+      "log_sha256": "aab5aaabd1abfe39811da643f5caf53b78f10b4fc4af3bfe3174bee02fecc8dd"
+    },
+    {
+      "module": "test_preview",
+      "exit": 0,
+      "count": 1,
+      "passed": true,
+      "log_sha256": "dbafff509e2cde4dbb56e06e5092f628e02853d43abadb7d52246d1af072b3f4"
+    },
+    {
+      "module": "test_processing",
+      "exit": 0,
+      "count": 13,
+      "passed": true,
+      "log_sha256": "41cfb0ebd584f91308c139a582c079e970101298bb433d478b4579ed0053bdee"
+    },
+    {
+      "module": "test_production",
+      "exit": 0,
+      "count": 7,
+      "passed": true,
+      "log_sha256": "f2147a515a0726aa8c2a2225a99e31598307f5580ee03137cb73d2c9f36d2dfe"
+    },
+    {
+      "module": "test_react_host_v092",
+      "exit": 0,
+      "count": 2,
+      "passed": true,
+      "log_sha256": "1c1a2b81599fc85cdc3f7c7dfe73b029032bd337e203e76fda123e056d5f9992"
+    },
+    {
+      "module": "test_reader_preview",
+      "exit": 0,
+      "count": 7,
+      "passed": true,
+      "log_sha256": "89e5771214c11727a2cc093da2c709466626d9c78eb5185f2252f05deccfc217"
+    },
+    {
+      "module": "test_rule_schedule",
+      "exit": 0,
+      "count": 7,
+      "passed": true,
+      "log_sha256": "043fe98ca7d53e9154a23e4c69895cebb91d6eddbaa94de5af89e73cb8fe1225"
+    },
+    {
+      "module": "test_search",
+      "exit": 0,
+      "count": 13,
+      "passed": true,
+      "log_sha256": "ba222b070bd0d377859762b8d81129923576ef3d8d023f74b50b7b84b42acf9f"
+    },
+    {
+      "module": "test_smart_groups",
+      "exit": 0,
+      "count": 11,
+      "passed": true,
+      "log_sha256": "332c6120b129966e881c3a1f81644a4b3fd689fbed508d524dc00dfcd7ef4ea9"
+    },
+    {
+      "module": "test_smart_rules",
+      "exit": 0,
+      "count": 15,
+      "passed": true,
+      "log_sha256": "b2f8a7299f5fc0f5b5dd9164134fd9155ab14ddf2472ee09657b0c3bc66bb9e4"
+    },
+    {
+      "module": "test_staged_exchange",
+      "exit": 0,
+      "count": 8,
+      "passed": true,
+      "log_sha256": "df329ea46e23779931f98bd3654e677ed42792ced40301ce34d957a62c61716c"
+    },
+    {
+      "module": "test_structured_groups",
+      "exit": 0,
+      "count": 7,
+      "passed": true,
+      "log_sha256": "8398aa51ba7a0ae0a58c42aad67c7ed2dfe45305bcc3959f00a8a32d5de42527"
+    },
+    {
+      "module": "test_system",
+      "exit": 0,
+      "count": 14,
+      "passed": true,
+      "log_sha256": "944ab09fa51f0113b2d67da79d0f92bcfa960378ea30d232d9e452e6afcda604"
+    },
+    {
+      "module": "test_tag_tree",
+      "exit": 0,
+      "count": 4,
+      "passed": true,
+      "log_sha256": "16a63454ed290f155e1e865481879ec00f599853e3d3b1f6dcc0ca91096a1093"
+    },
+    {
+      "module": "test_workspace",
+      "exit": 0,
+      "count": 5,
+      "passed": true,
+      "log_sha256": "1d58a4f0e473859394cf94e8f47baa728a8e2fcafbd2db5162c55d959de2c766"
+    },
+    {
+      "module": "workspace_events",
+      "exit": 0,
+      "count": 6,
+      "passed": true,
+      "log_sha256": "6a860474f76f613e4d64bb1ff86f7f41bf2eb3f2ef8a1b1f0e29c4663c1b3ec3"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+capability,evidence,test,status,original_parity
+Document lifecycle,SPEC-DOC-001,test_core_workflow,tested_lab,unverified
+Transfer,SPEC-TRANSFER-001,test_core_workflow,tested_lab,unverified
+Organization,SPEC-ORG-001,test_organization,tested_lab,unverified
+Extraction,SPEC-PROC-001,test_core_workflow,tested_lab,unverified
+Search,SPEC-SEARCH-001,test_core_workflow,tested_lab,unverified
+Smart Groups,SPEC-SMART-001,test_core_workflow,tested_lab,unverified
+Smart Rules,SPEC-RULE-001,test_core_workflow,tested_lab,unverified
+Intelligence,SPEC-INT-001,test_core_workflow,tested_lab,unverified
+PDF,SPEC-PDF-001,test_core_workflow,tested_lab,unverified
+OCR,SPEC-PDF-001,test_pdf_engine,tested_english_only,unverified
+Recovery,ADR-0007,test_core_workflow,tested_lab,unverified
+Migration,ADR-0014,test_core_migrations,synthetic_old_schema,unverified
+Browser,workspace.html,test_browser_core,blocked,unverified
+PostgreSQL,ADR-0010,,not_run,unverified
+S3,ADR-0003,,not_run_real_service,unverified

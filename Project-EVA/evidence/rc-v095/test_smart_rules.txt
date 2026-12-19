@@ -1,0 +1,31 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_backup (test_smart_rules.Rules.test_backup) ... ok
+test_bad_action (test_smart_rules.Rules.test_bad_action) ... ok
+test_edit_conflict (test_smart_rules.Rules.test_edit_conflict) ... ok
+test_fabricated_preview (test_smart_rules.Rules.test_fabricated_preview) ... ok
+test_move (test_smart_rules.Rules.test_move) ... ok
+test_noop_match_identity_conflict (test_smart_rules.Rules.test_noop_match_identity_conflict) ... ok
+test_permission_revocation (test_smart_rules.Rules.test_permission_revocation) ... ok
+test_preview_and_execute (test_smart_rules.Rules.test_preview_and_execute) ... ok
+test_rating (test_smart_rules.Rules.test_rating) ... ok
+test_remove_tag (test_smart_rules.Rules.test_remove_tag) ... ok
+test_rule_tag_cap (test_smart_rules.Rules.test_rule_tag_cap) ... ok
+test_stale_preview (test_smart_rules.Rules.test_stale_preview) ... ok
+test_transaction_rollback (test_smart_rules.Rules.test_transaction_rollback) ... ok
+test_unknown (test_smart_rules.Rules.test_unknown) ... ok
+test_upgrade (test_smart_rules.Rules.test_upgrade) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 16.991s
+
+OK

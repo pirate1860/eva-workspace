@@ -1,0 +1,25 @@
+const assert=require("node:assert/strict"),L=require("./layout-engine.js");
+const d=L.defaults,checks=[
+["default normalization",()=>assert.deepEqual(L.normalize(null),d)],
+["unknown mode",()=>assert.equal(L.normalize({mode:"invalid"}).mode,"standard")],
+["reject nonnumeric",()=>assert.equal(L.normalize({side:"999"}).side,216)],
+["reject nonfinite",()=>assert.equal(L.normalize({ins:Infinity}).ins,294)],
+["clamp side",()=>assert.equal(L.normalize({side:999}).side,340)],
+["clamp inspector",()=>assert.equal(L.normalize({ins:1}).ins,210)],
+["boolean validation",()=>assert.equal(L.normalize({dark:"true"}).dark,false)],
+["standard desktop",()=>{const r=L.resolve(d,1440,883);assert.deepEqual([r.side,r.ins,r.center,r.listHeight],[216,294,920,264])}],
+["wide viewport",()=>{const r=L.resolve(d,2560,1200);assert.equal(r.center,2040)}],
+["vertical mode",()=>{const r=L.resolve({...d,mode:"vertical"},1440,883);assert.equal(r.listWidth,330);assert.ok(r.center-r.listWidth-5>=270)}],
+["focus mode",()=>{const r=L.resolve({...d,mode:"read-only"},1440,883);assert.equal(r.center,1440);assert.ok(!r.showSide&&!r.showIns)}],
+["explicit hidden inspector",()=>assert.equal(L.resolve({...d,insHidden:true},1440,883).showIns,false)],
+["explicit hidden side",()=>assert.equal(L.resolve({...d,sideHidden:true},1440,883).showSide,false)],
+["narrow automatic inspector",()=>{const r=L.resolve(d,760,700);assert.ok(r.autoIns&&r.showSide)}],
+["small automatic sidebar",()=>{const r=L.resolve(d,500,700);assert.ok(r.autoSide&&r.autoIns)}],
+["no negative sizes",()=>{const r=L.resolve(d,100,100);assert.ok(r.center>=0&&r.listWidth>=0&&r.listHeight>=0)}],
+["short viewport list constraint",()=>assert.ok(L.resolve({...d,listHeight:620},1440,500).listHeight<=195)],
+["large requested panes constrained",()=>{const r=L.resolve({...d,side:340,ins:440},1000,700);assert.ok(r.center>=420)}],
+["resize preserves other values",()=>assert.deepEqual(L.resize({...d,dark:true},"side",280),{...d,dark:true,side:280})],
+["viewport changes do not mutate preferences",()=>{const s={...d,side:310,ins:420};L.resolve(s,700,500);assert.equal(s.side,310);assert.equal(L.resolve(s,1920,1080).ins,420)}],
+["round trip persistence",()=>assert.deepEqual(L.normalize(JSON.parse(JSON.stringify({...d,mode:"vertical",dark:true}))),{...d,mode:"vertical",dark:true})],
+["layout sum invariant",()=>{for(let w=300;w<2600;w+=17)for(const mode of L.modes){const r=L.resolve({...d,mode},w,800);assert.equal(r.side+r.ins+r.center+5*(Number(r.showSide)+Number(r.showIns)),w)}}]
+];for(const [n,f] of checks){f();console.log("PASS "+n)}

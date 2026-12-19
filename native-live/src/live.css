@@ -1,0 +1,58 @@
+/* native-live 新增样式：登录层、PDF 页面、分组对话框等。设计文件 components.css / design-tokens.css 保持与 mock 一致。 */
+
+/* ---------- 登录层 ---------- */
+body.logged-out>.commandbar,body.logged-out>.toolbar,body.logged-out>.workspace,body.logged-out>.statusbar{display:none}
+#loginView{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--canvas);z-index:50}
+#loginView[hidden]{display:none}
+.login-card{width:min(400px,92vw);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:30px 32px 24px;box-shadow:0 12px 40px rgba(20,30,50,.14);display:flex;flex-direction:column;gap:4px}
+.login-brand{display:flex;align-items:center;gap:10px;color:var(--brand);font-weight:700;letter-spacing:1.5px;font-size:14px}
+.login-brand::before{content:"EVA";background:var(--brand);color:#fff;border-radius:6px;padding:4px 8px;font-size:13px;letter-spacing:1px}
+body.dark .login-brand::before{color:#1b2a28}
+.login-card h1{font-size:21px;margin:10px 0 2px;color:var(--text)}
+.login-lead{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.6}
+.login-card label{font-size:12px;color:var(--muted);margin-top:8px}
+.login-card input{height:34px;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);padding:0 10px;font-size:13px}
+.login-card input:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
+.login-submit{margin-top:18px;height:36px;border-radius:var(--radius);border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:14px;cursor:pointer}
+body.dark .login-submit{color:#1b2a28}
+.login-submit:disabled{opacity:.6;cursor:default}
+#loginError{min-height:18px;margin:6px 0 0;font-size:12px;color:#a82e35}
+body.dark #loginError{color:#ff9b9e}
+.login-foot{margin:10px 0 0;font-size:11px;color:var(--subtle)}
+
+/* ---------- 通用询问对话框 ---------- */
+#askDialog{border:1px solid var(--line);border-radius:8px;padding:20px 22px;background:var(--surface);color:var(--text);width:min(380px,92vw)}
+#askDialog h2{font-size:15px;margin:0 0 12px;color:var(--text)}
+#askDialog [hidden]{display:none}
+#askDialog label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+#askDialog input,#askDialog select{width:100%;height:30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);padding:0 8px;font-size:13px}
+#askDialog .inline-actions{margin-top:16px}
+#askError{min-height:16px;margin:6px 0 0;font-size:12px;color:#a82e35}
+body.dark #askError{color:#ff9b9e}
+
+/* ---------- PDF 页面 ---------- */
+.pdf-pages{display:flex;flex-direction:column;gap:14px;align-items:center;padding:14px 24px 24px}
+.pdf-pages[hidden]{display:none}
+.pdf-sheet{position:relative;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);line-height:0;max-width:100%;min-width:200px;min-height:280px;flex:none}
+.pdf-sheet img{max-width:100%;height:auto;display:block;user-select:none}
+.pdf-sheet[data-ready=false]::after{content:"正在加载第 " attr(data-number) " 页…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#686e78;background:#f4f5f7;line-height:1.4}
+.pdf-annot{position:absolute;pointer-events:none;background:rgba(242,203,75,.35);border:1px solid #c99524}
+.pdf-annot.note{background:rgba(115,182,208,.3);border-color:#307f9f}
+.pdf-annot.draft{background:rgba(40,111,201,.2);border-color:var(--accent)}
+.pdf-hint{font-size:11px;color:var(--muted);align-self:center;margin-top:-4px}
+body.dark .pdf-hint{color:var(--muted)}
+.note .note-remove{float:right;margin-right:2px}
+
+/* ---------- 侧栏新键的图标颜色、空计数 ---------- */
+.tree-row[data-group^="grp:"] .ico,.tree-row[data-group^="lib:"] .ico{color:var(--folder)}
+.tree-row[data-group^="smart:"] .ico{color:var(--accent)}
+.tree-row .count:empty{display:none}
+.tree-row .count{min-width:0}
+
+/* ---------- 状态栏账户区 ---------- */
+.statusbar .whoami{color:var(--muted);font-size:11px}
+.statusbar .linklike{background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0 4px;font-size:11px}
+.statusbar .linklike:hover{color:var(--text)}
+.statusbar .spacer{flex:1}
+.related-score{font-size:10px;color:var(--muted);flex:none}
+.inspect-note{padding:6px 10px;font-size:11px;color:var(--muted);line-height:1.5}

@@ -1,0 +1,23 @@
+[
+  {
+    "synthetic_documents": 25,
+    "matches": 5,
+    "incremental_setup_seconds": 0.8975156860005882,
+    "median_query_ms": 47.259934000067005,
+    "samples": 5
+  },
+  {
+    "synthetic_documents": 100,
+    "matches": 20,
+    "incremental_setup_seconds": 2.3172846699999354,
+    "median_query_ms": 162.67405600046914,
+    "samples": 5
+  },
+  {
+    "synthetic_documents": 250,
+    "matches": 50,
+    "incremental_setup_seconds": 4.748986130999583,
+    "median_query_ms": 371.32362099964666,
+    "samples": 5
+  }
+]

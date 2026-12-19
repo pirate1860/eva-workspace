@@ -1,0 +1,35 @@
+{
+  "capacity": {
+    "scope": "local ASGI SQLite CAS; four distinct objects; application reopened; single run; no network",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "measurements": {
+      "stage_127_mib_seconds": 2.0188693380005134,
+      "reopened_application_missing_part_rejected": true,
+      "commit_128_mib_seconds": 0.650730430999829,
+      "replay_seconds": 0.010114541000803001,
+      "missing_part_recovery_after_reopen": true,
+      "batch_bytes": 134217728,
+      "export_seconds": 0.8897326160004013,
+      "archive_bytes": 134222761,
+      "distinct_large_blob_rows": 4,
+      "export_verified": true,
+      "integrity_after_transfer": true
+    },
+    "peak_rss_kib_linux": 421112
+  },
+  "faults": {
+    "scope": "local ASGI and offline SQLite/CAS fault checks",
+    "checks": {
+      "oversize_single_rejected": true,
+      "oversize_batch_rejected_before_reading_parts": true,
+      "oversize_sessions_unchanged": true,
+      "object_corruption_detected": true,
+      "corrupt_backup_refused": true,
+      "clean_restore_verified": true,
+      "old_session_revoked": true,
+      "damaged_snapshot_rejected": true
+    }
+  },
+  "formal_release": "BLOCKED"
+}

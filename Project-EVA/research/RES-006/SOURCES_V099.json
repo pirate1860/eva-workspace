@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://shop.devontechnologies.com/apps/devonthink/editions",
+    "scope": "DEVONthink edition feature presence, not exact behavior"
+  },
+  {
+    "url": "https://www.devontechnologies.com/apps/devonthink/new",
+    "scope": "DEVONthink 4 feature overview, not frozen 4.5 build"
+  },
+  {
+    "url": "https://download.devontechnologies.com/download/devonthink/3.8.2/DEVONthink.help/Contents/Resources/pgs/appendix-smartrules.html",
+    "scope": "historical 3.8.2 rule events and actions only"
+  },
+  {
+    "url": "https://download.devontechnologies.com/download/devonthink/3.8.2/DEVONthink.help/Contents/Resources/pgs/windows-navigate.html",
+    "scope": "historical smart groups and scope"
+  }
+]

@@ -1,0 +1,29 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_create_copy (test_integration.Integration.test_create_copy) ... ok
+test_duplicate_initialization (test_integration.Integration.test_duplicate_initialization) ... ok
+test_edit_details (test_integration.Integration.test_edit_details) ... ok
+test_home_and_health (test_integration.Integration.test_home_and_health) ... ok
+test_host_and_origin (test_integration.Integration.test_host_and_origin) ... ok
+test_list (test_integration.Integration.test_list) ... ok
+test_login_required (test_integration.Integration.test_login_required) ... ok
+test_logout (test_integration.Integration.test_logout) ... ok
+test_replicate_trash_restore (test_integration.Integration.test_replicate_trash_restore) ... ok
+test_request_size (test_integration.Integration.test_request_size) ... ok
+test_restart (test_integration.Integration.test_restart) ... ok
+test_throttle (test_integration.Integration.test_throttle) ... ok
+test_upload_download (test_integration.Integration.test_upload_download) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 13.688s
+
+OK

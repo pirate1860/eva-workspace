@@ -1,0 +1,23 @@
+{
+  "probe": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "os_id": "debian",
+    "os_version": "13",
+    "windows_x86_64_observed": false,
+    "kylin_arm64_observed": false,
+    "commands": {
+      "node": true,
+      "npm": true,
+      "tsc": true,
+      "tesseract": true
+    },
+    "release": "BLOCKED",
+    "note": "OS facts are not workflow evidence; browser/device must be independently observed."
+  },
+  "offline_npm_exit": 1,
+  "offline_npm_error": "ENOTCACHED",
+  "react_build_verified": false,
+  "browser_verified": false
+}

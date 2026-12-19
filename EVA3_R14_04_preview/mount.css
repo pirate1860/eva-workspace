@@ -1,0 +1,214 @@
+#root{display:contents}.paper p{white-space:pre-wrap}
+
+.fixture-scroll{container-type:size;overflow:auto;padding:16px}
+.fixture-sheet{position:relative;margin:0 auto;background:white;box-shadow:0 1px 5px #0002;width:100%;max-width:none;flex:none}
+.fixture-sheet.page{width:min(100%,calc(100cqh * 849 / 1200))}
+.fixture-sheet img{display:block;width:100%;height:auto}
+.fixture-thumb{display:block;width:60px;height:auto;margin:auto}
+.fixture-highlight{position:absolute;background:#ffcf40;opacity:.42;pointer-events:none}
+#pdfPage{width:48px}#readerFindInput{min-width:65px;flex:1}
+
+.research-inspector{padding:8px 10px;font-size:12px}
+.research-inspector .inspect-section{margin:8px 0 6px;font-weight:600;border-bottom:1px solid #c8cbd0;padding-bottom:4px}
+.research-meta{overflow-wrap:anywhere;margin:6px 0}
+.research-inspector small{display:block;color:inherit;opacity:.75;font-size:10px;margin:4px 0}
+.research-entry{display:flex;align-items:start;gap:4px;margin:4px 0}
+.research-entry .source-link{flex:1;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.research-inspector button{font-size:11px;padding:4px 7px}
+#researchSnapshot{width:100%;height:110px;box-sizing:border-box;font-size:10px;resize:vertical}
+
+.research-inspector .research-entry{min-height:46px;align-items:flex-start;margin-bottom:8px}
+.research-inspector .source-link{display:block;min-height:38px;line-height:14px}
+.research-inspector .research-entry small{line-height:12px;margin:2px 0}
+.research-inspector .inspect-section{clear:both}
+#researchSnapshot{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;overflow:auto}
+
+.research-inspector{box-sizing:border-box;max-width:100%;min-width:0}
+.research-inspector .research-entry .source-link{min-width:0;max-width:calc(100% - 32px)}
+.research-inspector .research-entry button:last-child{flex:0 0 24px}
+#researchSnapshot{width:95%;max-width:95%;font-family:monospace}
+
+/* R10.06: native density and reader/inspector alignment */
+#readerFindBar{gap:4px;padding:3px 8px;min-height:29px}
+#readerFindBar #pdfPage{flex:0 0 44px;width:44px;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+#readerFindBar #fitPage{flex:0 0 42px;width:42px}
+#readerFindBar #readerFindInput{flex:1 1 110px;min-width:65px}
+#readerFindBar #readerFindCount{flex:0 0 auto;min-width:0;font-variant-numeric:tabular-nums}
+.reader-pages .fixture-thumb{border:1px solid #b8bec6;box-shadow:0 1px 2px #0001}
+.reader-pages .page-tile.active .fixture-thumb{outline:2px solid var(--selection);outline-offset:2px}
+.research-inspector{padding:8px 12px;color:var(--text)}
+.research-inspector .inspect-section{font-size:11px;letter-spacing:.02em;color:var(--muted);margin:12px 0 7px;border-color:var(--line)}
+.research-document{display:flex;align-items:center;gap:8px;min-width:0;padding:4px 0}
+.research-file{flex:0 0 28px;width:28px}
+.research-file svg{width:28px;height:32px}
+.research-document .research-meta{min-width:0;flex:1;margin:0;font-weight:500}
+.research-inspector .research-save,.research-inspector .exchange-toggle{border:1px solid var(--line);border-radius:5px;background:var(--panel,transparent);color:var(--text);min-height:24px}
+.research-inspector .research-save{width:100%;text-align:center}
+.research-inspector .research-entry{border:1px solid var(--line);border-left:3px solid #caa64a;border-radius:5px;padding:4px;min-height:46px}
+.research-inspector .source-link{font-weight:500}
+.research-inspector .exchange-toggle{width:100%;text-align:left;margin-top:8px}
+#researchSnapshot{width:100%;max-width:100%}
+.research-inspector button:focus-visible,#readerFindBar button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+@media(forced-colors:active){.research-inspector .research-entry{border-color:CanvasText}.reader-pages .page-tile.active .fixture-thumb{outline-color:Highlight}}
+
+.local-actions{display:flex;gap:6px;margin-top:8px}.local-actions button{flex:1;border:1px solid var(--line);border-radius:5px;min-height:24px;background:transparent;color:inherit}
+
+/* R11.03: toolbar optical consistency; independent EVA design targets. */
+body[data-toolbar-mode=icons] .toolbar .tool-group .tool .ico{width:18px;height:18px;stroke-width:1.7}
+body[data-toolbar-mode=icons] .toolbar .tool-group .tool{align-items:center;justify-content:center}
+.toolbar .searchbox{gap:4px}
+.toolbar .searchbox:focus-within{outline:2px solid var(--focus);outline-offset:1px}
+.toolbar .searchbox #clearSearch{height:20px;line-height:18px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.toolbar .searchbox #clearSearch:not(:disabled):hover{background:var(--state-hover)}
+.toolbar .searchbox #clearSearch:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+@media(forced-colors:active){.toolbar .searchbox:focus-within,.toolbar .searchbox #clearSearch:focus-visible{outline-color:Highlight}}
+
+/* R11.04: sidebar density and truthful navigation state */
+.side .side-node .tree-row{min-width:0;gap:5px}
+.side .tree-row .node-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side .tree-row .count{flex:none;min-width:20px;text-align:right;font-variant-numeric:tabular-nums}
+.side .tree-row .ico{width:17px;height:17px;flex:none}
+.side [data-collapse] svg{transition:none;transform-origin:center}
+.side [data-collapse][aria-expanded=false] svg{transform:rotate(-90deg)}
+.side [data-collapse]:focus-visible,.side .tree-row:focus-visible,.side .sidebar-modes button:focus-visible,.side #clearSideFilter:focus-visible{outline:2px solid var(--focus);outline-offset:-1px}
+.side .sidebar-filter:focus-within{outline:2px solid var(--focus);outline-offset:-1px}
+.side .sidebar-filter #sideFilter{min-width:0;flex:1}
+.side .sidebar-filter #clearSideFilter[hidden]{display:none!important}
+@media(forced-colors:active){.side [data-collapse]:focus-visible,.side .tree-row:focus-visible,.side .sidebar-filter:focus-within{outline-color:Highlight}}
+
+/* R11.05: compact native-inspired document list */
+.list-pane .column-sort{display:flex;align-items:center;gap:4px;width:100%;min-width:0}
+.list-pane .column-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list-pane .sort-indicator{margin-left:auto;font-size:10px;line-height:1;flex:none}
+.list-pane .filename,.list-pane .file-name{min-width:0}
+.list-pane .file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list-pane .file-icon{flex:none}
+.list-pane td.date,.list-pane td.size{font-variant-numeric:tabular-nums;white-space:nowrap}
+.list-pane .column-sort:focus-visible,.list-pane tr[data-id]:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.list-pane #emptyList[hidden]{display:none!important}
+@media(forced-colors:active){.list-pane .column-sort:focus-visible,.list-pane tr[data-id]:focus-visible{outline-color:Highlight}}
+
+/* R11.06: on-demand search, compact reader toolbar */
+#readerFindBar[hidden]{display:none!important}
+.readbar #pdfPage{width:38px;min-width:38px;flex:0 0 38px;text-align:center;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--text);height:23px}
+.readbar #pdfPrev,.readbar #pdfNext{min-width:22px}
+.readbar #fitPage{min-width:36px}
+.readbar #readerFindToggle[aria-expanded=true]{background:var(--state-down)}
+.readbar #readerFindToggle{display:inline-flex!important;align-items:center;justify-content:center}
+.readbar #pageCount{font-variant-numeric:tabular-nums;white-space:nowrap}
+.readbar .doc-caption{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-body{min-height:0}
+.reader-body .reader-scroll,.reader-body .reader-pages{min-height:0}
+.reader-body .reader-pages[hidden]{display:none!important}
+#readerFindInput:focus-visible,.readbar #pdfPage:focus-visible,.readbar #readerFindToggle:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+
+/* R11.07 compact metadata inspector */
+.metadata-inspector{padding:10px 12px;font-size:12px;min-width:0;box-sizing:border-box}
+.metadata-inspector .research-document{margin:8px 0;overflow-wrap:anywhere}
+.metadata-inspector small{display:block;font-size:10px;color:var(--muted);margin:6px 0}
+.metadata-inspector .inspect-section{font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 0;margin:6px 0}
+.metadata-inspector form{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.metadata-inspector input,.metadata-inspector textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--text);font:inherit;padding:4px 6px}
+.metadata-inspector label{color:var(--muted);font-size:11px}
+.metadata-inspector button{border:1px solid var(--line);border-radius:4px;min-height:24px;color:var(--text);background:transparent}
+.metadata-inspector .rating-row{display:flex;gap:4px;margin:8px 0}
+.metadata-inspector .rating-row button{font-size:17px;color:#a47b24;min-width:28px}
+.metadata-inspector button:focus-visible,.metadata-inspector input:focus-visible,.metadata-inspector textarea:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+
+/* R11.08 layout preferences */
+.workspace.hide-side .side,.workspace.hide-side #sideSplit,.workspace.hide-ins .inspector,.workspace.hide-ins #insSplit{display:none!important}
+.workspace.list-only .reader,.workspace.list-only #centerSplit,.workspace.focus-reader .list-pane,.workspace.focus-reader #centerSplit{display:none!important}
+.workspace.list-only .list-pane,.workspace.focus-reader .reader{height:auto;flex:1;min-height:0}
+.workspace.columns .list-preview{flex-direction:row}
+.workspace.columns .list-pane{width:40%;height:auto;min-width:0;flex:0 0 40%}
+.workspace.columns #centerSplit{width:5px;height:auto;flex:0 0 5px;background:var(--line)}
+.workspace.columns .reader{flex:1;min-width:0}
+.workspace.columns .readbar{flex-wrap:wrap;height:auto;min-height:38px}
+.workspace .split,.workspace .hsplit{cursor:default}
+.toolbar .tool[aria-pressed=true]{background:var(--state-down)}
+.statusbar #windowFocus,.statusbar #saveWorkspace,.statusbar #loadWorkspace{font-size:10px;padding:0 5px;white-space:nowrap}
+.statusbar #windowNotice{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+/* R11.09: native-inspired appearance consistency for active candidate controls. */
+body.dark .metadata-inspector .rating-row button{color:#efc46e}
+body.dark .metadata-inspector input,body.dark .metadata-inspector textarea,body.dark #researchSnapshot{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+body.dark .research-inspector .inspect-section{border-color:var(--line)}
+body.dark .reader-pages .fixture-thumb{border-color:#727780}
+body.dark .fixture-sheet{background:white;box-shadow:0 1px 5px #0008}
+body.dark .fixture-highlight{background:#ffcf40;opacity:.42}
+body.dark .statusbar button{color:var(--text)}
+#theme:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+@media(forced-colors:active){#theme:focus-visible{outline-color:Highlight}.metadata-inspector .rating-row button{color:ButtonText}.fixture-highlight{background:transparent!important;outline:2px solid Highlight;opacity:1!important}}
+
+/* R12.04: monochrome UI paint only; document and folder artwork excluded. */
+body{--ui-ink:#384451;--ui-disabled:#69737e;--ui-selected:#263e59}
+body.dark{--ui-ink:#e0e3ea;--ui-disabled:#9aa3b0;--ui-selected:#f0f5ff}
+body[data-toolbar-mode=icons] .toolbar .tool-group .tool svg.chrome-glyph{width:19px;height:19px;stroke-width:1.7}
+body svg.ico.chrome-glyph,body svg.ico.ui-glyph{--glyph-ink:var(--ui-ink);color:var(--glyph-ink);stroke:var(--glyph-ink)}
+body button[aria-pressed=true] svg.ico.chrome-glyph,body button[aria-pressed=true] svg.ico.ui-glyph,body button[aria-expanded=true] svg.ico.ui-glyph{--glyph-ink:var(--ui-selected)}
+body button:disabled svg.ico.chrome-glyph,body button:disabled svg.ico.ui-glyph{--glyph-ink:var(--ui-disabled)}
+body svg.ico.chrome-glyph .chrome-stroke,body svg.ico.ui-glyph .chrome-stroke{stroke:var(--glyph-ink)}
+body svg.ico.chrome-glyph .chrome-fill,body svg.ico.ui-glyph .chrome-fill{fill:var(--glyph-ink);stroke:none}
+body button:disabled:has(>svg.chrome-glyph),body button:disabled:has(>svg.ui-glyph){opacity:.8}
+body[data-window-focused=true] .toolbar .tool-group{box-shadow:inset 0 1px 0 var(--eva-glass-shine),0 1px 1px var(--eva-glass-shadow)}
+body[data-window-focused=false] .toolbar .tool-group{box-shadow:none}
+@media(forced-colors:active){
+body,body.dark{--ui-ink:ButtonText;--ui-disabled:GrayText;--ui-selected:ButtonText}
+body[data-window-focused=true] .toolbar .tool-group{box-shadow:none}
+}
+/* R12.03: scoped desktop typography. Document content is not restyled. */
+:root{--eva-ui-font:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--eva-ui-body:13px;--eva-ui-small:11px;--eva-ui-leading:18px}
+body{font-family:var(--eva-ui-font)}
+.side .tree-row,.list-pane .table td{font-size:var(--eva-ui-body);line-height:var(--eva-ui-leading)}
+.side .section-heading,.list-pane .column-sort,.metadata-inspector label,.metadata-inspector .inspect-section{font-size:var(--eva-ui-small);line-height:16px}
+.side .section-heading,.metadata-inspector .inspect-section{font-weight:600}
+.list-pane .table td.date,.list-pane .table td.size,.side .count,.readbar #pageCount{font-variant-numeric:tabular-nums}
+.metadata-inspector input,.metadata-inspector textarea{font-size:12px;line-height:18px;padding:3px 6px}
+.metadata-inspector input{min-height:26px}
+.metadata-inspector textarea{min-height:48px;resize:vertical}
+.metadata-inspector form{gap:5px}
+.metadata-inspector .rating-row button{min-height:26px;line-height:20px}
+.tagbar .tag,.statusbar{font-size:11px;line-height:16px}
+
+/* R12.05 percentage-based split view; existing responsive hiding rules retained. */
+.workspace .side{width:var(--eva-side,18.472%)}
+.workspace .inspector{width:var(--eva-ins,23.333%)}
+.workspace:not(.columns):not(.list-only):not(.focus-reader) .list-pane{height:var(--eva-stack,52%);min-height:0}
+.workspace.columns .list-pane{width:var(--eva-columns,40%);flex:0 0 var(--eva-columns,40%)}
+.workspace .split,.workspace.columns #centerSplit{cursor:col-resize;touch-action:none}
+.workspace:not(.columns) #centerSplit{cursor:row-resize;touch-action:none}
+.workspace [role=separator]:hover,.workspace [role=separator]:focus-visible{background:var(--focus);outline:1px solid var(--focus);outline-offset:-1px}
+.statusbar #resetSizes{font-size:10px;padding:0 5px;white-space:nowrap}
+@media(forced-colors:active){.workspace [role=separator]:focus-visible{outline-color:Highlight}}
+
+/* R13.03 compact inspector service controls */
+.metadata-inspector .remote-meta-actions{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.metadata-inspector .remote-meta-actions button{flex:1 1 100px;min-height:26px;font-size:11px;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--text)}
+.metadata-inspector .remote-meta-actions button:disabled{opacity:.55}
+.metadata-inspector .remote-meta-actions button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.metadata-inspector #remoteMetaNotice{overflow-wrap:anywhere;line-height:16px}
+
+/* R13.04 compact reader service controls */
+.research-inspector #readingNotice{overflow-wrap:anywhere;line-height:16px}
+.research-inspector #remotePdfDownload{flex:1;align-self:center;font-size:11px;color:var(--text);text-decoration:underline}
+.research-inspector .local-actions button:disabled{opacity:.55}
+
+.research-compare{display:flex;flex-direction:column;gap:4px;padding:5px;border:1px solid var(--line);border-radius:4px}.research-compare small{overflow-wrap:anywhere}.research-compare .local-actions{flex-wrap:wrap}
+
+/* R13.07: coherent inspector action groups and status hierarchy.
+   Keep existing state/requests, document artwork and workspace geometry. */
+.research-inspector,.metadata-inspector{--ins-action-bg:var(--surface);--ins-action-ink:var(--text);--ins-action-disabled:var(--muted)}
+.research-inspector .inspect-section,.metadata-inspector .inspect-section{font-size:11px;line-height:16px;font-weight:600;letter-spacing:0;margin:9px 0 5px;padding:3px 0;border-color:var(--line)}
+.research-inspector .local-actions,.metadata-inspector .remote-meta-actions{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 3px}
+.research-inspector .local-actions button,.metadata-inspector .remote-meta-actions button,.metadata-inspector #metaSave,.metadata-inspector #metaFavorite,.research-inspector .research-save,.research-inspector .exchange-toggle{box-sizing:border-box;min-height:26px;border:1px solid var(--line);border-radius:5px;background:var(--ins-action-bg);color:var(--ins-action-ink);font-size:11px;line-height:16px;padding:3px 6px}
+.research-inspector .local-actions button,.metadata-inspector .remote-meta-actions button{flex:1 1 96px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.research-inspector .local-actions button:disabled,.metadata-inspector .remote-meta-actions button:disabled,.metadata-inspector #metaSave:disabled,.research-inspector .research-save:disabled{opacity:1;color:var(--ins-action-disabled);background:transparent;cursor:default}
+.research-inspector .inspector-notice,.metadata-inspector .inspector-notice{display:block;font-size:11px;line-height:16px;margin:4px 0 5px;color:var(--text);opacity:1;overflow-wrap:anywhere}
+.research-inspector .inspector-notice:empty,.metadata-inspector .inspector-notice:empty{display:none}
+.research-inspector .research-compare{padding:6px;background:var(--surface);border-color:var(--line)}
+.research-inspector .research-compare small{font-size:11px;line-height:16px;margin:0;opacity:1}
+.research-inspector .local-actions button:not(:disabled):hover,.metadata-inspector .remote-meta-actions button:not(:disabled):hover{background:var(--state-down)}
+@media(forced-colors:active){.research-inspector,.metadata-inspector{--ins-action-bg:ButtonFace;--ins-action-ink:ButtonText;--ins-action-disabled:GrayText}.research-inspector .inspector-notice,.metadata-inspector .inspector-notice{color:CanvasText}}
+
+/* R14.02: compact metadata comparison, no fixed-height clipping. */
+.meta-difference{display:grid;gap:2px;min-width:0;padding:4px 0;border-bottom:1px solid var(--line)}.meta-difference small{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}.research-compare .local-actions{flex-wrap:wrap}

@@ -1,0 +1,72 @@
+// Node test harness only: emulate the browser's cookie/origin plumbing.
+const fs=require("node:fs"),A=require("node:assert/strict"),ts=require(process.env.TYPESCRIPT_PATH||"typescript");
+require.extensions[".ts"]=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
+const {loadCatalog}=require("./catalog.ts"),{requestMetadata,MetadataConflict}=require("./remote-metadata.ts"),{requestReading,ReadingConflict}=require("./remote-reading.ts"),{requestResearch,ResearchConflict}=require("./remote-research.ts");
+const sample=require("./snapshot-example.json");
+async function main(){
+ const url=new URL(process.env.EVA_TEST_URL),realFetch=global.fetch;
+ const start=await realFetch(url,{redirect:"manual"});A.equal(start.status,303);const cookie=start.headers.get("set-cookie").split(";")[0];await start.body?.cancel();
+ global.fetch=(path,options)=>realFetch(new URL(path,url.origin),{...options,headers:{...options.headers,Cookie:cookie,...(options.method==="PUT"?{Origin:url.origin}:{})}});
+ A.equal((await loadCatalog()).length,9);console.log("PASS actual catalog client");
+ const meta=await requestMetadata("d02"),reading=await requestReading(),research=await requestResearch();
+ A.equal(meta.revision,0);A.equal(reading.revision,0);A.equal(research.revision,0);
+ const metadata={...meta.metadata,name:"Transport integration.pdf"};
+ const m=await requestMetadata("d02",{metadata,expectedRevision:0});A.equal(m.revision,1);A.deepEqual((await requestMetadata("d02")).metadata,metadata);console.log("PASS actual metadata client");
+ const position={page:3,zoom:125,mode:"manual",thumbs:false};
+ const rr=await requestReading({reading:position,expectedRevision:0});A.equal(rr.revision,1);A.deepEqual((await requestReading()).reading,position);console.log("PASS actual reading client");
+ const rs=await requestResearch({snapshot:sample,expectedRevision:0});A.equal(rs.revision,1);A.deepEqual((await requestResearch()).snapshot,sample);console.log("PASS actual research client");
+ await A.rejects(()=>requestMetadata("d02",{metadata,expectedRevision:0}),MetadataConflict);
+ await A.rejects(()=>requestReading({reading:position,expectedRevision:0}),ReadingConflict);
+ await A.rejects(()=>requestResearch({snapshot:sample,expectedRevision:0}),ResearchConflict);
+ A.equal((await requestMetadata("d02")).revision,1);A.equal((await requestReading()).revision,1);A.equal((await requestResearch()).revision,1);console.log("PASS actual conflicts preserve revisions");
+ A.equal((await loadCatalog()).find(x=>x.id==="d02").name,metadata.name);console.log("PASS actual catalog metadata propagation");
+ const S=require("./state.ts");
+ let state=S.reduce(S.initial,{type:"metadata",id:"d02",patch:{comment:"preserve local draft"}});
+ state=S.reduce(state,{type:"remoteStart",id:"d02",mode:"load"});
+ state=S.reduce(state,{type:"remoteDone",id:"d02",mode:"load",value:await requestMetadata("d02")});
+ A.equal(S.active(state).comment,"preserve local draft");A.equal(state.remoteStages.d02.revision,1);A.equal(state.remoteRevisions.d02,undefined);
+ state=S.reduce(state,{type:"remoteResolve",id:"d02",choice:"local"});
+ A.equal(state.remoteRevisions.d02,1);
+ const local=S.metadataOf(state,"d02");
+ state=S.reduce(state,{type:"remoteStart",id:"d02",mode:"save"});
+ const saved=await requestMetadata("d02",{metadata:local,expectedRevision:1});
+ state=S.reduce(state,{type:"remoteDone",id:"d02",mode:"save",value:saved});
+ A.equal(state.remoteRevisions.d02,2);A.deepEqual((await requestMetadata("d02")).metadata,local);
+ console.log("PASS actual metadata compare keep local and save");
+
+ const {excerpt,snapshot}=require("./research-state.ts");
+ const {pages}=require("./pdf-state.ts");
+ const localExcerpt=excerpt(1,0,0);
+ A.notEqual(localExcerpt.id,sample.excerpts[0].id);
+ let researchState={...S.initial,excerpts:[localExcerpt],pdf:{...S.initial.pdf,page:3}};
+ researchState=S.reduce(researchState,{type:"researchStart",mode:"load"});
+ researchState=S.reduce(researchState,{type:"researchDone",mode:"load",value:await requestResearch()});
+ researchState=S.reduce(researchState,{type:"researchResolve",choice:"merge"});
+ A.equal(researchState.excerpts.length,2);A.equal(researchState.pdf.page,3);A.equal(researchState.researchRevision,1);
+ A.equal((await requestResearch()).revision,1);
+ const merged=snapshot(researchState.excerpts,researchState.pdf);
+ researchState=S.reduce(researchState,{type:"researchStart",mode:"save"});
+ const receipt=await requestResearch({snapshot:merged,expectedRevision:1});
+ researchState=S.reduce(researchState,{type:"researchDone",mode:"save",value:receipt});
+ A.equal(researchState.researchRevision,2);A.deepEqual((await requestResearch()).snapshot,merged);
+ await A.rejects(()=>requestResearch({snapshot:sample,expectedRevision:1}),ResearchConflict);
+ A.deepEqual((await requestResearch()).snapshot,merged);
+ console.log("PASS actual research union explicit save and stale revision protection");
+
+ let readState=S.reduce(S.initial,{type:"readingStart",mode:"load"});
+ readState=S.reduce(readState,{type:"readingDone",mode:"load",value:await requestReading()});
+ A.equal(readState.pdf.page,1);A.equal(readState.readingStage.revision,1);A.equal(readState.readingRevision,null);
+ readState=S.reduce(readState,{type:"readingResolve",choice:"local"});
+ A.equal(readState.pdf.page,1);A.equal(readState.readingRevision,1);
+ A.deepEqual((await requestReading()).reading,position);
+ const localReading=require("./remote-reading.ts").readingOf(readState.pdf);
+ readState=S.reduce(readState,{type:"readingStart",mode:"save"});
+ const readingReceipt=await requestReading({reading:localReading,expectedRevision:1});
+ readState=S.reduce(readState,{type:"readingDone",mode:"save",value:readingReceipt});
+ A.equal(readState.readingRevision,2);A.deepEqual((await requestReading()).reading,localReading);
+ await A.rejects(()=>requestReading({reading:position,expectedRevision:1}),ReadingConflict);
+ A.deepEqual((await requestReading()).reading,localReading);
+ console.log("PASS actual reading compare keep local explicit save and stale revision protection");
+
+}
+main().catch(e=>{console.error(e);process.exitCode=1});

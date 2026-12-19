@@ -1,0 +1,8 @@
+(function(root){"use strict";
+const columns=[{id:"name",label:"名称",width:360,min:140},{id:"date",label:"修改日期",width:140,min:95},{id:"kind",label:"类型",width:95,min:70},{id:"size",label:"大小",width:90,min:65},{id:"tags",label:"标签",width:150,min:80}];
+function normalize(raw){const a=raw&&typeof raw==="object"?raw:{};return {hidden:columns.filter(c=>c.id!=="name"&&(Array.isArray(a.hidden)?a.hidden.includes(c.id):c.id==="tags")).map(c=>c.id),widths:Object.fromEntries(columns.map(c=>[c.id,typeof a.widths?.[c.id]==="number"&&Number.isFinite(a.widths[c.id])?Math.round(Math.max(c.min,Math.min(700,a.widths[c.id]))):c.width])),compact:!!a.compact}}
+function select(ids,prior,id,anchor,mode){if(!ids.includes(id))return {ids:prior.filter(x=>ids.includes(x)),anchor};if(mode==="range"&&ids.includes(anchor)){const a=ids.indexOf(anchor),b=ids.indexOf(id);return {ids:ids.slice(Math.min(a,b),Math.max(a,b)+1),anchor}}if(mode==="toggle"){const next=new Set(prior.filter(x=>ids.includes(x)));if(next.has(id))next.delete(id);else next.add(id);return {ids:ids.filter(x=>next.has(x)),anchor:id}}return {ids:[id],anchor:id}}
+function sizeBytes(s){const m=String(s).match(/^([\d.]+)\s*(B|KB|MB|GB)$/i);return m?Number(m[1])*({B:1,KB:1024,MB:1048576,GB:1073741824}[m[2].toUpperCase()]):-1}
+function compare(a,b,k){return k==="size"?sizeBytes(a.size)-sizeBytes(b.size):String(k==="tags"?a.tags.join("、"):a[k]).localeCompare(String(k==="tags"?b.tags.join("、"):b[k]),"zh-CN")}
+const api={columns,normalize,select,sizeBytes,compare};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.EVAGrid=api;
+})(typeof globalThis!=="undefined"?globalThis:this);

@@ -1,0 +1,18 @@
+﻿case_id,behavior,source_id,comparison,eva_test,document_status,remaining_gap,original_observation,review_basis
+ID-01,Replicant共享身份,S3,同库多位置共享文档；编辑影响所有位置,test_preview; test_core_workflow,DOC_CONSISTENT,未核实4.5实机及元数据全部共享细节,NOT_RUN,historical_matrix_retained_not_reverified
+ID-02,Replicant范围,S3,限制同库且同一组不重复引用,test_integration; test_organization,DOC_CONSISTENT,原版跨库拒绝交互未验证,NOT_RUN,historical_matrix_retained_not_reverified
+ID-03,Duplicate独立身份,S3,独立对象与独立修订；内容相同可共享CAS,test_core_workflow; test_knowledge_links,DOC_CONSISTENT,复制元数据策略未对照,NOT_RUN,historical_matrix_retained_not_reverified
+SG-01,Smart Group动态成员,S7,保存查询，重新计算成员，不产生真实位置,test_smart_groups; test_structured_groups,DOC_CONSISTENT,原版全局范围、日期及复杂条件未对照,NOT_RUN,official_3.8.2_historical_help_and_4_feature_summary
+SG-02,Smart Group范围,S7,EVA仅单库定义；历史原版可跨打开库查询,test_structured_groups,KNOWN_GAP,跨库及条件编辑体验,NOT_RUN,official_3.8.2_historical_help_and_4_feature_summary
+SR-01,Smart Rule按需动作,S4,EVA预演、审批、原子执行及回执,test_smart_rules; test_rule_schedule,DOC_CONSISTENT,原版规则动作集合及审批差异,NOT_RUN,official_3.8.2_historical_help_and_4_feature_summary
+SR-02,Smart Rule事件,S4,有限周期预演、一次性审批调度；缺少原版事件触发及无人值守周期写入,test_periodic_review; test_rule_schedule,KNOWN_GAP,事件触发、无限周期、审批语义,NOT_RUN,official_3.8.2_historical_help_and_4_feature_summary
+AI-01,See Also,S5,EVA同库文档相似度排名,test_intelligence; test_intelligence_v2,DOC_CONSISTENT,原版算法、排名与评分无实机证据,NOT_RUN,official_editions_feature_presence_only; algorithm_not_verified
+AI-02,Classify,S5,推荐后经确认增加归档位置；非原版移动或学习机制,test_cross_library; test_intelligence,KNOWN_GAP,移动语义、偏好学习、真实语料排名,NOT_RUN,official_editions_feature_presence_only; algorithm_not_verified
+PDF-01,PDF批注,S1,EVA基础侧车批注；4.5增强绘制、样式与撤销,test_reader_preview; test_pdf_engine,KNOWN_GAP,自由绘制、多选、撤销与原文件批注互操作,NOT_RUN,historical_matrix_retained_not_reverified
+TXT-01,Markdown编辑,S1,EVA文本编辑和结构化预览；4.5新增完整front matter支持,test_reader_preview,KNOWN_GAP,编辑器保真、YAML/TOML及渲染,NOT_RUN,official_4_feature_summary_only; exact_behavior_not_verified
+SEARCH-01,相关词检索,S6,EVA字面布尔检索与单独相似度接口,test_search; test_preview,KNOWN_GAP,相关词扩展及原版检索精确语义,NOT_RUN,official_4_feature_summary_only; exact_behavior_not_verified
+SEARCH-02,全局检索,S2,显式选择1–5库的有界检索；非完整全局搜索体验,test_cross_library,KNOWN_GAP,全局范围、索引规模、原版快捷操作,NOT_RUN,historical_matrix_retained_not_reverified
+LINK-01,知识链接图谱,S2,EVA稳定文档链接、反向链接；4.5交互图谱,test_knowledge_links,KNOWN_GAP,图谱暂缓，段落链接未对照,NOT_RUN,official_4_feature_summary_only; exact_behavior_not_verified
+SERVER-01,Server访问,S8,EVA独立B/S候选；原版Server在Mac托管,test_preview; test_react_host_v092,DOC_CONSISTENT,真实浏览器与原版Web接口行为,NOT_RUN,official_4_feature_summary_only; exact_behavior_not_verified
+SERVER-02,WebDAV,S2,EVA没有WebDAV；原版4.5支持,none,DEFERRED_SCOPE,新增能力未纳入冻结范围,NOT_RUN,historical_matrix_retained_not_reverified
+OCR-01,PDF可检索,S6,EVA显式提取/OCR；原版4有免传统OCR的搜索路径,test_pdf_engine; test_reader_preview,KNOWN_GAP,中文识别质量、免OCR语义,NOT_RUN,official_4_feature_summary_only; exact_behavior_not_verified

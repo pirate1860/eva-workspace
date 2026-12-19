@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVA Core Edition 0.6.5</title><style>
+:root{--ink:#253e40;--muted:#697e80;--line:#dbe5e1;--accent:#176d68;--panel:#eff4f1}*{box-sizing:border-box}body{margin:0;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:#f5f7f6}button,input,textarea,select{font:inherit;color:inherit}button{border:1px solid var(--line);border-radius:6px;background:white;padding:7px 12px;cursor:pointer}button:hover{background:#e4efea}button:disabled{opacity:.45;cursor:default}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#115853}input,select,textarea{border:1px solid var(--line);border-radius:6px;background:white;padding:8px}header{height:58px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:15px}.brand{font-size:22px;letter-spacing:2px;font-weight:750}.mark{background:var(--accent);color:white;padding:5px 10px;border-radius:8px;letter-spacing:0}.muted{color:var(--muted);font-size:12px}.spacer{flex:1}.hidden{display:none!important}#login{width:min(420px,92vw);margin:12vh auto;background:white;border:1px solid var(--line);border-radius:12px;padding:30px;box-shadow:0 8px 35px #234b4010}#login h1{font-size:24px;margin:0 0 8px}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 4px}#login input{width:100%}#login button{margin-top:18px;width:100%}.warning{background:#fff5e5;color:#815823;padding:10px;border-radius:6px;font-size:12px;margin:12px 0}.toolbar{display:flex;gap:6px;padding:10px 14px;background:white;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}.grid{display:grid;grid-template-columns:200px 270px minmax(270px,1fr) 230px;height:calc(100vh - 146px);min-height:350px}.grid>section{min-width:0;overflow:auto;border-right:1px solid var(--line)}#nav,#inspect{padding:15px;background:var(--panel)}#nav button{display:block;width:100%;text-align:left;margin:4px 0;border:0;background:transparent}#nav button.active,.row.active{background:#dbece5}.label{font-size:11px;letter-spacing:1px;color:var(--muted);margin:14px 0 7px;font-weight:700}#list{background:white}.row{display:block;text-align:left;width:100%;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:14px;overflow-wrap:anywhere}.row small{display:block;color:var(--muted)}#reader{padding:20px;background:#f2f5f3}.paper{background:white;border:1px solid var(--line);border-radius:8px;min-height:65vh;padding:26px;max-width:900px;margin:auto}.paper h2{margin:0 0 6px;font-size:23px;overflow-wrap:anywhere}.paper pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8}.paper textarea{width:100%;min-height:320px;resize:vertical;margin:10px 0}.section{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.section strong{display:block;color:var(--accent);margin-bottom:8px}footer{height:32px;display:flex;align-items:center;gap:12px;padding:0 14px;background:white;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:10px;padding:22px;width:min(450px,92vw)}dialog::backdrop{background:#193d3a55}dialog input,dialog textarea,dialog select{width:100%}dialog textarea{min-height:120px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}#message{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:1050px){.grid{grid-template-columns:165px 215px minmax(260px,1fr)}#inspect{grid-column:1/-1;max-height:35vh}.grid{height:auto;min-height:70vh}}@media(max-width:650px){.grid{display:flex;flex-direction:column;height:auto}#nav,#list,#reader{max-height:55vh}.toolbar{flex-wrap:wrap}header{padding:0 10px}.paper{min-height:240px;padding:15px}}
+</style></head><body><header><span class="brand"><span class="mark">E</span> EVA</span><span class="muted">CORE EDITION / 0.8.3</span><span class="spacer"></span><span id="identity" class="muted"></span><button id="logout" class="hidden">退出</button></header>
+<form id="login"><h1>登录本地工作台</h1><p class="muted">使用初始化时创建的账户。凭据仅在本次浏览器页面内使用。</p><label for="username">用户名</label><input id="username" autocomplete="username" value="owner" required><label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required><button class="primary">登录</button><div class="warning">系统候选 · 当前部署以实际服务配置为准。仅供非敏感样本测试，不可对外开放。</div><p id="loginError" role="alert"></p></form>
+<main id="app" class="hidden"><div class="toolbar"><button id="newGroup">新建分组</button><button id="moveGroup">移动分组</button><button id="renameGroup">分组改名</button><button id="new" class="primary">＋ 新建</button><button id="upload">导入文件</button><button id="batchImport">导入目录</button><input id="directoryInput" type="file" webkitdirectory multiple hidden><button id="retryBatch">重试批次提交</button><button id="originalExport">导出原件</button><input id="file" type="file" hidden><button id="replicate">引用</button><button id="duplicate">副本</button><button id="remove">移除位置</button><button id="restore">恢复</button><button id="download">下载</button><button id="rename">重命名</button><button id="move">移动文档</button><button id="tags">标签</button><button id="favorite">收藏</button><button id="props">属性</button><button id="extract">提取正文</button><button id="indexText">更新正文缓存</button><button id="globalSearch">跨库检索</button><button id="search">搜索</button><button id="metadataSearch">字段筛选</button><button id="tagTree">层级标签</button><button id="tagManager">标签管理</button><button id="newStructured">字段智能分组</button><button id="newSmart">新建智能分组</button><button id="editSmart">编辑智能分组</button><button id="deleteSmart">删除智能分组</button><button id="rules">智能规则</button><button id="eventRules">事件预演</button><button id="periodicRules">周期预演</button><button id="scheduledRules">组合与定时规则</button><button id="intelligence">相关文档与分类</button><button id="knowledgeLinks">文档链接</button><button id="duplicates">重复文档</button><button id="pdfView">PDF 阅读</button><button id="readerPreview">格式预览</button><button id="advancedFields">自定义字段</button><button id="namedVersions">命名版本</button><button id="jobsPanel">任务</button><button id="refresh">刷新</button></div><div class="grid"><section id="nav"></section><section id="list"></section><section id="reader"></section><section id="inspect"></section></div></main>
+<footer><span>SYSTEM WORKSPACE</span><span id="message" role="status">未登录</span></footer>
+<dialog id="dialog"><form id="form"><h3 id="title"></h3><div id="fields"></div><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">确认</button></div></form></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let pendingBatch=null;let dialogGeneration=0;let resultTotal=null;let smartGroups=[];let searchQuery="";let metadataQuery=null;let token="",libs=[],groups=[],lib=null,group=null,rows=[],selected=null,detail=null,text=null,epoch=0,busy=false,action=null;
+function status(s){$("message").textContent=s}
+function clearSession(){pendingBatch=null;metadataQuery=null;searchQuery="";resultTotal=null;action=null;dialogGeneration++;smartGroups=[];epoch++;token="";libs=[];groups=[];lib=group=selected=detail=text=null;rows=[];$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("identity").textContent="";for(const id of ["nav","list","reader","inspect"])$(id).replaceChildren();if($("dialog").open)$("dialog").close()}
+async function api(path,opts={}){if(typeof path!=="string"||!path.startsWith("/")||path.startsWith("//")||path.includes("\\")||/[\r\n]/.test(path))throw Error("非法 API 路径");const t=token,e=epoch;const headers={...(opts.headers||{})};if(t)headers.Authorization="Bearer "+t;if(opts.json!==undefined){headers["Content-Type"]="application/json";opts.body=JSON.stringify(opts.json)}const res=await fetch(path,{...opts,headers,cache:"no-store",redirect:"error"});if(t!==token||e!==epoch)throw Error("会话已变化");if(res.status===401&&t===token&&t){clearSession();throw Error("会话已失效，请重新登录")}if(!res.ok){let msg;try{msg=(await res.json()).detail}catch{}throw Error(typeof msg==="string"?msg:`HTTP ${res.status}`)}return res}
+async function j(path,opts){const e=epoch,t=token;const data=await (await api(path,opts)).json();if(e!==epoch||t!==token)throw Error("会话已变化");return data}
+async function run(fn){if(busy)return;busy=true;controls();try{await fn()}catch(e){status(e.message);if(token&&lib&&!detail)render()}finally{busy=false;controls()}}
+function controls(){$("eventRules").disabled=busy||!lib||lib.role==="reader";$("periodicRules").disabled=busy||!lib||lib.role==="reader";$("tagTree").disabled=busy||!lib;$("globalSearch").disabled=busy||!libs.length;$("newStructured").disabled=busy||!lib||lib.role==="reader";$("retryBatch").disabled=busy||!pendingBatch||!lib||pendingBatch.library!==lib.id;$("knowledgeLinks").disabled=busy||!detail||detail.document.trashed;$("duplicates").disabled=busy||!lib;$("scheduledRules").disabled=busy||!lib||lib.role==="reader";$("readerPreview").disabled=busy||!detail||detail.document.trashed;$("metadataSearch").disabled=busy||!lib;$("tagManager").disabled=busy||!lib;$("batchImport").disabled=busy||!lib||lib.role==="reader"||!groups.some(g=>g.id===group);$("originalExport").disabled=busy||!lib;$("cancel").disabled=busy;$("form").querySelector("button.primary").disabled=busy;for(const k of ["advancedFields","namedVersions","jobsPanel"])$(k).disabled=busy||!detail||detail.document.trashed;$("pdfView").disabled=busy||!detail||detail.document.trashed;$("intelligence").disabled=busy||!detail||detail.document.trashed;$("rules").disabled=busy||!lib||lib.role==="reader";const smart=group?.startsWith("smart:");$("newSmart").disabled=busy||!lib||lib.role==="reader";for(const k of ["editSmart","deleteSmart"])$(k).disabled=busy||!smart||!lib||lib.role==="reader";$("indexText").disabled=busy||!detail||detail.document.trashed||lib?.role==="reader";$("search").disabled=busy||!lib;$("extract").disabled=busy||!detail||detail.document.trashed;const write=lib&&lib.role!=="reader";const realGroup=groups.some(g=>g.id===group);for(const k of ["newGroup"])$(k).disabled=busy||!write;for(const k of ["moveGroup","renameGroup"])$(k).disabled=busy||!write||!realGroup;for(const k of ["rename","move","tags","props"])$(k).disabled=busy||!write||!detail||detail.document.trashed;$("favorite").disabled=busy||!detail||detail.document.trashed;for(const k of ["new","upload"])$(k).disabled=busy||!write||!realGroup;for(const k of ["replicate","remove"])$(k).disabled=busy||!write||!detail||detail.document.trashed;$("duplicate").disabled=busy||!detail||detail.document.trashed;$("restore").disabled=busy||!write||!detail||!detail.document.trashed;$("download").disabled=busy||!detail||detail.document.trashed}
+$("login").onsubmit=e=>{e.preventDefault();run(async()=>{try{const name=$("username").value;let r=await j("/auth/login",{method:"POST",json:{username:name,password:$("password").value}});token=r.access_token;$("password").value="";$("loginError").textContent="";$("login").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");$("identity").textContent=name;await reloadLibs();status("已登录 · 真实本地 API")}catch(e){clearSession();$("loginError").textContent=e.message}})};
+$("logout").onclick=()=>run(async()=>{try{await j("/auth/logout",{method:"POST"})}finally{clearSession();status("已退出")}});
+async function reloadLibs(){libs=await j("/libraries");if(!libs.length){lib=group=null;groups=[];smartGroups=[];rows=[];detail=null;selected=null;render();return}await chooseLib(libs.find(x=>x.id===lib?.id)||libs[0])}
+async function chooseLib(l){if(!l)throw Error("知识库不可用");lib=l;group=selected=detail=text=null;rows=[];groups=[];smartGroups=[];metadataQuery=null;searchQuery="";resultTotal=null;render();smartGroups=await j(`/libraries/${l.id}/smart-groups`);groups=await j(`/libraries/${l.id}/tree`);await chooseGroup(groups[0]?.id||"trash")}
+async function chooseGroup(g){group=g;selected=null;detail=null;text=null;rows=[];resultTotal=null;render();await reload()}
+async function reload(){if(!lib)return;detail=null;text=null;resultTotal=null;render();if(group?.startsWith("smart:")||group==="search"||group==="metadata"){let result=group==="metadata"?await j(`/system/libraries/${lib.id}/metadata-search`,{method:"POST",json:metadataQuery}):group==="search"?await j("/search",{method:"POST",json:{library_id:lib.id,query:searchQuery}}):await j(`/smart-groups/${group.slice(6)}/results`);rows=result.results;resultTotal=result.total}else if(group==="linked"){rows=selected?[{id:selected,name:"关联文档"}]:[]}else{rows=await j(group==="trash"?`/libraries/${lib.id}/trash`:group==="favorites"?`/libraries/${lib.id}/favorites`:`/groups/${group}/documents`)}if(!rows.some(d=>d.id===selected))selected=rows[0]?.id||null;await loadDoc();if(group==="linked"&&detail)rows=[detail.document];render()}
+async function loadDoc(){detail=null;text=null;if(!selected)return;const k=selected,e=epoch;const next=await j(`/documents/${k}/details`);next.org=await j(`/documents/${k}/organization`);let nextText=null;if(!next.document.trashed&&/\.(txt|md|csv|json|log|xml|yaml|yml)$/i.test(next.document.name)){try{nextText=(await j(`/documents/${k}`)).text}catch(err){if(!token||epoch!==e)throw err}}if(epoch!==e||selected!==k)throw Error("文档选择已变化");detail=next;text=nextText}
+function orderedGroups(){let result=[],seen=new Set();function walk(parent,depth){for(const g of groups.filter(x=>x.parent_id===parent)){if(seen.has(g.id))continue;seen.add(g.id);result.push({...g,depth});walk(g.id,depth+1)}}walk(null,0);return result}
+function render(){const label=group?.startsWith("smart:")?smartGroups.find(g=>g.id===group.slice(6))?.name||"智能分组":group==="linked"?"关联文档":group==="metadata"?"字段筛选结果":group==="search"?"搜索结果":group==="trash"?"回收站":group==="favorites"?"收藏":groups.find(g=>g.id===group)?.name||"文档";$("nav").innerHTML=`<div class="label">知识库</div>${libs.map(l=>`<button data-lib="${esc(l.id)}" class="${l.id===lib?.id?"active":""}">${esc(l.name)}<br><small>${esc(l.role)}</small></button>`).join("")}<div class="label">分组</div>${orderedGroups().map(g=>`<button data-group="${esc(g.id)}" class="${g.id===group?"active":""}">${"&nbsp;".repeat(g.depth*3)}▱ ${esc(g.name)}</button>`).join("")}<div class="label">SMART GROUPS</div>${smartGroups.map(g=>`<button data-group="smart:${esc(g.id)}" class="${group==="smart:"+g.id?"active":""}">⌕ ${esc(g.name)}</button>`).join("")}<button data-group="favorites">☆ 收藏</button><button data-group="trash" class="${group==="trash"?"active":""}">♲ 回收站</button>`;
+$("nav").querySelectorAll("[data-lib]").forEach(b=>b.onclick=()=>run(()=>chooseLib(libs.find(l=>l.id===b.dataset.lib))));$("nav").querySelectorAll("[data-group]").forEach(b=>b.onclick=()=>run(()=>chooseGroup(b.dataset.group)));
+$("list").innerHTML=`<div class="section" style="padding:14px"><strong>${esc(label)}</strong><span class="muted">${resultTotal!==null&&resultTotal>rows.length?`显示 ${rows.length} / ${resultTotal} 个文档`:rows.length+" 个文档"}</span></div>${rows.map(d=>`<button class="row ${d.id===selected?"active":""}" data-doc="${esc(d.id)}">${esc(d.name)}<small>Revision ${d.revision}</small></button>`).join("")}`;$("list").querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>run(async()=>{selected=b.dataset.doc;detail=null;text=null;render();await loadDoc();render()}));
+if(!detail){$("reader").innerHTML='<div class="paper">选择或新建文档</div>';$("inspect").replaceChildren();controls();return}const d=detail.document;const canEdit=lib.role!=="reader"&&!d.trashed&&text!==null&&!text.includes("\uFFFD");
+$("reader").innerHTML=`<article class="paper"><h2>${esc(d.name)}</h2><div class="muted">Revision ${d.revision} · ${d.trashed?"回收站":"活动对象"}</div>${d.trashed?"<p>恢复后可读取内容。</p>":text===null?"<p>文本预览不可用，请下载原文件。</p>":`<pre>${esc(text)}</pre>`}${canEdit?'<button id="edit" class="primary">编辑文本</button>':""}</article>`;
+if(canEdit)$("edit").onclick=()=>dialog("编辑文档",`<label for="content">内容</label><textarea id="content">${esc(text)}</textarea>`,async()=>{await j(`/documents/${d.id}/content`,{method:"PUT",json:{text:$("content").value,expected_revision:d.revision}});await reload();status("已保存版本")});
+$("inspect").innerHTML=`<div class="section"><strong>对象身份</strong>${esc(d.id)}</div><div class="section"><strong>位置引用</strong>${detail.placements.map(g=>`<div>▱ ${esc(g.name)}</div>`).join("")||"无"}</div><div class="section"><strong>内容版本</strong>${detail.versions.map(v=>`<div>v${v.number+1} <small>${esc(v.sha256.slice(0,12))}…</small></div>`).join("")}</div><div class="section"><strong>标签与属性</strong>${esc(detail.org.tags.join(" · "))}<br>评分 ${detail.org.rating}/5<br>${esc(detail.org.comment)}<br>${detail.org.favorite?"已收藏":"未收藏"}</div><div class="warning">数据来自真实本地后端。尚非正式产品。</div>`;controls()}
+function dialog(title,fields,fn){dialogGeneration++;$("title").textContent=title;$("fields").innerHTML=fields;action=fn;if(!$("dialog").open)$("dialog").showModal()}
+$("dialog").addEventListener("cancel",e=>{if(busy)e.preventDefault()});$("cancel").onclick=()=>{if(!busy)$("dialog").close()};$("form").onsubmit=e=>{e.preventDefault();run(async()=>{const generation=dialogGeneration;await action();if(generation===dialogGeneration&&$("dialog").open)$("dialog").close()})};
+function selectMarkup(items){return `<label for="target">目标分组</label><select id="target" required>${items.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>`}
+$("new").onclick=()=>dialog("新建文档",'<label for="name">名称</label><input id="name" required maxlength="255" value="Untitled.md"><label for="content">内容</label><textarea id="content"></textarea>',async()=>{let x=await j("/documents",{method:"POST",json:{library_id:lib.id,group_id:group,name:$("name").value,text:$("content").value}});selected=x.id;await reload();status("已创建文档")});
+$("replicate").onclick=()=>dialog("多位置引用",selectMarkup(groups),async()=>{await j(`/documents/${selected}/replicate`,{method:"POST",json:{group_id:$("target").value}});await reload();status("已创建引用")});
+$("duplicate").onclick=()=>run(async()=>{let targets=[];for(const l of libs.filter(l=>l.role!=="reader"))for(const g of await j(`/libraries/${l.id}/groups`))targets.push({...g,name:l.name+" / "+g.name});if(!targets.length)throw Error("没有可写分组");dialog("独立副本",selectMarkup(targets),async()=>{await j(`/documents/${selected}/duplicate`,{method:"POST",json:{group_id:$("target").value}});await reload();status("已创建副本")})});
+$("remove").onclick=()=>dialog("移除位置",selectMarkup(detail.placements)+'<p class="warning">最后一个位置移除后进入回收站。</p>',async()=>{await j(`/documents/${selected}/placements/${$("target").value}`,{method:"DELETE"});await reload();status("已移除位置")});
+$("restore").onclick=()=>dialog("恢复文档",selectMarkup(groups),async()=>{let g=$("target").value;await j(`/documents/${selected}/restore`,{method:"POST",json:{group_id:g}});group=g;await reload();status("已恢复")});
+$("refresh").onclick=()=>run(async()=>{const old=group;libs=await j("/libraries");const fresh=libs.find(x=>x.id===lib?.id);if(!fresh){await reloadLibs();return}lib=fresh;groups=await j(`/libraries/${lib.id}/tree`);smartGroups=await j(`/libraries/${lib.id}/smart-groups`);if(groups.some(g=>g.id===old)||["search","metadata","linked","trash","favorites"].includes(old)||smartGroups.some(g=>"smart:"+g.id===old)){await reload()}else{await chooseGroup(groups[0]?.id||"trash")}});
+$("download").onclick=()=>run(async()=>{const res=await api(`/documents/${selected}/content`);const url=URL.createObjectURL(await res.blob()),a=document.createElement("a");a.href=url;a.download=detail.document.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("下载请求完成")});
+const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
+$("upload").onclick=()=>$("file").click();$("file").onchange=e=>{let f=e.target.files[0];e.target.value="";if(!f)return;run(async()=>{if(f.size>32*1024*1024)throw Error("实验限制：32 MiB");const bytes=await f.arrayBuffer(),sha256=await hash(bytes),part_size=1024*1024;let x=await j("/uploads",{method:"POST",json:{library_id:lib.id,group_id:group,name:f.name,size:f.size,sha256,part_size}});status("上传会话 "+x.id);for(let n=0;n<Math.ceil(f.size/part_size);n++){const part=bytes.slice(n*part_size,Math.min(f.size,(n+1)*part_size));await j(`/uploads/${x.id}/parts/${n}`,{method:"PUT",body:part,headers:{"X-Content-SHA256":await hash(part)}});status(`已上传 ${Math.min(f.size,(n+1)*part_size)} / ${f.size} bytes`)}let done=await j(`/uploads/${x.id}/complete`,{method:"POST"});selected=done.document_id;await reload();status("上传并校验完成")})};
+function parentMarkup(){return `<label for="parent">上级分组</label><select id="parent"><option value="">根目录</option>${orderedGroups().map(g=>`<option value="${esc(g.id)}">${"　".repeat(g.depth)}${esc(g.name)}</option>`).join("")}</select>`}
+$("newGroup").onclick=()=>dialog("新建分组",'<label for="name">名称</label><input id="name" required maxlength="255">'+parentMarkup(),async()=>{let r=await j(`/libraries/${lib.id}/groups`,{method:"POST",json:{name:$("name").value,parent_id:$("parent").value||null}});groups=await j(`/libraries/${lib.id}/tree`);await chooseGroup(r.id)});
+$("moveGroup").onclick=()=>dialog("移动分组",parentMarkup(),async()=>{await j(`/groups/${group}/parent`,{method:"PUT",json:{parent_id:$("parent").value||null}});groups=await j(`/libraries/${lib.id}/tree`);await reload()});
+$("renameGroup").onclick=()=>dialog("分组改名",'<label for="name">名称</label><input id="name" required maxlength="255">',async()=>{await j(`/groups/${group}/name`,{method:"PUT",json:{name:$("name").value}});groups=await j(`/libraries/${lib.id}/tree`);await reload()});
+$("rename").onclick=()=>dialog("重命名",`<label for="name">名称</label><input id="name" required maxlength="255" value="${esc(detail.document.name)}">`,async()=>{await j(`/documents/${selected}/name`,{method:"PUT",json:{name:$("name").value}});await reload()});
+$("move").onclick=()=>dialog("移动文档位置",`<label for="source">源位置</label><select id="source">${detail.placements.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>`+selectMarkup(groups),async()=>{await j(`/documents/${selected}/move`,{method:"POST",json:{source_group_id:$("source").value,target_group_id:$("target").value}});await reload()});
+$("tags").onclick=()=>dialog("标签",`<label for="tagText">逗号分隔标签</label><input id="tagText" value="${esc(detail.org.tags.join(", "))}">`,async()=>{await j(`/documents/${selected}/tags`,{method:"PUT",json:{tags:$("tagText").value.split(/[,，]/).map(x=>x.trim()).filter(Boolean)}});await reload()});
+$("favorite").onclick=()=>run(async()=>{await j(`/documents/${selected}/favorite`,{method:"PUT",json:{favorite:!detail.org.favorite}});await reload()});
+$("props").onclick=()=>dialog("属性",`<label for="comment">备注</label><textarea id="comment" maxlength="4096">${esc(detail.org.comment)}</textarea><label for="rating">评分 0–5</label><input id="rating" type="number" min="0" max="5" value="${detail.org.rating}" required>`,async()=>{await j(`/documents/${selected}/properties`,{method:"PUT",json:{comment:$("comment").value,rating:Number($("rating").value)}});await reload()});
+$("extract").onclick=()=>run(async()=>{let x=await j(`/documents/${selected}/extraction`);dialog("正文预览",`<p>${esc(x.mime)} · ${esc(x.state)} · Revision ${x.revision}</p><textarea readonly>${esc(x.text)}</textarea>`,async()=>{});status("正文提取完成")});
+$("indexText").onclick=()=>run(async()=>{let x=await j(`/documents/${selected}/extraction`,{method:"POST"});status("正文缓存："+x.state)});
+$("search").onclick=()=>dialog("知识库搜索",'<label for="searchQuery">查询表达式</label><input id="searchQuery" required maxlength="2048" placeholder="name:EVA OR body:知识"><p class="muted">正文仅搜索已保存的当前版本缓存。支持 AND / OR / NOT、括号和引号。</p>',async()=>{searchQuery=$("searchQuery").value;let r=await j("/search",{method:"POST",json:{library_id:lib.id,query:searchQuery}});rows=r.results;resultTotal=r.total;group="search";selected=rows[0]?.id||null;await loadDoc();render();status(`命中 ${r.total}，正文不可用 ${r.body_unavailable}`)});
+function smartFields(g){return `<label for="smartName">名称</label><input id="smartName" maxlength="255" required value="${esc(g?.name||"")}"><label for="smartQuery">查询条件</label><textarea id="smartQuery" maxlength="2048" required>${esc(g?.query||"tag:研究")}</textarea><p class="muted">支持字段查询、AND / OR / NOT、括号。正文需要有效提取缓存。</p>`}
+function smartValue(){return {name:$("smartName").value,query:$("smartQuery").value}}
+$("newSmart").onclick=()=>dialog("新建智能分组",smartFields(null),async()=>{let g=await j(`/libraries/${lib.id}/smart-groups`,{method:"POST",json:smartValue()});smartGroups=await j(`/libraries/${lib.id}/smart-groups`);await chooseGroup("smart:"+g.id)});
+$("editSmart").onclick=()=>{let g=smartGroups.find(x=>x.id===group.slice(6));if(g.query.startsWith("eva-metadata-v1:")){run(()=>structuredEditor(g.id));return}dialog("编辑智能分组",smartFields(g),async()=>{await j(`/smart-groups/${g.id}`,{method:"PUT",json:{...smartValue(),expected_revision:g.revision}});smartGroups=await j(`/libraries/${lib.id}/smart-groups`);await reload()})};
+$("deleteSmart").onclick=()=>{let g=smartGroups.find(x=>x.id===group.slice(6));dialog("删除智能分组","<p>仅删除查询定义，不删除文档。</p>",async()=>{await j(`/smart-groups/${g.id}?expected_revision=${g.revision}`,{method:"DELETE"});smartGroups=await j(`/libraries/${lib.id}/smart-groups`);await chooseGroup(groups[0]?.id||"trash")})};
+async function rulePanel(){
+let list=await j(`/libraries/${lib.id}/rules`);
+dialog("智能规则",`<label>现有规则</label><select id="ruleChoice"><option value="">新建规则</option>${list.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</select><p class="muted">确认后进入规则定义或预演。</p>`,async()=>{
+let key=$("ruleChoice").value;
+if(key){let r=list.find(x=>x.id===key);let plan=await j(`/rules/${key}/preview`,{method:"POST"});
+approvalDialog(key,plan,"规则预演 · "+r.name);
+}else{dialog("新建规则",`<label>名称</label><input id="ruleName" required><label>条件</label><input id="ruleQuery" required value="tag:研究"><label>动作</label><select id="ruleKind"><option value="add_tag">添加标签</option><option value="remove_tag">移除标签</option><option value="set_rating">设置评分</option></select><label>动作值（标签或0–5）</label><input id="ruleValue" required>`,async()=>{await j(`/libraries/${lib.id}/rules`,{method:"POST",json:{name:$("ruleName").value,query:$("ruleQuery").value,action:{kind:$("ruleKind").value,value:$("ruleValue").value}}});status("规则已保存，尚未执行")})}
+})}
+$("rules").onclick=()=>run(rulePanel);
+$("intelligence").onclick=()=>run(async()=>{let r=await j(`/documents/${selected}/intelligence`);dialog("相关文档与分类建议",`<p>算法：TF-IDF · 有效语料 ${r.eligible} · 正文不可用 ${r.body_unavailable}</p>${r.source_ready?"":"<p>请先更新当前文档正文缓存。</p>"}<h3>See Also</h3>${r.related.map(x=>`<p>${esc(x.name)} · ${x.score.toFixed(3)}<br><small>${esc(x.shared_terms.join(" · "))}</small></p>`).join("")||"<p>无候选</p>"}<h3>Classify</h3>${r.classifications.map(x=>`<p>${esc(x.name)} · ${x.score.toFixed(3)}<br><small>${esc(x.examples.map(e=>e.name).join(" · "))}</small></p>`).join("")||"<p>无候选</p>"}<p class="muted">分数不是概率；确认归档只增加位置，不移除原位置。</p>${lib.role!=="reader"?`<label>确认归档到推荐分组</label><select id="classifyTarget"><option value="">不归档</option>${r.classifications.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>`:""}`,async()=>{const target=$("classifyTarget")?.value;if(target){const d=activeDocument();const result=await j(`/system/documents/${d.id}/classify`,{method:"POST",json:{group_id:target,expected_revision:d.revision}});await reload();status(result.created?"已增加归档位置":"位置已存在")}})});
+$("pdfView").onclick=()=>run(async()=>{
+const key=selected,info=await j(`/documents/${key}/pdf`),base=`/documents/${key}/pdf`;let page=0,version=0,url=null,ready=false,pdfBusy=false;
+dialog("PDF 阅读",`<div style="display:flex;gap:6px;align-items:center"><button type="button" id="pdfPrev">上一页</button><span id="pdfPage"></span><input id="pdfJump" type="number" min="1" max="${info.pages}" value="1" style="width:65px"><button type="button" id="pdfGo">跳转</button><button type="button" id="pdfNext">下一页</button><button type="button" id="pdfOCR">OCR</button><select id="pdfLang"><option value="eng">English</option><option value="chi_sim">中文</option><option value="eng+chi_sim">中英</option></select></div><div id="pdfCanvas" style="position:relative;margin:12px 0"><img id="pdfImage" style="display:block;width:100%;height:auto"></div><div id="pdfNotes"></div><textarea id="ocrText" readonly placeholder="OCR 结果（未保存）"></textarea><p class="muted">拖选矩形添加高亮或备注；批注与原件分离。</p>`,async()=>{});
+const d=$("dialog"),writable=lib.role!=="reader";
+d.addEventListener("close",()=>{version++;if(url)URL.revokeObjectURL(url);url=null},{once:true});
+async function draw(){const v=++version,n=page;ready=false;$("pdfPage").textContent=`${n+1} / ${info.pages}`;$("pdfJump").value=n+1;$("pdfPrev").disabled=n===0;$("pdfNext").disabled=n>=info.pages-1;$("pdfOCR").disabled=true;$("ocrText").value="";
+const res=await api(`${base}/pages/${n}?revision=${info.revision}`);const blob=await res.blob();const ann=await j(`${base}/annotations?revision=${info.revision}`);if(v!==version||!d.open)return;
+if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$("pdfImage").src=url;await $("pdfImage").decode();if(v!==version||!d.open)return;ready=true;$("pdfOCR").disabled=!writable;
+$("pdfCanvas").querySelectorAll(".pdfAnnotation").forEach(e=>e.remove());
+for(const a of ann.filter(x=>x.page===n)){let el=document.createElement("div");el.className="pdfAnnotation";Object.assign(el.style,{position:"absolute",left:`${a.x*100}%`,top:`${a.y*100}%`,width:`${a.w*100}%`,height:`${a.h*100}%`,background:"rgba(255,209,70,.35)",border:"1px solid #c58c20",pointerEvents:"none"});$("pdfCanvas").append(el)}
+$("pdfNotes").replaceChildren();
+for(const a of ann.filter(x=>x.page===n)){const row=document.createElement("div");row.textContent=a.kind+" · "+a.note;if(writable){const btn=document.createElement("button");btn.type="button";btn.textContent="删除";btn.onclick=safe(async()=>{if(!ready||!confirm("删除此批注？"))return;await j(`${base}/annotations/${a.id}?revision=${info.revision}`,{method:"DELETE"});if(d.open&&v===version)await draw()});row.append(btn)}$("pdfNotes").append(row)}}
+function safe(fn){return async(...args)=>{if(pdfBusy||!d.open)return;pdfBusy=true;try{await fn(...args)}catch(e){status(e.message)}finally{pdfBusy=false}}}
+$("pdfPrev").onclick=safe(async()=>{if(page>0){page--;await draw()}});
+$("pdfNext").onclick=safe(async()=>{if(page<info.pages-1){page++;await draw()}});
+$("pdfGo").onclick=safe(async()=>{const n=Number($("pdfJump").value)-1;if(Number.isInteger(n)&&n>=0&&n<info.pages){page=n;await draw()}});
+$("pdfOCR").onclick=safe(async()=>{const n=page,v=version;let r=await j(`${base}/pages/${n}/ocr?revision=${info.revision}&lang=${encodeURIComponent($("pdfLang").value)}`,{method:"POST"});if(d.open&&v===version)$("ocrText").value=r.text});
+let anchor=null;
+function point(e){const r=$("pdfImage").getBoundingClientRect();return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]}
+$("pdfImage").draggable=false;
+$("pdfImage").onpointerdown=e=>{if(!writable||!ready||pdfBusy||e.button!==0)return;e.preventDefault();anchor={p:point(e),v:version,n:page};e.currentTarget.setPointerCapture(e.pointerId)};
+$("pdfImage").onpointercancel=()=>{anchor=null};
+$("pdfImage").onpointerup=safe(async e=>{const start=anchor;anchor=null;if(!start||!ready||start.v!==version)return;
+ const end=point(e),x=Math.min(start.p[0],end[0]),y=Math.min(start.p[1],end[1]),w=Math.min(1-x,Math.abs(start.p[0]-end[0])),h=Math.min(1-y,Math.abs(start.p[1]-end[1]));
+ if(w<.005||h<.005)return;const note=prompt("批注文字（留空为高亮）","");if(note===null||!d.open||start.v!==version)return;
+ await j(`${base}/annotations`,{method:"POST",json:{expected_revision:info.revision,page:start.n,kind:note?"note":"highlight",x,y,w,h,note}});if(d.open&&start.v===version)await draw()
+});
+
+await draw();
+});
+
+function activeDocument(){if(!detail||detail.document.trashed)throw Error("请选择活动文档");return detail.document}
+function writable(){return lib?.role!=="reader"}
+function jsonBlock(x){return `<pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(JSON.stringify(x,null,2))}</pre>`}
+$("advancedFields").onclick=()=>run(async()=>{
+ const d=activeDocument(), library=lib.id;
+ const defs=await j(`/system/libraries/${library}/fields`),vals=await j(`/system/documents/${d.id}/fields`);
+ const table=defs.map(f=>`<div class="section"><strong>${esc(f.name)} · ${esc(f.kind)}</strong>${esc(JSON.stringify(vals[f.id]??null))}</div>`).join("");
+ if(!writable()){dialog("自定义字段",table||"<p>暂无字段</p>",async()=>{});return}
+ dialog("自定义字段",table+`<label for="fieldChoice">操作</label><select id="fieldChoice"><option value="">新建字段</option>${defs.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("")}</select>`,async()=>{
+  const field=defs.find(f=>f.id===$("fieldChoice").value);
+  if(!field){dialog("新建字段",'<label for="fieldName">字段名称</label><input id="fieldName" required maxlength="128"><label for="fieldKind">类型</label><select id="fieldKind"><option>text</option><option>number</option><option>date</option><option>boolean</option></select>',async()=>{await j(`/system/libraries/${library}/fields`,{method:"POST",json:{name:$("fieldName").value,kind:$("fieldKind").value}});status("字段已建立");});return}
+  dialog("编辑字段 · "+field.name,`<label for="fieldValue">JSON 值（字符串使用双引号；null 清除）</label><textarea id="fieldValue" required>${esc(JSON.stringify(vals[field.id]??null))}</textarea>`,async()=>{
+    const body={document_ids:[d.id],value:JSON.parse($("fieldValue").value)};
+    const plan=await j(`/system/fields/${field.id}/preview`,{method:"POST",json:body});
+    dialog("确认字段修改",jsonBlock(plan),async()=>{await j(`/system/fields/${field.id}/apply`,{method:"POST",json:{...body,digest:plan.digest}});await reload();status("字段修改完成")});
+  });
+ });
+});
+$("namedVersions").onclick=()=>run(async()=>{
+ const d=activeDocument(),history=await j(`/system/documents/${d.id}/versions`);
+ const listing=history.map(v=>`<div class="section"><strong>Revision ${v.number} · ${esc(v.name||"未命名")}</strong>${esc(v.note||"")}<br><small>${esc(v.sha256)}</small></div>`).join("");
+ if(!writable()){dialog("版本历史",listing,async()=>{});return}
+ dialog("版本历史",listing+`<label for="revisionChoice">版本</label><select id="revisionChoice">${history.map(v=>`<option value="${v.number}">${v.number} · ${esc(v.name||"未命名")}</option>`).join("")}</select><label for="versionAction">操作</label><select id="versionAction"><option value="label">命名</option><option value="restore">恢复为新版本</option></select>`,async()=>{
+ const rev=Number($("revisionChoice").value),v=history.find(x=>x.number===rev);
+ if($("versionAction").value==="restore"){dialog("确认非破坏性恢复",`<p>恢复 Revision ${rev} 为新的内容版本，保留历史记录。</p>`,async()=>{await j(`/system/documents/${d.id}/versions/${rev}/restore`,{method:"POST",json:{expected_revision:d.revision}});await reload();status("历史版本已恢复")});return}
+ dialog("命名版本",`<label for="versionName">名称</label><input id="versionName" maxlength="128" required value="${esc(v.name||"")}"><label for="versionNote">备注</label><textarea id="versionNote" maxlength="4096">${esc(v.note||"")}</textarea>`,async()=>{await j(`/system/documents/${d.id}/versions/${rev}/label`,{method:"PUT",json:{name:$("versionName").value,note:$("versionNote").value}});status("版本已命名")});
+ });
+});
+$("jobsPanel").onclick=()=>run(async()=>{
+ const d=activeDocument(), r=await j(`/system/documents/${d.id}/jobs`);
+ const listing=r.results.map(x=>`<div class="section"><strong>${esc(x.kind)} · ${esc(x.state)}</strong>尝试 ${x.attempt}/${x.max_attempts}<br>${esc(x.error_code||"")}<br><small>${esc(x.id)}</small></div>`).join("");
+ const terminal=r.results.filter(x=>["SUCCEEDED","FAILED","CANCELLED"].includes(x.state));
+ dialog("文档任务",listing+(r.truncated?"<p>仅显示部分最近任务。</p>":"")+(writable()?`<label for="jobAction">操作</label><select id="jobAction"><option value="index">提取正文并提交索引</option>${/\.pdf$/i.test(d.name)?'<option value="ocr">提交 OCR</option>':""}${terminal.map(x=>`<option value="${esc(x.id)}">重建 ${esc(x.kind)} · ${esc(x.id.slice(0,8))}</option>`).join("")}</select><p>任务入队不代表已完成；重新打开面板查看状态。</p>`:""),async()=>{
+ if(!writable())return;
+ const k=$("jobAction").value;
+ if(k==="index"){await j(`/documents/${d.id}/extraction`,{method:"POST"});await j(`/system/documents/${d.id}/index`,{method:"POST"})}
+ else if(k==="ocr")await j(`/system/documents/${d.id}/ocr`,{method:"POST"});
+ else await j(`/system/jobs/${k}/rebuild`,{method:"POST"});
+ status("任务已提交；请刷新任务面板查看状态");
+ });
+});
+
+$("batchImport").onclick=()=>$("directoryInput").click();
+$("directoryInput").onchange=e=>{const files=Array.from(e.target.files);e.target.value="";if(!files.length)return;run(async()=>{
+ if(files.length>100||files.reduce((n,f)=>n+f.size,0)>128*1024*1024||files.some(f=>f.size>32*1024*1024))throw Error("目录导入限制：100个文件、单文件32 MiB、合计128 MiB");
+ if(pendingBatch)throw Error("存在待提交批次，请先重试提交或刷新页面");
+ const library=lib.id,target=group,entries=[];
+ for(const f of files){const bytes=await f.arrayBuffer(),sha256=await hash(bytes),part_size=1024*1024;
+ const x=await j("/uploads",{method:"POST",json:{library_id:library,group_id:target,name:f.name,size:f.size,sha256,part_size}});
+ for(let n=0;n<Math.ceil(f.size/part_size);n++){const part=bytes.slice(n*part_size,Math.min(f.size,(n+1)*part_size));await j(`/uploads/${x.id}/parts/${n}`,{method:"PUT",body:part,headers:{"X-Content-SHA256":await hash(part)}})}
+ entries.push({path:(f.webkitRelativePath||f.name).split("/"),session_id:x.id});status(`已暂存 ${entries.length}/${files.length}`);
+ }
+ const request_id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
+ pendingBatch={library,body:{group_id:target,request_id,files:entries}};await commitPendingBatch();
+})};
+async function commitPendingBatch(){if(!pendingBatch)return;if(lib.id!==pendingBatch.library)throw Error("请返回原知识库");const r=await j(`/system/libraries/${pendingBatch.library}/staged-import`,{method:"POST",json:pendingBatch.body});pendingBatch=null;await reloadLibs();status(`已导入 ${r.documents.length} 份文件及 ${r.created_groups} 个分组`)}
+$("retryBatch").onclick=()=>run(commitPendingBatch);
+$("originalExport").onclick=()=>run(async()=>{const res=await api(`/system/libraries/${lib.id}/stream-export`),url=URL.createObjectURL(await res.blob()),a=document.createElement("a");a.href=url;a.download="eva-originals.zip";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("原件导出请求完成")});
+
+$("metadataSearch").onclick=()=>run(async()=>{
+ const defs=await j(`/system/libraries/${lib.id}/fields`);
+ dialog("高级字段筛选",`<label for="metaText">正文或字段搜索（可空）</label><input id="metaText" maxlength="2048"><label for="metaField">自定义字段</label><select id="metaField"><option value="">不限制</option>${defs.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} · ${esc(f.kind)}</option>`).join("")}</select><label for="metaOp">条件</label><select id="metaOp">${["eq","ne","lt","le","gt","ge","contains","exists","missing"].map(x=>`<option>${x}</option>`).join("")}</select><label for="metaValue">JSON 值（文本和日期使用双引号）</label><input id="metaValue" value="null"><p>存在及缺失条件使用 null。支持单字段筛选；多条件可通过 API 使用。</p>`,async()=>{
+ const field_id=$("metaField").value,op=$("metaOp").value;
+ metadataQuery={query:$("metaText").value,conditions:field_id?[{field_id,op,value:JSON.parse($("metaValue").value)}]:[]};
+ await chooseGroup("metadata");
+ });
+});
+$("tagManager").onclick=()=>run(async()=>{
+ const r=await j(`/system/libraries/${lib.id}/tags`);
+ const listing=r.results.map(x=>`<div class="section">${esc(x.tag)} · ${x.count} 份文档</div>`).join("");
+ if(!writable()||!r.results.length){dialog("标签清单",listing||"<p>暂无标签</p>",async()=>{});return}
+ dialog("标签管理",listing+(r.truncated?"<p>仅显示部分标签</p>":"")+`<label for="oldTag">原标签</label><select id="oldTag">${r.results.map(x=>`<option value="${esc(x.tag)}">${esc(x.tag)}</option>`).join("")}</select><label for="newTag">新标签（留空删除）</label><input id="newTag" maxlength="128">`,async()=>{
+ const body={old:$("oldTag").value,new:$("newTag").value.trim()||null};
+ const plan=await j(`/system/libraries/${lib.id}/tags/preview`,{method:"POST",json:body});
+ dialog("确认标签变更",`<p>将修改 ${plan.changed} 份活动文档。</p>`+jsonBlock(plan.items.slice(0,20)),async()=>{
+ await j(`/system/libraries/${lib.id}/tags/apply`,{method:"POST",json:{...body,digest:plan.digest}});await reload();status("标签变更完成");
+ });
+ });
+});
+
+$("readerPreview").onclick=()=>run(async()=>{
+ const d=activeDocument(),r=await j(`/system/documents/${d.id}/preview?revision=${d.revision}`);
+ const content=r.blocks.map(b=>b.kind==="heading"?`<h${Math.max(1,Math.min(6,Number(b.level)||1))}>${esc(b.text)}</h${Math.max(1,Math.min(6,Number(b.level)||1))}>`:b.kind==="bullet"?`<p>• ${esc(b.text)}</p>`:`<pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(b.text)}</pre>`).join("");
+ dialog("格式预览",`<p class="muted">${esc(r.mime)} · Revision ${r.revision} · ${esc(r.state)}${r.truncated?" · 已截断":""}</p>`+content,async()=>{});
+});
+
+$("scheduledRules").onclick=()=>run(async()=>{
+ const list=await j(`/libraries/${lib.id}/rules`);
+ dialog("组合与定时规则",`<label>规则</label><select id="scheduleRule"><option value="">新建组合规则</option>${list.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</select>`,async()=>{
+ const key=$("scheduleRule").value;
+ if(!key){dialog("组合规则定义",'<label>名称</label><input id="compositeName" required><label>查询</label><input id="compositeQuery" required><label>动作数组 JSON（最多8项）</label><textarea id="compositeActions">[{"kind":"add_tag","value":"已整理"},{"kind":"set_rating","value":"4"}]</textarea>',async()=>{await j(`/libraries/${lib.id}/rules`,{method:"POST",json:{name:$("compositeName").value,query:$("compositeQuery").value,action:JSON.parse($("compositeActions").value)}});status("组合规则已保存")});return}
+ const jobs=await j(`/system/rules/${key}/scheduled`);
+ dialog("规则计划与历史",jsonBlock(jobs)+`<label>操作</label><select id="scheduleAction"><option value="">新建一次性计划</option>${jobs.results.filter(x=>["PENDING","RETRY_WAIT"].includes(x.state)).map(x=>`<option value="${esc(x.id)}">取消 ${esc(x.id)}</option>`).join("")}</select>`,async()=>{
+ const job=$("scheduleAction").value;
+ if(job){await j(`/system/rules/${key}/scheduled/${job}/cancel`,{method:"POST"});status("计划已取消");return}
+ const plan=await j(`/rules/${key}/preview`,{method:"POST"});
+ approvalDialog(key,plan,"确认一次性延迟执行",true);
+ });
+ });
+});
+
+function documentOptions(items){return items.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} · ${esc(x.id.slice(0,8))}</option>`).join("")}
+async function openLinked(k){group="linked";rows=[{id:k,name:"关联文档"}];selected=k;await loadDoc();rows=[detail.document];render()}
+$("knowledgeLinks").onclick=()=>run(async()=>{
+ const d=activeDocument(),r=await j(`/system/documents/${d.id}/links`);
+ dialog("文档链接",`<label>稳定文档 URI（复制到正文建立链接）</label><input readonly value="${esc(r.uri)}"><p>未解析链接 ${r.unresolved_count}；正文不可用 ${r.body_unavailable}。</p><p>${r.source_ready?"当前正文已就绪":"当前正文尚未就绪，出站链接可能缺失"}</p><label>出站链接</label><select id="linkOut"><option value="">不跳转</option>${documentOptions(r.outgoing)}</select><label>反向链接</label><select id="linkIn"><option value="">不跳转</option>${documentOptions(r.incoming)}</select>`,async()=>{
+ const k=$("linkOut").value||$("linkIn").value;if(k)await openLinked(k);
+ });
+});
+$("duplicates").onclick=()=>run(async()=>{
+ const r=await j(`/system/libraries/${lib.id}/duplicates`);
+ const items=r.groups.flatMap(g=>g.documents);
+ dialog("精确重复文档",`<p>检查 ${r.examined} 份活动文档，发现 ${r.groups.length} 组相同当前内容摘要。</p>`+r.groups.map(g=>`<div class="section"><strong>${g.count} 份独立文档</strong><small>${esc(g.sha256)}</small>${g.documents.map(d=>`<p>${esc(d.name)} · Revision ${d.revision} · ${d.size_bytes} bytes</p>`).join("")}</div>`).join("")+`<label>打开文档</label><select id="dupChoice"><option value="">不跳转</option>${documentOptions(items)}</select><p>不会自动合并或删除原件。</p>`,async()=>{const k=$("dupChoice").value;if(k)await openLinked(k)});
+});
+
+async function structuredEditor(key){
+ const defs=await j(`/system/libraries/${lib.id}/fields`),old=key?await j(`/system/structured-groups/${key}`):null;
+ if(!defs.length)throw Error("请先建立自定义字段");
+ const example=[{field_id:defs[0].id,op:"exists",value:null}];
+ dialog(key?"编辑字段智能分组":"新建字段智能分组",`<label>名称</label><input id="structuredName" maxlength="255" required value="${esc(old?.name||"")}"><label>正文查询（可空）</label><input id="structuredQuery" maxlength="2048" value="${esc(old?.query||"")}"><label>条件组合</label><select id="structuredMatch"><option value="all" ${old?.match!=="any"?"selected":""}>全部满足</option><option value="any" ${old?.match==="any"?"selected":""}>任一满足</option></select><label>可用字段</label>${defs.map(f=>`<p>${esc(f.name)} · ${esc(f.kind)}<br><small>${esc(f.id)}</small></p>`).join("")}<label>条件数组 JSON</label><textarea id="structuredConditions" required>${esc(JSON.stringify(old?.conditions||example,null,2))}</textarea><p>支持 eq/ne/lt/le/gt/ge/contains/exists/missing。存在及缺失条件使用 null。</p>`,async()=>{
+ const body={name:$("structuredName").value,query:$("structuredQuery").value,match:$("structuredMatch").value,conditions:JSON.parse($("structuredConditions").value)};
+ const r=await j(key?`/system/structured-groups/${key}`:`/system/libraries/${lib.id}/structured-groups`,{method:key?"PUT":"POST",json:key?{...body,expected_revision:old.revision}:body});
+ smartGroups=await j(`/libraries/${lib.id}/smart-groups`);await chooseGroup("smart:"+r.id);
+ });
+}
+$("newStructured").onclick=()=>run(()=>structuredEditor(null));
+
+$("globalSearch").onclick=()=>dialog("跨知识库检索",`<label>查询表达式</label><input id="globalQuery" required maxlength="2048"><label>选择知识库（最多5个）</label><select id="globalLibraries" multiple size="5">${libs.map(l=>`<option value="${esc(l.id)}" ${l.id===lib?.id?"selected":""}>${esc(l.name)}</option>`).join("")}</select>`,async()=>{
+ const library_ids=Array.from($("globalLibraries").selectedOptions,x=>x.value);
+ if(!library_ids.length||library_ids.length>5)throw Error("请选择1至5个知识库");
+ const r=await j("/system/search-libraries",{method:"POST",json:{library_ids,query:$("globalQuery").value,limit:100}});
+ dialog("跨库搜索结果",`<p>命中 ${r.total}；显示 ${r.results.length}；正文不可用 ${r.body_unavailable}。</p><select id="globalResult"><option value="">不打开</option>${r.results.map(d=>`<option value="${esc(d.id)}">${esc(libs.find(l=>l.id===d.library_id)?.name)} / ${esc(d.name)}</option>`).join("")}</select>`,async()=>{
+ const hit=r.results.find(d=>d.id===$("globalResult").value);if(!hit)return;
+ await chooseLib(libs.find(l=>l.id===hit.library_id));await openLinked(hit.id);
+ });
+});
+
+$("tagTree").onclick=()=>run(async()=>{
+ const r=await j(`/system/libraries/${lib.id}/tag-tree`);
+ dialog("层级标签",`<p>直接文档数 / 子树去重文档数；只读层级视图。</p>${r.nodes.map(n=>`<p style="padding-left:${(n.path.split("/").length-1)*14}px">${esc(n.name)} · ${n.direct_count} / ${n.subtree_count}</p>`).join("")||"<p>暂无标签</p>"}${r.flat_tags.map(n=>`<p>${esc(n.tag)} · ${n.count}</p>`).join("")}`,async()=>{});
+});
+
+$("periodicRules").onclick=()=>run(async()=>{
+ const rules=await j(`/libraries/${lib.id}/rules`);
+ if(!rules.length)throw Error("请先建立智能规则");
+ dialog("周期规则预演",`<label>选择规则</label><select id="periodicRule">${rules.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</select>`,async()=>{
+ const rule=rules.find(r=>r.id===$("periodicRule").value);
+ const base=`/system/rules/${rule.id}/periodic-review`,history=await j(base);
+ dialog("周期任务与审批",`<p>仅自动生成预演；不会自动修改文档。取消待执行任务会停止该任务链，不撤销已生成凭证。</p>${jsonBlock(history)}<label>操作</label><select id="periodicAction"><option value="new">新建周期任务</option>${history.results.filter(x=>["PENDING","RETRY_WAIT","SUCCEEDED"].includes(x.state)).map(x=>`<option value="${esc(x.id)}">${x.state==="SUCCEEDED"?"查看待审批":"取消任务"} · 第${x.ordinal}次 · ${esc(x.id.slice(0,8))}</option>`).join("")}</select>`,async()=>{
+ const key=$("periodicAction").value;
+ if(key==="new"){
+ const request_id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("");
+ dialog("新建有限周期预演",`<label>间隔分钟（1–1440）</label><input id="reviewMinutes" type="number" min="1" max="1440" step="1" value="60" required><label>次数（2–30）</label><input id="reviewOccurrences" type="number" min="2" max="30" step="1" value="3" required><p>需要运行工作进程；不会自动批准。</p>`,async()=>{
+ await j(base,{method:"POST",json:{request_id,expected_revision:rule.revision,interval_ms:Number($("reviewMinutes").value)*60000,occurrences:Number($("reviewOccurrences").value)}});status("周期预演任务已提交");
+ });return;
+ }
+ const job=history.results.find(x=>x.id===key);if(!job)throw Error("任务不存在");
+ if(job.state!=="SUCCEEDED"){await j(`${base}/${key}/cancel`,{method:"POST"});status("待执行任务已取消");return}
+ const plan=await j(`${base}/${key}/preview`);
+ approvalDialog(rule.id,plan,"审批周期预演");
+ });
+ });
+});
+
+function approvalDialog(key,plan,title,allowSchedule=false){
+ const expiry=Number.isFinite(plan.expires_at)?new Date(plan.expires_at).toLocaleString():"未知";
+ dialog(title,`<p>匹配 ${esc(plan.matched)} 个文档，变更 ${esc(plan.changes.length)} 个，正文不可用 ${esc(plan.body_unavailable)} 个。</p><p>审批截止：${esc(expiry)}</p>${jsonBlock(plan.changes)}<p>${plan.scope?"仅限触发文档："+esc(plan.scope.name):"审批针对完整知识库规则计划。"} 执行前服务端再次验证。</p><label>操作</label><select id="approvalChoice"><option value="">不执行</option><option value="execute">批准并执行</option><option value="revoke">撤销凭证</option>${allowSchedule?'<option value="schedule">提交延迟执行</option>':""}</select>${allowSchedule?'<label>延迟分钟（0–1440）</label><input id="delayMinutes" type="number" min="0" max="1440" step="1" value="5" required>':""}`,async()=>{
+ const choice=$("approvalChoice").value;if(!choice)return;
+ if(choice==="schedule"&&allowSchedule){
+ const minutes=Number($("delayMinutes").value);
+ if(!Number.isInteger(minutes)||minutes<0||minutes>1440)throw Error("非法延迟分钟");
+ await j(`/system/rules/${key}/schedule`,{method:"POST",json:{run_id:plan.run_id,preview_digest:plan.preview_digest,delay_ms:minutes*60000}});status("一次性计划已提交");return;
+ }
+ if(!["execute","revoke"].includes(choice))throw Error("非法审批操作");
+ const result=await j(`/rules/${key}/${choice}`,{method:"POST",json:{run_id:plan.run_id,preview_digest:plan.preview_digest}});
+ if(choice==="execute"){await reload();status("已批准并修改 "+result.changed+" 个文档")}else status("审批凭证已撤销");
+ });
+}
+$("eventRules").onclick=()=>run(async()=>{
+ const rules=await j(`/libraries/${lib.id}/rules`);if(!rules.length)throw Error("请先建立智能规则");
+ dialog("文档事件预演",`<label>规则</label><select id="eventRule">${rules.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</select><p>需启用本地自动化；每项订阅仅捕获一次本人在本库产生的版本事件。</p>`,async()=>{
+ const rule=rules.find(r=>r.id===$("eventRule").value);if(!rule)throw Error("规则不存在");
+ const base=`/system/rules/${rule.id}/event-subscriptions`,history=await j(base);
+ dialog("事件订阅与审批",jsonBlock(history)+`<label>操作</label><select id="eventChoice"><option value="">不操作</option><option value="new">新建单次订阅</option>${history.results.filter(x=>x.state==="WAITING"||(x.state==="SUCCEEDED"&&(!x.outcome||x.outcome==="PREVIEW_READY"))).map(x=>`<option value="${esc(x.id)}">${x.state==="WAITING"?"取消等待订阅":"查看预演"} · ${esc(x.id.slice(0,8))}</option>`).join("")}</select>`,async()=>{
+ const choice=$("eventChoice").value;if(!choice)return;
+ if(choice==="new"){
+ const request_id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("");
+ dialog("新建单次事件订阅",`<label>有效分钟（1–1440）</label><input id="eventMinutes" type="number" min="1" max="1440" step="1" value="60" required><p>仅生成预演，不自动修改文档。</p>`,async()=>{
+ await j(base,{method:"POST",json:{request_id,expected_revision:rule.revision,duration_minutes:Number($("eventMinutes").value)}});status("事件订阅已建立");
+ });return;
+ }
+ const sub=history.results.find(x=>x.id===choice);if(!sub)throw Error("订阅不存在");
+ if(sub.state==="WAITING"){await j(`${base}/${sub.id}/cancel`,{method:"POST"});status("等待订阅已取消");return}
+ if(sub.state!=="SUCCEEDED"||!sub.job_id)throw Error("预演不可用");
+ const plan=await j(`${base}/${sub.job_id}/preview`);approvalDialog(rule.id,plan,"审批事件预演");
+ });
+ });
+});
+</script></body></html>

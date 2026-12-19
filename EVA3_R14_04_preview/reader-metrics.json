@@ -1,0 +1,65 @@
+{
+  "evidence": "STATIC_RENDERER",
+  "before": {
+    "readbar": [
+      271.0,
+      527.0,
+      828.0,
+      40.0
+    ],
+    "search": [
+      271.0,
+      567.0,
+      828.0,
+      31.0
+    ],
+    "reader-body": [
+      271.0,
+      598.0,
+      828.0,
+      310.0
+    ],
+    "reader-pages": [
+      271.0,
+      598.0,
+      112.0,
+      310.0
+    ],
+    "reader-scroll": [
+      383.0,
+      598.0,
+      716.0,
+      310.0
+    ]
+  },
+  "after": {
+    "readbar": [
+      271.0,
+      527.0,
+      828.0,
+      40.0
+    ],
+    "reader-body": [
+      271.0,
+      567.0,
+      828.0,
+      341.0
+    ],
+    "reader-pages": [
+      271.0,
+      567.0,
+      112.0,
+      341.0
+    ],
+    "reader-scroll": [
+      383.0,
+      567.0,
+      716.0,
+      341.0
+    ]
+  },
+  "body_gain_px": 31,
+  "historical_reference_equivalent_gap_before_px": -39.23,
+  "historical_reference_equivalent_gap_after_px": -8.23,
+  "comparison": "APPROXIMATE_ONLY"
+}

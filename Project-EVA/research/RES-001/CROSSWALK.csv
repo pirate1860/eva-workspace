@@ -1,0 +1,23 @@
+﻿official_id,prior_candidate_id,scope,status
+OFF-ED-001,FEAT-DOC-001,导入,候选映射；保留原ID，待规格审查
+OFF-ED-002,FEAT-DOC-002,外部索引,候选映射；保留原ID，待规格审查
+OFF-ED-004,CAND-KB-004,加密知识库,候选映射；保留原ID，待规格审查
+OFF-ED-012,FEAT-INT-001,相关文档推荐,候选映射；保留原ID，待规格审查
+OFF-ED-013,FEAT-INT-002,智能归档建议,候选映射；保留原ID，待规格审查
+OFF-ED-014,FEAT-AUTO-001,动态查询群组,候选映射；保留原ID，待规格审查
+OFF-ED-015,FEAT-AUTO-002,智能规则,候选映射；保留原ID，待规格审查
+OFF-ED-018,CAND-AUTO-003,批处理,候选映射；保留原ID，待规格审查
+OFF-ED-019,CAND-AUTO-004,脚本,候选映射；保留原ID，待规格审查
+OFF-EP-015,CAND-INT-003,词项统计,候选映射；保留原ID，待规格审查
+OFF-EP-018,CAND-META-007,自定义元数据,候选映射；保留原ID，待规格审查
+OFF-EP-019,CAND-REPORT-001,费用报告,候选映射；保留原ID，待规格审查
+OFF-EP-020,CAND-REPORT-002,审计报告,候选映射；保留原ID，待规格审查
+OFF-EP-021,CAND-REPORT-003,表单视图,候选映射；保留原ID，待规格审查
+OFF-UP-001,CAND-V45-007,文档类型适配编辑栏,候选映射；保留原ID，待规格审查
+OFF-UP-005,CAND-V45-006,PDF 自由线条批注,候选映射；保留原ID，待规格审查
+OFF-UP-009,CAND-V45-005,PDF 批注撤销,候选映射；保留原ID，待规格审查
+OFF-UP-010,CAND-V45-001,全局快捷搜索,候选映射；保留原ID，待规格审查
+OFF-UPP-001,CAND-V45-008,扫描页缩略图排序,候选映射；保留原ID，待规格审查
+OFF-UPP-004,CAND-V45-002,图谱拖动节点,候选映射；保留原ID，待规格审查
+OFF-UPP-005,CAND-V45-003,图谱缩放,候选映射；保留原ID，待规格审查
+OFF-UPS-001,CAND-V45-010,WebDAV 共享库访问,候选映射；保留原ID，待规格审查

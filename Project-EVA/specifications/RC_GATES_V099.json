@@ -1,0 +1,237 @@
+{
+  "release": "BLOCKED",
+  "candidate": "0.9.9",
+  "formal_cases_passed": 0,
+  "gates": {
+    "postgres_live": {
+      "status": "OPEN",
+      "reason": "无真实隔离PG服务及驱动；本地候选测试不替代实际迁移和并发。",
+      "cases": [
+        {
+          "id": "PG-01-empty-migration",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PG-02-schema-constraints",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PG-03-role-isolation",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PG-04-concurrent-writes",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "s3_live": {
+      "status": "OPEN",
+      "reason": "无实际S3端点及凭证；本地模拟不替代条件写入和故障测试。",
+      "cases": [
+        {
+          "id": "S3-01-conditional-write",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "S3-02-digest-readback",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "S3-03-network-failure",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "restore_fault": {
+      "status": "OPEN",
+      "reason": "V097本地对象损坏、备份拒绝、恢复及旧会话失效已验证；正式PG/S3故障未完成。",
+      "cases": [
+        {
+          "id": "REC-01-backup",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "REC-02-restore",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "REC-03-corruption-rejection",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "REC-04-session-revocation",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "react_build": {
+      "status": "OPEN",
+      "reason": "离线依赖ENOTCACHED；合成dist托管不是React完整构建。",
+      "cases": [
+        {
+          "id": "UI-01-clean-install",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "UI-02-typecheck-build",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "UI-03-system-api-compatibility",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "browser_workflow": {
+      "status": "OPEN",
+      "reason": "无可用真实浏览器执行证据；Node模拟不替代浏览器。",
+      "cases": [
+        {
+          "id": "UI-04-login-navigation",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "UI-05-edit-conflict",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "UI-06-transfer",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "UI-07-pdf-annotation",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "UI-08-saved-query",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "windows_x86_64": {
+      "status": "OPEN",
+      "reason": "当前为Linux x86-64；未观察目标Windows系统。",
+      "cases": [
+        {
+          "id": "WIN-01-install-start",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "WIN-02-paths-unicode",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "WIN-03-backup-restart",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "kylin_arm64": {
+      "status": "OPEN",
+      "reason": "未观察麒麟ARM64设备及浏览器。",
+      "cases": [
+        {
+          "id": "KYL-01-browser-architecture",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KYL-02-core-workflow",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KYL-03-file-exchange",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "large_transfer": {
+      "status": "OPEN",
+      "reason": "V097本地128MiB异质传输、应用重开续传和超限拒绝已验证；真实网络及1GiB目标未完成。",
+      "cases": [
+        {
+          "id": "PERF-01-distinct-content",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PERF-02-overlimit",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PERF-03-network-resume",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PERF-04-1GiB",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "parser_isolation": {
+      "status": "OPEN",
+      "reason": "V098独立资源限制候选通过11项专项中的解析与路径检查；未接入运行链、无OS网络与文件系统隔离。",
+      "cases": [
+        {
+          "id": "SAFE-01-resource-limit",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "SAFE-02-malformed-document",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "SAFE-03-no-network",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "original_parity": {
+      "status": "OPEN",
+      "reason": "V099重新核查4项官方公开资料；17项历史对照更新，实机观察仍0。",
+      "cases": [
+        {
+          "id": "REF-01-version-frozen",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "REF-02-object-identity",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "REF-03-search",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "REF-04-rules",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "REF-05-reader",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "REF-06-intelligence",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "scope_review": {
+      "status": "OPEN",
+      "reason": "28子系统已复核；P0/P1缺口尚未获正式验收及范围签署。",
+      "cases": [
+        {
+          "id": "SCOPE-01-p0",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "SCOPE-02-p1",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "SCOPE-03-deferred",
+          "status": "NOT_RUN"
+        }
+      ]
+    }
+  }
+}

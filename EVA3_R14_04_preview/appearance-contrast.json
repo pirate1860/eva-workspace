@@ -1,0 +1,35 @@
+{
+  "scope": "Selected source palette pairs only; not computed browser styles or accessibility certification",
+  "pairs": [
+    {
+      "pair": "dark inspector rating",
+      "foreground": "#efc46e",
+      "background": "#2e2f33",
+      "ratio": 8.14
+    },
+    {
+      "pair": "dark inspector label",
+      "foreground": "#b8c0cb",
+      "background": "#2e2f33",
+      "ratio": 7.28
+    },
+    {
+      "pair": "dark list header",
+      "foreground": "#c5ccd5",
+      "background": "#303135",
+      "ratio": 8.03
+    },
+    {
+      "pair": "dark reader ink",
+      "foreground": "#c5cdd8",
+      "background": "#373c44",
+      "ratio": 6.92
+    },
+    {
+      "pair": "dark selected text",
+      "foreground": "#ffffff",
+      "background": "#195e9c",
+      "ratio": 6.73
+    }
+  ]
+}

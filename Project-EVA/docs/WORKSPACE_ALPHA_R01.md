@@ -1,0 +1,4 @@
+# Workspace Alpha R01
+2026-12-15. Base: V0.9.10.7 Unified.
+React store and main.tsx extended with group creation and tag editing. Group creation refreshes tree and opens created group. Tag changes use selected document ID and revision as client-side guard; server tag endpoint has no revision CAS, so concurrent metadata edits remain last-write-wins. Reader role, busy state and unsaved draft UI guards. Uses browser prompt for initial interaction, not final polished UX.
+Actual tests: npm run test:state, 17/17 (4 new), TypeScript state compilation succeeded. Mock transport. Actual SQLite/FastAPI contract: test_workspace_alpha_r01, 1/1, 2.064s, verifies nested group, empty group, Chinese tags and reader denial. Total 18/18. Full React/TSX build and browser not executed. File import not implemented in R01. ERT unchanged. 478 test assets (451 Python+27 Node); remaining 460 not rerun. No backend runtime code changes. Release BLOCKED.

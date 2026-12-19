@@ -1,0 +1,25 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_schema_frozen (test_infrastructure.Baseline.test_schema_frozen) ... ok
+test_conditional_create (test_infrastructure.S3.test_conditional_create) ... ok
+test_corruption (test_infrastructure.S3.test_corruption) ... ok
+test_existing (test_infrastructure.S3.test_existing) ... ok
+test_invalid_digest (test_infrastructure.S3.test_invalid_digest) ... ok
+test_other_error (test_infrastructure.S3.test_other_error) ... ok
+test_bad_part (test_infrastructure.TransferTests.test_bad_part) ... ok
+test_commit_failure_retry (test_infrastructure.TransferTests.test_commit_failure_retry) ... ok
+test_commit_replay (test_infrastructure.TransferTests.test_commit_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.339s
+
+OK

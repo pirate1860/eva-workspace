@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "documentSha256": "ab720e29b45dad94b231cde09ed1f2cb8d161667e97e88d2f9462a514b6f8d9b",
+  "excerpts": [
+    {
+      "schema": 1,
+      "id": "2:1:0",
+      "documentSha256": "ab720e29b45dad94b231cde09ed1f2cb8d161667e97e88d2f9462a514b6f8d9b",
+      "page": 2,
+      "line": 1,
+      "wordIndexes": [
+        0
+      ],
+      "quote": "EVA-READER-BETA:",
+      "rects": [
+        [
+          0.13103174395187706,
+          0.16489093940798427,
+          0.16335290746000675,
+          0.010987186208931382
+        ]
+      ],
+      "coordinateSystem": "normalized top-left"
+    }
+  ],
+  "reading": {
+    "page": 2,
+    "zoom": 100,
+    "mode": "width",
+    "thumbs": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "cases": {
+    "postgres_live": [
+      "PG-01-empty-migration",
+      "PG-02-schema-constraints",
+      "PG-03-role-isolation",
+      "PG-04-concurrent-writes"
+    ],
+    "s3_live": [
+      "S3-01-conditional-write",
+      "S3-02-digest-readback",
+      "S3-03-network-failure"
+    ],
+    "restore_fault": [
+      "REC-01-backup",
+      "REC-02-restore",
+      "REC-03-corruption-rejection",
+      "REC-04-session-revocation"
+    ],
+    "react_build": [
+      "UI-01-clean-install",
+      "UI-02-typecheck-build",
+      "UI-03-system-api-compatibility"
+    ],
+    "browser_workflow": [
+      "UI-04-login-navigation",
+      "UI-05-edit-conflict",
+      "UI-06-transfer",
+      "UI-07-pdf-annotation",
+      "UI-08-saved-query"
+    ],
+    "windows_x86_64": [
+      "WIN-01-install-start",
+      "WIN-02-paths-unicode",
+      "WIN-03-backup-restart"
+    ],
+    "kylin_arm64": [
+      "KYL-01-browser-architecture",
+      "KYL-02-core-workflow",
+      "KYL-03-file-exchange"
+    ],
+    "large_transfer": [
+      "PERF-01-distinct-content",
+      "PERF-02-overlimit",
+      "PERF-03-network-resume",
+      "PERF-04-1GiB"
+    ],
+    "parser_isolation": [
+      "SAFE-01-resource-limit",
+      "SAFE-02-malformed-document",
+      "SAFE-03-no-network"
+    ],
+    "original_parity": [
+      "REF-01-version-frozen",
+      "REF-02-object-identity",
+      "REF-03-search",
+      "REF-04-rules",
+      "REF-05-reader",
+      "REF-06-intelligence"
+    ],
+    "scope_review": [
+      "SCOPE-01-p0",
+      "SCOPE-02-p1",
+      "SCOPE-03-deferred"
+    ]
+  }
+}

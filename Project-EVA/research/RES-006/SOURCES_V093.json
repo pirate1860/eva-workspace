@@ -1,0 +1,58 @@
+{
+  "S1": {
+    "url": "https://www.devontechnologies.com/blog/20261209-devonthink-45-messier",
+    "version": "4.5",
+    "type": "official release announcement",
+    "access_checked": "2026-12-15",
+    "evidence_scope": "public documentation; not original application observation"
+  },
+  "S2": {
+    "url": "https://www.devontechnologies.com/apps/devonthink/releases",
+    "version": "4.5",
+    "type": "official release overview",
+    "access_checked": "2026-12-15",
+    "evidence_scope": "public documentation; not original application observation"
+  },
+  "S3": {
+    "url": "https://www.devontechnologies.com/blog/20230524-duplicates-replicants",
+    "version": "older generation",
+    "type": "official tutorial",
+    "access_checked": "2026-12-15",
+    "evidence_scope": "public documentation; not original application observation"
+  },
+  "S4": {
+    "url": "https://download.devontechnologies.com/download/devonthink/3.8.2/DEVONthink.help/Contents/Resources/pgs/appendix-smartrules.html",
+    "version": "3.8.2",
+    "type": "official historical help",
+    "access_checked": "2026-12-15",
+    "evidence_scope": "public documentation; not original application observation"
+  },
+  "S5": {
+    "url": "https://download.devontechnologies.com/download/devonthink/3.8.2/DEVONthink.help/Contents/Resources/pgs/inspectors-seealso.html",
+    "version": "3.8.2",
+    "type": "official historical help",
+    "access_checked": "2026-12-15",
+    "evidence_scope": "public documentation; not original application observation"
+  },
+  "S6": {
+    "url": "https://devontechnologies.com/apps/devonthink/new",
+    "version": "4",
+    "type": "official feature overview",
+    "access_checked": "2026-12-15",
+    "evidence_scope": "public documentation; not original application observation"
+  },
+  "S7": {
+    "url": "https://download.devontechnologies.com/download/devonthink/3.8.2/DEVONthink.help/Contents/Resources/pgs/windows-navigate.html",
+    "version": "3.8.2",
+    "type": "official historical help",
+    "access_checked": "2026-12-15",
+    "evidence_scope": "public documentation; not original application observation"
+  },
+  "S8": {
+    "url": "https://www.devontechnologies.com/products/devonthink/devonthink-pro.html",
+    "version": "4.5",
+    "type": "official product page",
+    "access_checked": "2026-12-15",
+    "evidence_scope": "public documentation; not original application observation"
+  }
+}

@@ -1,0 +1,13 @@
+
+> build
+> npm run check && vite build
+
+
+> check
+> tsc --noEmit
+
+Workspace.tsx(1,61): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+main.tsx(1,19): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+main.tsx(2,26): error TS2307: Cannot find module 'react-dom/client' or its corresponding type declarations.
+main.tsx(8,25): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+split-controls.ts(2,24): error TS2307: Cannot find module 'react' or its corresponding type declarations.

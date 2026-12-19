@@ -1,0 +1,15 @@
+/* Static preview only, historical renderer uses absolute geometry. */
+.workspace.focus-reader .central{left:0;width:1440px}
+.workspace.focus-reader .reader{top:0;height:800px}
+.workspace.focus-reader .reader-scroll{height:762px}
+.workspace.focus-reader .reader-body{height:762px}
+.statusbar #windowFocus,.statusbar #saveWorkspace,.statusbar #loadWorkspace{position:static;width:auto;max-width:none}
+
+.workspace.focus-reader .reader-pages{height:762px}
+.statusbar{display:flex;gap:8px}
+.statusbar #windowFocus,.statusbar #saveWorkspace,.statusbar #loadWorkspace{flex:none;border:1px solid #c6cbd2;border-radius:3px}
+
+.statusbar #windowFocus,.statusbar #saveWorkspace,.statusbar #loadWorkspace{position:absolute;top:1px;height:17px;line-height:13px;width:82px;display:block}
+.statusbar #windowFocus{left:240px}
+.statusbar #saveWorkspace{left:328px}
+.statusbar #loadWorkspace{left:416px}

@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: login and authenticated navigation
+ok 1 - login and authenticated navigation
+  ---
+  duration_ms: 26.083946
+  type: 'test'
+  ...
+# Subtest: search count and smart group
+ok 2 - search count and smart group
+  ---
+  duration_ms: 3.818293
+  type: 'test'
+  ...
+# Subtest: refresh retains selection
+ok 3 - refresh retains selection
+  ---
+  duration_ms: 2.013186
+  type: 'test'
+  ...
+# Subtest: empty view clears private content
+ok 4 - empty view clears private content
+  ---
+  duration_ms: 1.276023
+  type: 'test'
+  ...
+# Subtest: save binds revision
+ok 5 - save binds revision
+  ---
+  duration_ms: 3.451469
+  type: 'test'
+  ...
+# Subtest: stale draft not submitted
+ok 6 - stale draft not submitted
+  ---
+  duration_ms: 0.977149
+  type: 'test'
+  ...
+# Subtest: late view response ignored
+ok 7 - late view response ignored
+  ---
+  duration_ms: 1.828662
+  type: 'test'
+  ...
+# Subtest: logout discards late private response
+ok 8 - logout discards late private response
+  ---
+  duration_ms: 1.587785
+  type: 'test'
+  ...
+# Subtest: 401 clears session
+ok 9 - 401 clears session
+  ---
+  duration_ms: 1.63846
+  type: 'test'
+  ...
+# Subtest: 403/404 error does not retain prior document
+ok 10 - 403/404 error does not retain prior document
+  ---
+  duration_ms: 1.577569
+  type: 'test'
+  ...
+# Subtest: API rejects external URL and redirects
+ok 11 - API rejects external URL and redirects
+  ---
+  duration_ms: 6.051255
+  type: 'test'
+  ...
+# Subtest: navigation cannot replace in-flight save
+ok 12 - navigation cannot replace in-flight save
+  ---
+  duration_ms: 2.16402
+  type: 'test'
+  ...
+# Subtest: server revision conflict is surfaced
+ok 13 - server revision conflict is surfaced
+  ---
+  duration_ms: 1.756155
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.296278
+

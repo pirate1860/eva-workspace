@@ -1,0 +1,165 @@
+{
+  "scope": "WeasyPrint static box measurements; input outer box maximum, not browser computed geometry",
+  "metrics": {
+    "before": {
+      "inspector": {
+        "samples": 1,
+        "median_height": 875.0
+      },
+      "list-pane": {
+        "samples": 1,
+        "median_height": 427.0
+      },
+      "metaComment": {
+        "samples": 1,
+        "median_height": 36.0
+      },
+      "metaName": {
+        "samples": 2,
+        "median_height": 16.2
+      },
+      "metaTags": {
+        "samples": 2,
+        "median_height": 16.2
+      },
+      "reader-body": {
+        "samples": 1,
+        "median_height": 341.0
+      },
+      "section-heading": {
+        "samples": 5,
+        "median_height": 22.0
+      },
+      "table-cell": {
+        "samples": 28,
+        "median_height": 25.0
+      },
+      "tagbar": {
+        "samples": 1,
+        "median_height": 29.0
+      },
+      "toolbar": {
+        "samples": 1,
+        "median_height": 62.0
+      },
+      "tree-row": {
+        "samples": 13,
+        "median_height": 25.0
+      }
+    },
+    "after": {
+      "inspector": {
+        "samples": 1,
+        "median_height": 875.0
+      },
+      "list-pane": {
+        "samples": 1,
+        "median_height": 427.0
+      },
+      "metaComment": {
+        "samples": 1,
+        "median_height": 48.0
+      },
+      "metaName": {
+        "samples": 2,
+        "median_height": 22.0
+      },
+      "metaTags": {
+        "samples": 2,
+        "median_height": 22.0
+      },
+      "reader-body": {
+        "samples": 1,
+        "median_height": 341.0
+      },
+      "section-heading": {
+        "samples": 5,
+        "median_height": 22.0
+      },
+      "table-cell": {
+        "samples": 28,
+        "median_height": 25.0
+      },
+      "tagbar": {
+        "samples": 1,
+        "median_height": 29.0
+      },
+      "toolbar": {
+        "samples": 1,
+        "median_height": 62.0
+      },
+      "tree-row": {
+        "samples": 13,
+        "median_height": 25.0
+      }
+    },
+    "dark": {
+      "inspector": {
+        "samples": 1,
+        "median_height": 875.0
+      },
+      "list-pane": {
+        "samples": 1,
+        "median_height": 427.0
+      },
+      "metaComment": {
+        "samples": 1,
+        "median_height": 48.0
+      },
+      "metaName": {
+        "samples": 2,
+        "median_height": 22.0
+      },
+      "metaTags": {
+        "samples": 2,
+        "median_height": 22.0
+      },
+      "reader-body": {
+        "samples": 1,
+        "median_height": 341.0
+      },
+      "section-heading": {
+        "samples": 5,
+        "median_height": 22.0
+      },
+      "table-cell": {
+        "samples": 28,
+        "median_height": 25.0
+      },
+      "tagbar": {
+        "samples": 1,
+        "median_height": 29.0
+      },
+      "toolbar": {
+        "samples": 1,
+        "median_height": 62.0
+      },
+      "tree-row": {
+        "samples": 13,
+        "median_height": 25.0
+      }
+    }
+  },
+  "outer_input_heights": {
+    "before": {
+      "metaName": 18.0,
+      "metaTags": 18.0,
+      "metaComment": 36.0
+    },
+    "after": {
+      "metaName": 26.0,
+      "metaTags": 26.0,
+      "metaComment": 48.0
+    },
+    "dark": {
+      "metaName": 26.0,
+      "metaTags": 26.0,
+      "metaComment": 48.0
+    }
+  },
+  "checks": {
+    "theme_input_geometry_equal": true,
+    "input_height_increased": true,
+    "major_region_and_row_heights_preserved": true
+  }
+}

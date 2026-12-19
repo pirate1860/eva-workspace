@@ -1,0 +1,252 @@
+﻿evidence_id,requirement,source_task,source_ids,evidence_level,spec,test,implementation_status,original_parity
+FEAT-KB-002,打开知识库,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-KB-002,关闭知识库,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-KB-003,查看和修改知识库属性,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-KB-004,加密知识库,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-KB-005,验证数据库完整性,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-KB-006,修复数据库,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-KB-007,重建数据库索引,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-KB-008,备份与优化,RES-002,S2,资源线索,,,not assessed,not verified
+FEAT-DOC-001,导入文档,RES-002,S2,资源线索,SPEC-DOC-001,test_persistence.test_api_flow,partial lab,not verified
+FEAT-DOC-002,建立外部文件索引,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-DOC-003,将外部文件纳入托管存储,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-DOC-004,将托管文件转为外部引用,RES-002,S2,资源线索,,,not assessed,not verified
+FEAT-DOC-003,建立同对象多位置引用,RES-002,S2,资源线索,SPEC-DOC-001,test_integration.test_replicate_trash_restore,lab,not verified
+FEAT-DOC-004,创建独立文档副本,RES-002,S2,资源线索,SPEC-DOC-001,test_integration.test_create_copy,lab,not verified
+CAND-DOC-007,移除单个位置,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-DOC-008,删除所有位置,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-DOC-009,恢复已删除对象,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-DOC-010,清空回收站,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-DOC-011,移动文档至分组,RES-002,S2,资源线索,SPEC-ORG-001,test_organization.test_move_last,partial lab,not verified
+CAND-DOC-012,复制稳定文档链接,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-META-001,设置颜色标识,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-META-002,设置旗标,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-META-003,更改阅读状态,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-META-004,锁定或解锁文档,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-META-005,设置评分,RES-002,S2,资源线索,SPEC-ORG-001,test_organization.test_properties,partial lab,not verified
+CAND-META-006,维护标签,RES-002,S2,资源线索,SPEC-ORG-001,test_organization.test_tags,partial lab,not verified
+CAND-META-007,设置自定义字段,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-META-008,设置备注,RES-002,S2,资源线索,SPEC-ORG-001,test_organization.test_properties,partial lab,not verified
+CAND-META-009,设置提醒,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-001,编辑纯文本,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-002,编辑富文本,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-003,编辑 Markdown,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-004,编辑格式化笔记,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-005,管理书签,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-006,保存网页归档,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-007,管理表格文档,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-008,合并文档,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-009,拆分文档,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-EDIT-010,恢复已保存内容,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-UI-001,导航侧栏,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-UI-002,文档检查器,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-UI-003,内容预览,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-UI-004,切换布局,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-UI-005,阅读清单,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-UI-006,收藏入口,RES-002,S2,资源线索,SPEC-ORG-001,test_organization.test_personal_favorites_and_reader,partial lab,not verified
+CAND-UI-007,保存工作区,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-UI-008,全屏模式,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-UI-009,页面缩放,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-UI-010,外部应用打开文档,RES-002,S2,资源线索,,,not assessed,not verified
+FEAT-INT-001,推荐相关文档,RES-002,S2,资源线索,,,not assessed,not verified
+FEAT-INT-002,自动推荐归档位置,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-INT-003,词项统计,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-INT-004,文档间 Wiki 链接,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-INT-005,生成摘要,RES-002,S2,资源线索,,,not assessed,not verified
+CAND-INT-006,语音内容转文字,RES-002,S2,资源线索,,,not assessed,not verified
+FEAT-AUTO-001,建立动态查询群组,RES-002,S1;S2,资源线索,,,not assessed,not verified
+FEAT-AUTO-002,建立自动规则,RES-002,S1;S2,资源线索,,,not assessed,not verified
+CAND-AUTO-003,执行批处理,RES-002,S1;S2,资源线索,,,not assessed,not verified
+CAND-AUTO-004,运行用户脚本,RES-002,S1;S2,资源线索,,,not assessed,not verified
+CAND-AUTO-005,导入模板,RES-002,S1;S2,资源线索,,,not assessed,not verified
+CAND-CAP-001,接收邮件归档,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-CAP-002,网页捕获,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-CAP-003,配置捕获选项,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-CAP-004,扫描仪接入,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-CAP-005,ScanSnap 设备接入,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-CAP-006,通讯录数据导入,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-CAP-007,桌面小组件接入,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-CAP-008,系统级搜索集成,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-CAP-009,通过 MCP 提供外部访问,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-OUT-001,文件导出,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-OUT-002,网站导出,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-OUT-003,系统分享,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-OUT-004,邮件分享,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-OUT-005,配置文档印记,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-OUT-006,执行文档印记,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-OUT-007,数据导入,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-SYNC-001,配置同步端点,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-SYNC-002,执行同步,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-SYNC-003,提供浏览器访问,RES-002,S3,资源线索,,,not assessed,not verified
+CAND-OCR-001,扫描条码,RES-002,S4;S7,文档支持,,,not assessed,not verified
+CAND-OCR-002,扫描页旋转与纠偏,RES-002,S4;S7,文档支持,,,not assessed,not verified
+CAND-OCR-003,生成可搜索文字层,RES-002,S4;S7,文档支持,,,not assessed,not verified
+CAND-REPORT-001,费用报告,RES-002,S4,文档支持,,,not assessed,not verified
+CAND-REPORT-002,审计报告,RES-002,S4,文档支持,,,not assessed,not verified
+CAND-REPORT-003,表单视图,RES-002,S4,文档支持,,,not assessed,not verified
+CAND-REPORT-004,参考文献管理工具集成,RES-002,S4,文档支持,,,not assessed,not verified
+CAND-REPORT-005,细粒度访问控制,RES-002,S4,文档支持,,,not assessed,not verified
+CAND-REPORT-006,按内容相近程度分组,RES-002,S4,文档支持,,,not assessed,not verified
+CAND-V4-001,自动保存历史版本,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V4-002,修订防篡改归档,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V4-003,生成式文本改写,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V4-004,自然语言转搜索条件,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V4-005,文档区段链接,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V4-006,图谱查看,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V4-007,文档目录编辑,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V4-008,从邮件提取附件,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V4-009,AI 规则条件与动作,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V4-010,生成图像,RES-002,S5,文档支持,,,not assessed,not verified
+CAND-V45-001,跨数据库全局快速搜索,RES-002,S6,文档支持,,,not assessed,not verified
+CAND-V45-002,图谱节点拖动,RES-002,S6,文档支持,,,not assessed,not verified
+CAND-V45-003,图谱缩放,RES-002,S6,文档支持,,,not assessed,not verified
+CAND-V45-004,图谱中心切换及导航历史,RES-002,S6,文档支持,,,not assessed,not verified
+CAND-V45-005,PDF 批注撤销,RES-002,S6,文档支持,,,not assessed,not verified
+CAND-V45-006,PDF 自由绘制,RES-002,S6,文档支持,,,not assessed,not verified
+CAND-V45-007,文档类型自适应编辑栏,RES-002,S6,文档支持,,,not assessed,not verified
+CAND-V45-008,扫描页排序,RES-002,S6,文档支持,,,not assessed,not verified
+CAND-V45-009,连续互通相机扫描,RES-002,S6,文档支持,,,not assessed,not verified
+CAND-V45-010,WebDAV 访问知识库,RES-002,S6,文档支持,,,not assessed,not verified
+OFF-ED-001,导入,RES-001,O01,能力存在,SPEC-TRANSFER-001,test_foundation.test_backup_restore_resume,partial lab,not verified
+OFF-ED-002,外部索引,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-003,同步,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-004,加密知识库,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-005,防篡改知识库,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-006,版本管理,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-007,稳定对象链接,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-008,层级标签,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-009,订阅源,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-010,阅读列表,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-011,批注,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-012,相关文档推荐,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-013,智能归档建议,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-014,动态查询群组,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-015,智能规则,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-016,模板,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-017,提醒,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-018,批处理,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ED-019,脚本,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-001,文档对话助手,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-002,摘要,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-003,图像生成,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-004,文本转换,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-005,AI 辅助检索,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-006,AI 元数据建议,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-007,AI 批处理及规则,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-008,AI 脚本集成,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-009,扫描与OCR,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-010,条码识别,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-011,PDF及图片印记,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-012,邮件归档,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-013,图片和语音转录,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-014,下载管理,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-015,词项统计,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-016,关系图谱,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-017,相似项目分组,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-018,自定义元数据,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-019,费用报告,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-020,审计报告,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-021,表单视图,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-EP-022,Bookends 集成,RES-001,O01,能力存在,,,not assessed,not verified
+OFF-ES-001,Web 工作台,RES-001,O01;O16,能力存在,,,not assessed,not verified
+OFF-ES-002,细粒度访问控制,RES-001,O01;O16,能力存在,,,not assessed,not verified
+OFF-UP-001,文档类型适配编辑栏,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-002,Markdown YAML front matter,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-003,Markdown TOML front matter,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-004,离线 Mermaid 渲染,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-005,PDF 自由线条批注,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-006,PDF 批注批量选择,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-007,PDF 批注批量改色,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-008,PDF 批注复制,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-009,PDF 批注撤销,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-010,全局快捷搜索,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-011,快速搜索打开结果,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-012,快速搜索定位结果,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-013,快速搜索复制对象链接,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-014,新版欢迎页,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-015,可检索技巧库,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-016,新增功能面板,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UP-017,扩展安装窗口,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPP-001,扫描页缩略图排序,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPP-002,扫描图像校正,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPP-003,通过移动设备连续互通扫描,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPP-004,图谱拖动节点,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPP-005,图谱缩放,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPP-006,图谱切换中心,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPP-007,图谱历史回退,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPP-008,图谱图片导出,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPP-009,图谱 PDF 导出,RES-001,O03;O04,发布公告,,,not assessed,not verified
+OFF-UPS-001,WebDAV 共享库访问,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-UPS-002,Web 采集网页,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-UPS-003,Web 文件上传,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-UPS-004,Web 批注管理,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-API-001,标签脚本操作,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-API-002,front matter 脚本操作,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-API-003,自定义元数据脚本操作,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-API-004,标签 MCP 工具,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-API-005,front matter MCP 工具,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-API-006,自定义元数据 MCP 工具,RES-001,O04,发布公告,,,not assessed,not verified
+OFF-VER-001,按库启用自动版本,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-002,内部编辑自动版本,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-003,版本时间线查看,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-004,版本预览,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-005,删除所选版本,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-006,删除全部版本,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-007,配置版本数量,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-008,配置版本大小,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-009,配置保留期限,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-010,快速编辑间隔限制,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-VER-011,外部编辑不触发自动版本,RES-001,O06,行为文档,,,not assessed,not verified
+OFF-NAM-001,手动创建命名版本,RES-001,O07,行为文档,,,not assessed,not verified
+OFF-NAM-002,命名版本不参与常规自动清理,RES-001,O07,行为文档,,,not assessed,not verified
+OFF-NAM-003,手动删除命名版本,RES-001,O07,行为文档,,,not assessed,not verified
+OFF-RULE-001,每分钟规则触发,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-002,每小时规则触发,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-003,每日规则触发,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-004,每周规则触发,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-005,一次性提醒,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-006,按小时提醒,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-007,按日间隔提醒,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-008,按周及星期提醒,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-009,按月日期提醒,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-010,按月相对星期提醒,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-011,按年提醒,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-012,提醒播放声音,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-013,提醒发送邮件,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-014,提醒打开对象,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-015,提醒执行脚本,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-RULE-016,提醒总开关,RES-001,O08,行为文档,,,not assessed,not verified
+OFF-DATE-001,创建日期筛选,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-002,添加日期筛选,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-003,修改日期筛选,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-004,打开日期筛选,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-005,到期日期筛选,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-006,日期字段长短别名,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-007,绝对日期,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-008,当前周期,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-009,上一周期,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-010,今天和昨天,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-011,整数相对天数,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-012,整数相对周数,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-013,整数相对月数,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-014,整数相对年数,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-015,拒绝小数相对单位,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-DATE-016,自定义日期字段查询,RES-001,O09,行为文档,,,not assessed,not verified
+OFF-SRCH-001,选词发起搜索,RES-001,O11,行为文档,,,not assessed,not verified
+OFF-SRCH-002,选中短语发起搜索,RES-001,O11,行为文档,,,not assessed,not verified
+OFF-SRCH-003,搜索命中高亮,RES-001,O11,行为文档,,,not assessed,not verified
+OFF-SRCH-004,文档内检索定位,RES-001,O11,行为文档,,,not assessed,not verified
+OFF-SRCHP-001,从词项统计发起搜索,RES-001,O11,行为文档,,,not assessed,not verified
+OFF-CTL-001,显式选择参与同步的知识库,RES-001,O10,行为文档,,,not assessed,not verified
+OFF-CTL-002,显式启用AI,RES-001,O10,行为文档,,,not assessed,not verified
+OFF-HELP-001,帮助章节导航,RES-001,O15;O17,行为文档,,,not assessed,not verified
+OFF-HELP-002,帮助全文查询,RES-001,O15;O17,行为文档,,,not assessed,not verified
+OFF-HELP-003,帮助布尔及通配查询,RES-001,O15;O17,行为文档,,,not assessed,not verified
+OFF-HELP-004,帮助专用AI助手,RES-001,O15;O17,行为文档,,,not assessed,not verified
+OFF-HIST-001,同库外部索引复制可能生成实体副本,RES-001,O12;O13;O14,历史待验证,,,not assessed,not verified
+OFF-HIST-002,跨库外部索引复制可能共享外部来源,RES-001,O12;O13;O14,历史待验证,,,not assessed,not verified
+OFF-HIST-003,跨库多位置引用限制,RES-001,O12;O13;O14,历史待验证,,,not assessed,not verified
+OFF-HIST-004,移除外部引用与删除实际文件区分,RES-001,O12;O13;O14,历史待验证,,,not assessed,not verified
+OFF-HIST-005,删除外部索引复用位置不应破坏源文件,RES-001,O12;O13;O14,历史待验证,,,not assessed,not verified
+OFF-HIST-006,回收站作为库内位置,RES-001,O12;O13;O14,历史待验证,,,not assessed,not verified
+OFF-HIST-007,重复检测与物理哈希去重区分,RES-001,O12;O13;O14,历史待验证,,,not assessed,not verified

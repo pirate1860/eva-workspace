@@ -1,0 +1,30 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_approval_actor_isolation (test_periodic_review.Periodic.test_approval_actor_isolation) ... ok
+test_approval_detail_stale (test_periodic_review.Periodic.test_approval_detail_stale) ... ok
+test_approval_details_and_consumed (test_periodic_review.Periodic.test_approval_details_and_consumed) ... ok
+test_bounds (test_periodic_review.Periodic.test_bounds) ... ok
+test_cancel_stops_chain (test_periodic_review.Periodic.test_cancel_stops_chain) ... ok
+test_idempotent_submission (test_periodic_review.Periodic.test_idempotent_submission) ... ok
+test_integrity_receipt (test_periodic_review.Periodic.test_integrity_receipt) ... ok
+test_preview_only_then_approve (test_periodic_review.Periodic.test_preview_only_then_approve) ... ok
+test_reader_denied (test_periodic_review.Periodic.test_reader_denied) ... ok
+test_reopen_preserves_pending (test_periodic_review.Periodic.test_reopen_preserves_pending) ... ok
+test_restore_cancels_pending (test_periodic_review.Periodic.test_restore_cancels_pending) ... ok
+test_revoked_grant_stops_chain (test_periodic_review.Periodic.test_revoked_grant_stops_chain) ... ok
+test_rule_revision_change (test_periodic_review.Periodic.test_rule_revision_change) ... ok
+test_stale_approval (test_periodic_review.Periodic.test_stale_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 17.486s
+
+OK

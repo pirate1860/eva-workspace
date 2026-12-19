@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "precision_at_3": 0.708333,
+    "recall_at_3": 0.708333,
+    "mrr_at_3": 0.958333,
+    "classification_top1": 1.0,
+    "noise_abstention": 0.333333
+  },
+  "candidate": {
+    "precision_at_3": 0.75,
+    "recall_at_3": 0.75,
+    "mrr_at_3": 0.916667,
+    "classification_top1": 0.916667,
+    "noise_abstention": 1.0
+  }
+}

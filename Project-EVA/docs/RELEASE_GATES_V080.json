@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "status": "BLOCKED",
+  "gates": [
+    {
+      "id": "postgres_live",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "s3_live",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "restore_fault",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "react_build",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "browser_workflow",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "windows_x86_64",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "kylin_arm64",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "large_transfer",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "parser_isolation",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "original_parity",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    },
+    {
+      "id": "scope_review",
+      "status": "UNVERIFIED",
+      "evidence_required": true
+    }
+  ]
+}

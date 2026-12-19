@@ -1,0 +1,26 @@
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_create_chain (test_automation.Automation.test_create_chain) ... ok
+test_disabled_mode (test_automation.Automation.test_disabled_mode) ... ok
+test_duplicate_and_replicate (test_automation.Automation.test_duplicate_and_replicate) ... ok
+test_edit_noop_and_stale (test_automation.Automation.test_edit_noop_and_stale) ... ok
+test_lifespan_worker (test_automation.Automation.test_lifespan_worker) ... ok
+test_ocr_chain (test_automation.Automation.test_ocr_chain) ... ok
+test_rename_and_restore (test_automation.Automation.test_rename_and_restore) ... ok
+test_restart_persistence (test_automation.Automation.test_restart_persistence) ... ok
+test_revocation (test_automation.Automation.test_revocation) ... ok
+test_rollback (test_automation.Automation.test_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 14.034s
+
+OK

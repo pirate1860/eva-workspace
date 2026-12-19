@@ -1,0 +1,40 @@
+{
+  "sqlite": "3.46.1",
+  "scope": "synthetic in-memory SQL comparison; no expression index, no API timing",
+  "repetitions": 7,
+  "results": [
+    {
+      "history": 1000,
+      "old_python_rows": 1000,
+      "new_python_rows": 1,
+      "old_median_ms": 1.5999,
+      "new_median_ms": 0.313,
+      "speedup": 5.11,
+      "query_plan": [
+        "SCAN jobs"
+      ]
+    },
+    {
+      "history": 10000,
+      "old_python_rows": 10000,
+      "new_python_rows": 1,
+      "old_median_ms": 23.1799,
+      "new_median_ms": 3.3032,
+      "speedup": 7.02,
+      "query_plan": [
+        "SCAN jobs"
+      ]
+    },
+    {
+      "history": 50000,
+      "old_python_rows": 50000,
+      "new_python_rows": 1,
+      "old_median_ms": 103.6464,
+      "new_median_ms": 20.4464,
+      "speedup": 5.07,
+      "query_plan": [
+        "SCAN jobs"
+      ]
+    }
+  ]
+}

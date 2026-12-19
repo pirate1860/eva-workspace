@@ -1,0 +1,142 @@
+{
+  "local": {
+    "exit_code": 0,
+    "report": {
+      "format": 1,
+      "environment": {
+        "python": "3.13.5",
+        "platform": "Linux",
+        "arch": "x86_64",
+        "packages": {
+          "fastapi": "0.128.2",
+          "sqlalchemy": "2.0.50",
+          "pydantic": "2.13.5",
+          "boto3": "1.43.18",
+          "httpx": "0.28.1",
+          "uvicorn": "0.48.0",
+          "pypdf": "5.9.0",
+          "defusedxml": "0.7.1",
+          "pypdfium2": "5.8.0",
+          "Pillow": "12.3.0",
+          "alembic": "1.18.4",
+          "psycopg": null
+        },
+        "commands": {
+          "node": true,
+          "npm": true,
+          "tsc": true,
+          "tesseract": true,
+          "postgres": false,
+          "psql": false,
+          "docker": false,
+          "minio": false,
+          "rea": false,
+          "craft-anything": false
+        },
+        "configuration_present": {
+          "EVA_PG_URL": false,
+          "EVA_S3_ENDPOINT": false,
+          "EVA_S3_BUCKET": false,
+          "EVA_S3_PREFIX": false
+        },
+        "react_artifacts": {
+          "lockfile": false,
+          "index": false,
+          "assets": false
+        },
+        "manifest_matches": true
+      },
+      "local_candidate": {
+        "status": "READY_FOR_SMOKE",
+        "missing_packages": []
+      },
+      "release": {
+        "status": "BLOCKED",
+        "gates": {
+          "postgres_live": "UNVERIFIED",
+          "s3_live": "UNVERIFIED",
+          "restore_fault": "UNVERIFIED",
+          "react_build": "UNVERIFIED",
+          "browser_workflow": "UNVERIFIED",
+          "windows_x86_64": "UNVERIFIED",
+          "kylin_arm64": "UNVERIFIED",
+          "large_transfer": "UNVERIFIED",
+          "parser_isolation": "UNVERIFIED",
+          "original_parity": "UNVERIFIED",
+          "scope_review": "UNVERIFIED"
+        },
+        "reason": "External acceptance and reviewed evidence required; this preflight cannot certify production."
+      }
+    }
+  },
+  "release": {
+    "exit_code": 2,
+    "report": {
+      "format": 1,
+      "environment": {
+        "python": "3.13.5",
+        "platform": "Linux",
+        "arch": "x86_64",
+        "packages": {
+          "fastapi": "0.128.2",
+          "sqlalchemy": "2.0.50",
+          "pydantic": "2.13.5",
+          "boto3": "1.43.18",
+          "httpx": "0.28.1",
+          "uvicorn": "0.48.0",
+          "pypdf": "5.9.0",
+          "defusedxml": "0.7.1",
+          "pypdfium2": "5.8.0",
+          "Pillow": "12.3.0",
+          "alembic": "1.18.4",
+          "psycopg": null
+        },
+        "commands": {
+          "node": true,
+          "npm": true,
+          "tsc": true,
+          "tesseract": true,
+          "postgres": false,
+          "psql": false,
+          "docker": false,
+          "minio": false,
+          "rea": false,
+          "craft-anything": false
+        },
+        "configuration_present": {
+          "EVA_PG_URL": false,
+          "EVA_S3_ENDPOINT": false,
+          "EVA_S3_BUCKET": false,
+          "EVA_S3_PREFIX": false
+        },
+        "react_artifacts": {
+          "lockfile": false,
+          "index": false,
+          "assets": false
+        },
+        "manifest_matches": true
+      },
+      "local_candidate": {
+        "status": "READY_FOR_SMOKE",
+        "missing_packages": []
+      },
+      "release": {
+        "status": "BLOCKED",
+        "gates": {
+          "postgres_live": "UNVERIFIED",
+          "s3_live": "UNVERIFIED",
+          "restore_fault": "UNVERIFIED",
+          "react_build": "UNVERIFIED",
+          "browser_workflow": "UNVERIFIED",
+          "windows_x86_64": "UNVERIFIED",
+          "kylin_arm64": "UNVERIFIED",
+          "large_transfer": "UNVERIFIED",
+          "parser_isolation": "UNVERIFIED",
+          "original_parity": "UNVERIFIED",
+          "scope_review": "UNVERIFIED"
+        },
+        "reason": "External acceptance and reviewed evidence required; this preflight cannot certify production."
+      }
+    }
+  }
+}

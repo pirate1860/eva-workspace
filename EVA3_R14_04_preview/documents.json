@@ -1,0 +1,123 @@
+[
+  {
+    "id": "d01",
+    "name": "研究资料索引.md",
+    "kind": "Markdown",
+    "date": "2026-12-14",
+    "size": "4 KB",
+    "group": "projects",
+    "tags": [
+      "研究",
+      "索引"
+    ],
+    "favorite": false,
+    "body": "研究资料索引\n\n按来源、主题与证据组织研究资料。"
+  },
+  {
+    "id": "d02",
+    "name": "EVA_Reader_Acceptance.pdf",
+    "kind": "PDF",
+    "date": "2026-12-12",
+    "size": "3.0 KB",
+    "group": "projects",
+    "tags": [
+      "研究",
+      "知识架构",
+      "EVA"
+    ],
+    "favorite": true,
+    "body": "Research overview\nEVA-READER-ALPHA: A local document for reader acceptance.\nSynthetic test content. No personal or production data.\n\nEvidence and retrieval\nEVA-READER-BETA: Search this unique phrase on page two.\nSynthetic test content. No personal or production data.\n\nNotes and provenance\nEVA-READER-GAMMA: Verify page three and source attribution.\nSynthetic test content. No personal or production data."
+  },
+  {
+    "id": "d03",
+    "name": "项目开发规范.md",
+    "kind": "Markdown",
+    "date": "2026-12-11",
+    "size": "18 KB",
+    "group": "projects",
+    "tags": [
+      "EVA",
+      "规范"
+    ],
+    "favorite": false,
+    "body": "项目开发规范\n\n以可验证的工作台组件和真实交互作为研发验收标准。"
+  },
+  {
+    "id": "d04",
+    "name": "研究方法与证据.pdf",
+    "kind": "PDF",
+    "date": "2026-12-10",
+    "size": "1.8 MB",
+    "group": "projects",
+    "tags": [
+      "研究",
+      "证据"
+    ],
+    "favorite": false,
+    "body": "研究方法与证据\n\n示例文档：以可靠来源支持研究判断。"
+  },
+  {
+    "id": "d05",
+    "name": "技术研究笔记.txt",
+    "kind": "Text",
+    "date": "2026-12-09",
+    "size": "4 KB",
+    "group": "projects",
+    "tags": [
+      "技术"
+    ],
+    "favorite": false,
+    "body": "技术研究笔记\n\n记录关键设计选择及待验证问题。"
+  },
+  {
+    "id": "d06",
+    "name": "知识关系与来源.md",
+    "kind": "Markdown",
+    "date": "2026-12-08",
+    "size": "12 KB",
+    "group": "projects",
+    "tags": [
+      "知识架构"
+    ],
+    "favorite": false,
+    "body": "知识关系与来源\n\n明确知识关系中的来源与目标。"
+  },
+  {
+    "id": "d07",
+    "name": "界面设计路线图.pdf",
+    "kind": "PDF",
+    "date": "2026-12-07",
+    "size": "620 KB",
+    "group": "projects",
+    "tags": [
+      "EVA",
+      "设计"
+    ],
+    "favorite": false,
+    "body": "界面设计路线图\n\n从基础设计规范到原生级工作台。"
+  },
+  {
+    "id": "d08",
+    "name": "待整理的研究记录.txt",
+    "kind": "Text",
+    "date": "2026-12-16",
+    "size": "1 KB",
+    "group": "inbox",
+    "tags": [],
+    "favorite": false,
+    "body": "待整理的研究记录\n\n待分类。"
+  },
+  {
+    "id": "d09",
+    "name": "参考文献目录.md",
+    "kind": "Markdown",
+    "date": "2026-12-06",
+    "size": "8 KB",
+    "group": "references",
+    "tags": [
+      "研究"
+    ],
+    "favorite": false,
+    "body": "参考文献目录\n\n记录参考资料。"
+  }
+]
